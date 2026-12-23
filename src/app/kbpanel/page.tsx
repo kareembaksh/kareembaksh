@@ -12,7 +12,7 @@ import {
   loadAllowedAdminsFS, saveAllowedAdminsFS, onAllowedAdminsChange,
   onHeroSlidesChange, saveHeroSlideFS, deleteHeroSlideFS,
 } from "@/lib/firestore";
-import { DEFAULT_HERO_SLIDES } from "@/components/HeroSlider";
+import { DEFAULT_HERO_SLIDES } from "@/lib/heroSlides";
 import { getFirebaseAuth } from "@/lib/firebase";
 import {
   signInWithEmailAndPassword,

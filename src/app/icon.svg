@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <clipPath id="round">
-      <rect width="32" height="32" rx="7"/>
-    </clipPath>
-  </defs>
-  <rect width="32" height="32" rx="7" fill="#d91c47"/>
-  <rect x="16" width="16" height="32" fill="#18181b"/>
-  <text x="2" y="23" font-family="Arial Black, Arial, sans-serif" font-size="15" font-weight="900" fill="white" clip-path="url(#round)">K</text>
-  <text x="17" y="23" font-family="Arial Black, Arial, sans-serif" font-size="15" font-weight="900" fill="white" clip-path="url(#round)">B</text>
+<svg viewBox="197 201 640 640" xmlns="http://www.w3.org/2000/svg">
+  <rect x="197" y="201" width="640" height="640" rx="120" fill="#102a43" />
+  <g fill="#fff">
+    <path d="M254 319H323V461L430 319H513L407 444L517 610H435L360 490L323 532V610H254Z" />
+    <path fill-rule="evenodd" d="M549 319H670C735 319 768 345 768 392C768 428 748 450 714 457C755 463 780 490 780 528C780 580 742 610 679 610H549ZM618 374V439H659C685 439 698 428 698 406C698 385 684 374 658 374ZM618 484V554H664C693 554 708 542 708 520C708 497 692 484 662 484Z" />
+  </g>
+  <rect x="372" y="678" width="290" height="58" fill="#2ec4a6" />
 </svg>

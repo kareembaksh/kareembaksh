@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/kbpanel", "/kbpanel/"],
       },
     ],
-    sitemap: "https://www.kareembaksh.com/sitemap.xml",
+    sitemap: "https://kareembaksh.com/sitemap.xml",
   };
 }
