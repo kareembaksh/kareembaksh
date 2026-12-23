@@ -21,11 +21,11 @@ function Manage() {
 
 function Brand() {
   return (
-    <div className="grid w-full max-w-md grid-cols-2 gap-3">
+    <div className="grid w-full max-w-sm grid-cols-2 gap-3">
       {["Amazon", "Walmart", "TikTok Shop", "Shopify"].map((p, n) => (
         <div key={p} className={`${card} s-drop p-3!`} style={{ "--d": `${0.1 + n * 0.18}s` } as React.CSSProperties}>
           <div className="flex items-center gap-2 text-sm"><PlatformIcon name={p} />{p}</div>
-          <div className="relative mt-2 grid aspect-[4/3] place-items-center overflow-hidden rounded-lg bg-zinc-200">
+          <div className="relative mt-2 grid aspect-[3/2] place-items-center overflow-hidden rounded-lg bg-zinc-200">
             <span className="s-wipe absolute inset-0 bg-[#ffe3db]" />
             <Mug className="relative w-3/5" />
           </div>
@@ -120,7 +120,7 @@ function Expand() {
 
 const SCENES: Record<string, () => React.JSX.Element> = { manage: Manage, brand: Brand, listings: Listings, ads: Ads, setup: Setup, stock: Stock, account: Account, expand: Expand };
 
-export default function Scene({ id, on }: { id: string; on: boolean }) {
+export default function Scene({ id, on, bare = false }: { id: string; on: boolean; bare?: boolean }) {
   const Drawing = SCENES[id];
-  return <div className={`scene grid h-full w-full place-items-center p-5 sm:p-8 ${on ? "on" : ""}`}><Drawing /></div>;
+  return <div className={`scene grid h-full w-full place-items-center ${bare ? "" : "p-5 sm:p-8"} ${on ? "on" : ""}`}><Drawing /></div>;
 }

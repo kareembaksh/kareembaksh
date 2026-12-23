@@ -79,6 +79,27 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 @keyframes tick { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 .tick { stroke-dasharray: 1; animation: tick 0.35s ease-out backwards; }
 
+/* Letters that come up one after another: at once, or with [data-rise] on scroll */
+.word { display: inline-block; white-space: nowrap; }
+.word i { display: inline-block; font-style: normal; }
+@keyframes letter { from { opacity: 0; transform: translateY(0.7em) rotate(9deg) } }
+.job .word i, .letters-now .word i { animation: letter 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.12s + var(--i) * 0.028s) backwards; }
+[data-letters][data-rise="wait"] { opacity: 1; translate: none; }
+[data-letters][data-rise="wait"] .word i { opacity: 0; transform: translateY(0.7em) rotate(9deg); }
+[data-letters][data-rise="in"] .word i { transition: opacity 0.3s, transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: calc(var(--i) * 0.025s); }
+[data-rise="wait"] .job-icon { transform: scale(0) rotate(-40deg); }
+[data-rise="in"] .job-icon { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
+/* Home headline: the label unrolls, its icon turns in, then the letters */
+@keyframes job { from { clip-path: inset(0 100% 0 0 round 0.28em) } to { clip-path: inset(0 0 0 0 round 0.28em) } }
+.job { animation: job 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes job-icon { from { transform: scale(0) rotate(-90deg) } }
+.job .job-icon { animation: job-icon 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s backwards; }
+@keyframes job-time { from { transform: scaleX(0) } }
+.job-time { transform-origin: left; animation: job-time 4.5s linear; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px) } }
+.menu-in { animation: menu-in 0.2s ease-out; }
+
 /* First screen, in reading order */
 @keyframes rise { from { opacity: 0; transform: translateY(28px) } }
 .rise-1, .rise-2, .rise-3 { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards; }
