@@ -3,6 +3,8 @@ const PATHS: Record<string, string> = {
   brand: "M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z",
   listings: "M4 5h16v14H4zM4 14l4-4 4 4 3-3 5 5",
   ads: "M4 10v4h3l8 5V5L7 10zM18.5 9a4 4 0 010 6",
+  business: "M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2",
+  wholesale: "M6 3h9l4 4v6M6 3v18h6M15 3v4h4M9 10h6M9 14h3M14 18l2.5 2.5L21 16",
   setup: "M4 10l1.5-6h13L20 10M5 10v10h14V10M4 10h16M10 20v-5h4v5",
   stock: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",
   account: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5",

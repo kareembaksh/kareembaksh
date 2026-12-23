@@ -63,6 +63,38 @@ function Ads() {
   );
 }
 
+function Business() {
+  const steps = ["Company registered", "Tax number received", "Business bank account open", "Seller account ready"];
+  return (
+    <div className={`${card} w-full max-w-md`}>
+      <p className="mb-4 font-medium">From idea to open for business</p>
+      <ol className="relative grid gap-6">
+        <span aria-hidden="true" className="absolute bottom-3 left-[11px] top-3 w-0.5 bg-navy/15" />
+        {steps.map((s, n) => (
+          <li key={s} className="relative flex items-center gap-4">
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[#e4effc]"><span className="s-pop" style={{ "--d": `${0.3 + n * 0.35}s` } as React.CSSProperties}><Tick /></span></span>
+            <span className="s-side" style={{ "--d": `${0.2 + n * 0.35}s` } as React.CSSProperties}>{s}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Wholesale() {
+  return (
+    <div className={`${card} w-full max-w-sm`}>
+      <p className="font-medium">Application to resell a brand</p>
+      <ul className="mt-3">
+        {["Supplier invoice", "Company papers", "Letter from the brand"].map((t, n) => (
+          <li key={t} className="s-side flex items-center gap-3 border-t border-navy/10 py-3.5" style={{ "--d": `${0.2 + n * 0.3}s` } as React.CSSProperties}><Tick />{t}</li>
+        ))}
+      </ul>
+      <p className="s-late mt-2 rounded-xl bg-navy p-3.5 text-center font-medium text-white">Ready to submit</p>
+    </div>
+  );
+}
+
 function Setup() {
   return (
     <div className={`${card} w-full max-w-sm overflow-hidden p-0!`}>
@@ -118,7 +150,7 @@ function Expand() {
   );
 }
 
-const SCENES: Record<string, () => React.JSX.Element> = { manage: Manage, brand: Brand, listings: Listings, ads: Ads, setup: Setup, stock: Stock, account: Account, expand: Expand };
+const SCENES: Record<string, () => React.JSX.Element> = { manage: Manage, brand: Brand, listings: Listings, ads: Ads, business: Business, wholesale: Wholesale, setup: Setup, stock: Stock, account: Account, expand: Expand };
 
 export default function Scene({ id, on, bare = false }: { id: string; on: boolean; bare?: boolean }) {
   const Drawing = SCENES[id];

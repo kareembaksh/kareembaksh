@@ -124,6 +124,9 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 .week.on .week-tick { stroke-dashoffset: 0; }
 
 /* Questions open smoothly where the browser can do it */
+summary::-webkit-details-marker { display: none; }
+.faq-plus { transition: rotate 0.3s; }
+details[open] .faq-plus { rotate: 45deg; }
 details { interpolate-size: allow-keywords; }
 details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
 details[open]::details-content { height: auto; }

@@ -1,9 +1,11 @@
+import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
 import PlatformDesk from "@/components/PlatformDesk";
 import WeekBoard from "@/components/WeekBoard";
+import { SERVICES } from "@/lib/site";
 
 const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
@@ -13,13 +15,39 @@ const CALL = [
   { title: "Your plan", text: "You leave with a short list of what to do first. Do it yourself, or hand it to us.", start: 20, minutes: 10 },
 ];
 
-const QUESTIONS = [
-  { q: "Do you run the store or only advise?", a: "Both. We can run the whole store or brand for you, take over one part such as ads, or advise you while you do the work yourself." },
-  { q: "Who owns the store?", a: "You do. The account, the brand and the money stay in your name. You invite us as a user and can remove us at any time." },
-  { q: "Which platforms do you cover?", a: "Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. If you sell somewhere else, ask us, because most of the work carries over." },
-  { q: "I haven’t started selling yet. Can I still book?", a: "Yes. We can use the call to choose a platform for your product and list the first steps." },
-  { q: "Do you need my password?", a: "No, and please never send it. On the call you can share your screen. To work in your store, we use the access you give us as an invited user." },
-  { q: "Can you guarantee more sales?", a: "No one can promise that, because buyers and platforms make those decisions. We tell you what we would change and why, and how to check whether it worked." },
+/** `see` is the id of the service that deals with the question */
+const QUESTIONS: { topic: string; items: { q: string; a: string; see?: string }[] }[] = [
+  {
+    topic: "Starting out",
+    items: [
+      { q: "I don’t have an LLC. Can you still help me?", a: "Yes, we help you build the business from the start. We look at whether you need an LLC yet, prepare the applications for the company and tax number with you, and then set up your store. For legal or tax advice, we tell you when to ask a lawyer or an accountant.", see: "business" },
+      { q: "I have a budget but no product. Where do I start?", a: "Start with the numbers, before you buy any stock. We compare product ideas by price, fees, shipping and competition, and choose the platform that suits the one you pick.", see: "setup" },
+      { q: "Which platform should I sell on first?", a: "It depends on the product, your budget and how you ship. A handmade gift and a wholesale household item belong in different places. We help you choose one, get it working, and add the next one later.", see: "expand" },
+    ],
+  },
+  {
+    topic: "Approvals and account trouble",
+    items: [
+      { q: "I need brand approval to sell wholesale. What do you do?", a: "We check what the brand and the platform ask for, review your supplier and invoices, and prepare the application. The brand or platform makes the decision, so we can’t promise a yes. We do help you find out before you spend money on stock.", see: "wholesale" },
+      { q: "My application or invoice was rejected. Can I try again?", a: "Often, yes. First we find out why it was refused, such as details that don’t match your account or a supplier the platform doesn’t accept. Then we fix that before you apply again.", see: "wholesale" },
+      { q: "My account is suspended, or my listing was removed. Can you help?", a: "Yes. Send us the notice before you reply to it. We work out what the platform wants, collect the proof and write the reply with you. The platform decides the outcome.", see: "account" },
+    ],
+  },
+  {
+    topic: "A store that isn’t selling",
+    items: [
+      { q: "My brand is live but it isn’t selling. What is wrong?", a: "We look at three things in order: whether buyers find you, whether they click, and whether they buy. That shows if the problem is search, photos, price, reviews or ads, and what to fix first.", see: "brand" },
+      { q: "I spend a lot on ads and make no profit. Can you fix that?", a: "We check which searches bring orders and which only cost money, then compare your ad cost with your margin. Sometimes the ads are fine and the price or the page is the problem.", see: "ads" },
+    ],
+  },
+  {
+    topic: "Working with KB",
+    items: [
+      { q: "Do you run the store, or only advise me?", a: "Both. We can run the whole store or brand, take over one part such as ads, or advise you while you do the work.", see: "manage" },
+      { q: "Do I keep my account, and do you need my password?", a: "The account, the brand and the money stay in your name. Never send us your password. You invite us as a user, and you can remove us at any time." },
+      { q: "Can you guarantee sales?", a: "No, and be careful with anyone who does. Buyers and platforms make those decisions. We tell you what we would change and why, and how to check whether it worked." },
+    ],
+  },
 ];
 
 /** A 30-minute dial with this part of the call marked on it */
@@ -72,13 +100,28 @@ export default function Home() {
 
       <section id="questions" className="scroll-mt-18 bg-paper py-16 lg:py-28">
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16`}>
-          <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Questions sellers ask</Letters></h2>
-          <div className="border-t border-navy/15">
-            {QUESTIONS.map((x, i) => (
-              <details key={x.q} data-rise open={i === 0} className="border-b border-navy/15">
-                <summary className="cursor-pointer py-5 text-xl font-medium">{x.q}</summary>
-                <p className="max-w-2xl pb-6 text-lg text-navy/80">{x.a}</p>
-              </details>
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Questions sellers ask us</Letters></h2>
+            <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Is yours not here? Bring it to the 30‑minute call.</p>
+            <p data-rise="" className="mt-6"><BookButton /></p>
+          </div>
+          <div className="grid gap-12">
+            {QUESTIONS.map((group, g) => (
+              <div key={group.topic}>
+                <h3 data-rise="" className="display mb-4 text-2xl">{group.topic}</h3>
+                <div className="border-t border-navy/15">
+                  {group.items.map((x, i) => (
+                    <details key={x.q} name="questions" data-rise="" open={g === 0 && i === 0} className="border-b border-navy/15">
+                      <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 text-xl font-medium">
+                        {x.q}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="faq-plus h-6 w-6 flex-none"><path d="M12 5v14M5 12h14" /></svg>
+                      </summary>
+                      <p className="max-w-2xl text-lg text-navy/80">{x.a}</p>
+                      <p className="pb-6 pt-2">{x.see && <Link href={`/services#${x.see}`} className="inline-block py-1 font-medium underline underline-offset-4">See {SERVICES.find(s => s.id === x.see)!.name}</Link>}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>

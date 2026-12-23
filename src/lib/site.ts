@@ -46,6 +46,20 @@ export const SERVICES = [
     get: ["Wasted searches blocked", "Bids set around your margin", "Spend shown next to sales"],
   },
   {
+    id: "business",
+    name: "LLC and business setup",
+    problem: "You want to sell, but you have no company, tax number or business account yet.",
+    work: "We take you through each step in order, from the company to your first seller account.",
+    get: ["LLC and tax number applications prepared with you", "The papers platforms and suppliers ask for", "A launch plan for your first product"],
+  },
+  {
+    id: "wholesale",
+    name: "Wholesale approval",
+    problem: "You found a brand to resell, and the platform or the brand won’t let you list it.",
+    work: "We check what the brand and the platform ask for, prepare your application and follow it up.",
+    get: ["Suppliers checked before you buy", "Invoices and papers reviewed", "Application written and followed up"],
+  },
+  {
     id: "setup",
     name: "Store setup",
     problem: "You want to start selling and don’t know what to do first.",

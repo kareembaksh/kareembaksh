@@ -6,7 +6,7 @@ import PlatformRow from "@/components/PlatformRow";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Store and brand management, listings, ads, setup, stock and account problems, on Amazon, eBay, Temu and beyond.",
+  description: "Store and brand management, LLC setup, wholesale approval, listings, ads, stock and account problems, on Amazon, eBay, Temu and beyond.",
 };
 
 export default function ServicesPage() {
