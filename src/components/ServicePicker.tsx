@@ -11,7 +11,7 @@ export default function ServicePicker() {
   const [open, setOpen] = useState(0);
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-x-20">
-      <h2 className="serif max-w-md text-4xl sm:text-5xl lg:col-span-2">Help with every part of selling online</h2>
+      <h2 className="serif max-w-md text-4xl sm:text-5xl lg:col-span-2">We take the daily work off you</h2>
       <div>
         <ul className="border-t border-navy/15">
           {SERVICES.map((s, i) => (

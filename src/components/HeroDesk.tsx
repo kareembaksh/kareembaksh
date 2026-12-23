@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import BookButton from "./BookButton";
 import Mug from "./Mug";
+import PlatformIcon from "./PlatformIcon";
+import PlatformRow from "./PlatformRow";
 
 const DESK = [
   { name: "Amazon", title: "Enamel camping mug, 12 oz, steel", checks: ["Main photo fills the frame", "Search terms match what buyers type", "Ads skip searches that never sell"] },
@@ -29,32 +31,33 @@ export default function HeroDesk() {
   }, [touched, paused]);
 
   return (
-    <section className="sky mx-2 rounded-[2rem] px-4 pb-10 pt-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:pb-16 lg:pt-20">
+    <section className="sky mx-2 rounded-[2rem] px-4 pb-8 pt-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:pb-10 lg:pt-20">
       <div className="mx-auto max-w-4xl text-center">
         <h1 className="display text-[clamp(2.75rem,7.4vw,5.25rem)]">
-          <span className="sr-only">Sell better on Amazon, eBay, Temu and every other platform</span>
+          <span className="sr-only">We run your store and brand on Amazon, eBay, Temu and every other platform</span>
           <span aria-hidden="true">
-            Sell better on
-            <span className="line"><span key={p.name}>{p.name}</span></span>
+            <span className="line"><span>We run your</span></span>
+            <span className="line"><span key={p.name}>{p.name}{p.name === "TikTok Shop" ? "" : " store"}</span></span>
           </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-lg text-lg leading-snug">KB is a consultancy for ecommerce sellers. Bring one store or five, and leave a 30‑minute call knowing what to fix first.</p>
-        <div className="mt-7 flex flex-wrap justify-center gap-3">
+        <p className="rise-1 mx-auto mt-5 max-w-lg text-lg leading-snug">KB manages ecommerce stores and brands, from listings and ads to stock and account problems. You stay the owner.</p>
+        <div className="rise-2 mt-7 flex flex-wrap justify-center gap-3">
           <BookButton look="light" />
           <Link href="/services" className="inline-grid min-h-12 place-items-center rounded-xl border border-cream px-5 font-medium transition-colors hover:bg-cream hover:text-navy">See our services</Link>
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-2xl lg:mt-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div role="group" aria-label="Choose a platform" className="mb-4 flex flex-wrap justify-center gap-2">
+      <div className="rise-3 mx-auto mt-12 max-w-2xl lg:mt-14" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div role="group" aria-label="Choose a platform" className="mb-4 flex flex-wrap justify-center gap-2 lg:-mx-32">
           {DESK.map((d, n) => (
             <button
               key={d.name}
               type="button"
               aria-pressed={n === i}
               onClick={() => { setI(n); setTouched(true); }}
-              className={`min-h-11 rounded-xl px-4 font-medium transition-colors ${n === i ? "bg-navy text-cream" : "bg-cream/90 text-navy hover:bg-cream"}`}
+              className={`flex min-h-11 items-center gap-2 rounded-xl pl-2.5 pr-3.5 font-medium transition-colors ${n === i ? "bg-navy text-cream" : "bg-white text-navy hover:bg-paper"}`}
             >
+              <span key={n === i ? "on" : "off"} className={`grid h-7 w-7 place-items-center ${n === i ? "grow-in rounded-md bg-white" : ""}`}><PlatformIcon name={d.name} /></span>
               {d.name}
             </button>
           ))}
@@ -78,8 +81,9 @@ export default function HeroDesk() {
             ))}
           </ul>
         </div>
-        <p className="mt-4 text-center text-sm text-navy">A sample product, showing what we look at on each platform.</p>
+        <p className="mt-4 text-center text-sm text-navy">A sample product, showing what we look after on each platform.</p>
       </div>
+      <PlatformRow className="-mx-4 mt-10 lg:mt-14" />
     </section>
   );
 }

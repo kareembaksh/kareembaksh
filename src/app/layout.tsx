@@ -7,13 +7,13 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
 const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
 
-const description = "Ecommerce consulting for sellers on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a 30-minute consultation.";
+const description = "KB runs ecommerce stores and brands on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a 30-minute consultation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "KB Consulting", template: "%s | KB" },
+  title: { default: "KB Ecommerce", template: "%s | KB" },
   description,
-  openGraph: { siteName: "KB Consulting", type: "website", description },
+  openGraph: { siteName: "KB Ecommerce", type: "website", description },
 };
 
 export const viewport: Viewport = { themeColor: "#fcfbf8" };

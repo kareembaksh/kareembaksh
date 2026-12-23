@@ -18,10 +18,24 @@ export const PLATFORMS = ["Amazon", "eBay", "Temu", "Walmart", "Etsy", "Shopify"
 
 export const SERVICES = [
   {
+    id: "manage",
+    name: "Store management",
+    problem: "The store takes your whole day, and the important jobs still wait.",
+    work: "We run the store for you, on one platform or all of them. You keep the account and the final say.",
+    get: ["Listings, prices and stock looked after", "Orders and returns followed up", "One note a week on what changed"],
+  },
+  {
+    id: "brand",
+    name: "Brand management",
+    problem: "Your brand looks different on every platform, and buyers don’t remember it.",
+    work: "We give your brand one look and one voice, and keep it that way wherever you sell.",
+    get: ["One style for photos and words", "A brand page on each platform that has one", "New products launched in the same style"],
+  },
+  {
     id: "listings",
     name: "Product listings",
     problem: "People see your product but don’t click, or click and don’t buy.",
-    work: "We rewrite the title, photos and details for the way buyers search on each platform.",
+    work: "We write the title, photos and details for the way buyers search on each platform.",
     get: ["Titles built on real search terms", "A photo plan for each product", "Details and filters filled in"],
   },
   {
@@ -42,14 +56,14 @@ export const SERVICES = [
     id: "stock",
     name: "Stock and shipping",
     problem: "You run out of your best seller, or pay to store things that don’t move.",
-    work: "We work out when to reorder and which way of shipping suits each platform.",
+    work: "We watch the stock, tell you when to reorder and choose the way of shipping that suits each platform.",
     get: ["A reorder point for each product", "Fulfilment options compared", "A plan for slow stock"],
   },
   {
     id: "account",
     name: "Account problems",
     problem: "A product is taken down or a warning arrives, and the reason is unclear.",
-    work: "We read the notice, gather what the platform asks for and draft the reply with you.",
+    work: "We read the notice, gather what the platform asks for and handle the reply with you.",
     get: ["The notice in plain words", "A list of documents to collect", "A reply ready to send"],
   },
   {

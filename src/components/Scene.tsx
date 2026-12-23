@@ -1,7 +1,40 @@
 import Mug from "./Mug";
+import PlatformIcon from "./PlatformIcon";
 
 const card = "rounded-2xl bg-white p-4 text-navy shadow-[0_18px_44px_rgb(7_26_49/0.2)]";
 const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#2c6fc0" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>;
+
+function Manage() {
+  const jobs = [["Amazon", "Stock checked"], ["eBay", "Prices updated"], ["Etsy", "Buyer question answered"], ["Shopify", "New product added"]];
+  return (
+    <div className={`${card} w-full max-w-md`}>
+      <p className="mb-2 font-medium">Today in your stores</p>
+      {jobs.map(([p, job], n) => (
+        <div key={p} className="s-side flex items-center gap-3 border-t border-navy/10 py-3.5" style={{ "--d": `${0.2 + n * 0.3}s` } as React.CSSProperties}>
+          <PlatformIcon name={p} className="h-7 w-7" /><span className="flex-1">{job}</span>
+          <span className="s-pop" style={{ "--d": `${0.55 + n * 0.3}s` } as React.CSSProperties}><Tick /></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Brand() {
+  return (
+    <div className="grid w-full max-w-md grid-cols-2 gap-3">
+      {["Amazon", "Walmart", "TikTok Shop", "Shopify"].map((p, n) => (
+        <div key={p} className={`${card} s-drop p-3!`} style={{ "--d": `${0.1 + n * 0.18}s` } as React.CSSProperties}>
+          <div className="flex items-center gap-2 text-sm"><PlatformIcon name={p} />{p}</div>
+          <div className="relative mt-2 grid aspect-[4/3] place-items-center overflow-hidden rounded-lg bg-zinc-200">
+            <span className="s-wipe absolute inset-0 bg-[#ffe3db]" />
+            <Mug className="relative w-3/5" />
+          </div>
+          <p className="s-late mt-2 text-center font-medium">Your brand</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Listings() {
   return (
@@ -78,14 +111,14 @@ function Expand() {
       <svg x="157" y="120" width="88" height="80"><Mug /></svg>
       {spots.map(([n, x, y], i) => (
         <g key={n} className="s-pop" style={{ "--d": `${0.35 + i * 0.12}s`, transformOrigin: `${x}px ${y}px` } as React.CSSProperties}>
-          <rect x={x - 54} y={y - 23} width="108" height="46" rx="10" fill="#071a31" /><text x={x} y={y + 6} textAnchor="middle" fontSize="18" fontWeight="700" fill="#fff">{n}</text>
+          <rect x={x - 54} y={y - 23} width="108" height="46" rx="12" fill="#fff" /><image href={`/platforms/${n.toLowerCase()}.svg`} x={x - 47} y={y - 12} width="24" height="24" /><text x={x - 16} y={y + 6} fontSize="16" fontWeight="500" fill="#071a31">{n}</text>
         </g>
       ))}
     </svg>
   );
 }
 
-const SCENES: Record<string, () => React.JSX.Element> = { listings: Listings, ads: Ads, setup: Setup, stock: Stock, account: Account, expand: Expand };
+const SCENES: Record<string, () => React.JSX.Element> = { manage: Manage, brand: Brand, listings: Listings, ads: Ads, setup: Setup, stock: Stock, account: Account, expand: Expand };
 
 export default function Scene({ id, on }: { id: string; on: boolean }) {
   const Drawing = SCENES[id];

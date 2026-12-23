@@ -7,7 +7,7 @@ import KbMark from "./KbMark";
 
 const LINKS = [
   { label: "Services", href: "/services" },
-  { label: "The 30 minutes", href: "/#consultation" },
+  { label: "How we work", href: "/#week" },
   { label: "Questions", href: "/#questions" },
 ];
 
@@ -18,7 +18,7 @@ export default function Header() {
       <div className="mx-auto flex h-18 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
         <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3" aria-label="KB, home">
           <KbMark />
-          <span className="display text-2xl">Consulting</span>
+          <span className="display text-2xl">Ecommerce</span>
         </Link>
         <nav aria-label="Main" className="mr-auto hidden items-center gap-7 lg:flex">
           {LINKS.map(l => <Link key={l.href} href={l.href} className="navlink py-2 font-medium">{l.label}</Link>)}

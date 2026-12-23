@@ -8,15 +8,15 @@ export default function Footer() {
   return (
     <footer className="bg-navy text-cream">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] lg:px-8">
-        <div>
+        <div data-rise>
           <KbMark light className="h-14 w-14" />
-          <p className="mt-4 max-w-56">Ecommerce consulting for sellers on every platform.</p>
+          <p className="mt-4 max-w-56">We run ecommerce stores and brands on every platform.</p>
         </div>
-        <div>
+        <div data-rise>
           <h2 className="mb-2 font-medium text-cream/70">Services</h2>
           <ul>{SERVICES.map(s => <li key={s.id}><Link href={`/services#${s.id}`} className={link}>{s.name}</Link></li>)}</ul>
         </div>
-        <div>
+        <div data-rise>
           <h2 className="mb-2 font-medium text-cream/70">Company</h2>
           <ul>
             <li><Link href="/book" className={link}>Book a consultation</Link></li>
@@ -25,7 +25,7 @@ export default function Footer() {
             <li><Link href="/track-order" className={link}>Track a past store order</Link></li>
           </ul>
         </div>
-        <address className="not-italic">
+        <address data-rise className="not-italic">
           <h2 className="mb-2 font-medium text-cream/70">Contact</h2>
           <ul>
             <li><a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a></li>
@@ -37,7 +37,7 @@ export default function Footer() {
       </div>
       <div className="mx-auto max-w-7xl border-t border-white/20 px-4 py-6 text-sm sm:px-6 lg:px-8">
         <p>© {new Date().getFullYear()} {SITE.legalName}</p>
-        <p className="mt-2 max-w-4xl text-white/80">KB is an independent consultancy. It is not affiliated with or endorsed by Amazon, eBay, Temu, Walmart, Etsy, Shopify, TikTok or Meta. Their names are trademarks of their owners.</p>
+        <p className="mt-2 max-w-4xl text-white/80">KB is an independent company. It is not affiliated with or endorsed by Amazon, eBay, Temu, Walmart, Etsy, Shopify, TikTok or Meta. Their names are trademarks of their owners.</p>
       </div>
     </footer>
   );

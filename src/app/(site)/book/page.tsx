@@ -3,7 +3,7 @@ import Booking from "@/components/Booking";
 
 export const metadata: Metadata = {
   title: "Book a call",
-  description: "Book a 30-minute ecommerce consultation with KB.",
+  description: "Book a 30-minute call with KB about running your store or brand.",
 };
 
 export default function BookPage() {

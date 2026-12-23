@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import Script from "next/script";
+import PlatformIcon from "./PlatformIcon";
 import { PLATFORMS, SERVICES, SITE } from "@/lib/site";
 
 export default function Booking({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
   return (
     <section id="book" className="sky mx-2 mb-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:mb-6 sm:rounded-[3rem] lg:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:px-8">
-        <div>
+        <div data-rise>
           <H className="display text-4xl sm:text-5xl">Book your 30‑minute consultation</H>
-          <p className="mt-5 max-w-md text-lg">Have your store or product link ready. That is all we need to start.</p>
+          <p className="mt-5 max-w-md text-lg">Tell us about your store or brand. We can run it for you, or advise you while you run it.</p>
           <dl className="mt-8 grid gap-4 text-lg">
             <div><dt className="font-medium">Email</dt><dd><a href={`mailto:${SITE.email}`} className="underline underline-offset-4">{SITE.email}</a></dd></div>
             <div><dt className="font-medium">Phone</dt><dd><a href={SITE.phoneHref} className="underline underline-offset-4">{SITE.phone}</a></dd></div>
@@ -40,17 +41,17 @@ function EmailRequest() {
   const body = `Hello KB,\n\nI would like to book a 30-minute consultation.\n\nPlatforms: ${platforms.join(", ") || "not selling yet"}\nTopic: ${topic}\nTimes that suit me: ${times || "any"}\nStore or product link: `;
 
   return (
-    <div className="rounded-3xl bg-white p-5 text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)] sm:p-8">
+    <div data-rise className="rounded-3xl bg-white p-5 text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)] sm:p-8">
       <fieldset>
         <legend className="mb-3 text-lg font-medium">Where do you sell, or want to sell?</legend>
         <div className="flex flex-wrap gap-2">
           {PLATFORMS.map(p => {
             const on = platforms.includes(p);
-            return <button key={p} type="button" aria-pressed={on} onClick={() => setPlatforms(list => (list.includes(p) ? list.filter(x => x !== p) : [...list, p]))} className={`min-h-11 rounded-xl border border-navy px-4 font-medium transition-colors ${on ? "bg-navy text-white" : "hover:bg-paper"}`}>{p}</button>;
+            return <button key={p} type="button" aria-pressed={on} onClick={() => setPlatforms(list => (list.includes(p) ? list.filter(x => x !== p) : [...list, p]))} className={`flex min-h-11 items-center gap-2 rounded-xl border border-navy pl-2.5 pr-3.5 font-medium transition-colors ${on ? "bg-navy text-white" : "hover:bg-paper"}`}><span className="grid h-7 w-7 place-items-center rounded-md bg-white"><PlatformIcon name={p} /></span>{p}</button>;
           })}
         </div>
       </fieldset>
-      <label htmlFor="topic" className="mt-6 block text-lg font-medium">What should we look at?</label>
+      <label htmlFor="topic" className="mt-6 block text-lg font-medium">What do you need help with?</label>
       <select id="topic" value={topic} onChange={e => setTopic(e.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-navy/50 bg-white px-3 text-base">
         {SERVICES.map(s => <option key={s.id}>{s.name}</option>)}
       </select>

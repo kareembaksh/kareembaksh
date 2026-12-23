@@ -1,4 +1,6 @@
 const PATHS: Record<string, string> = {
+  manage: "M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5",
+  brand: "M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z",
   listings: "M4 5h16v14H4zM4 14l4-4 4 4 3-3 5 5",
   ads: "M4 10v4h3l8 5V5L7 10zM18.5 9a4 4 0 010 6",
   setup: "M4 10l1.5-6h13L20 10M5 10v10h14V10M4 10h16M10 20v-5h4v5",
