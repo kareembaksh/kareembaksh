@@ -1,0 +1,12 @@
+const PATHS: Record<string, string> = {
+  listings: "M4 5h16v14H4zM4 14l4-4 4 4 3-3 5 5",
+  ads: "M4 10v4h3l8 5V5L7 10zM18.5 9a4 4 0 010 6",
+  setup: "M4 10l1.5-6h13L20 10M5 10v10h14V10M4 10h16M10 20v-5h4v5",
+  stock: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8",
+  account: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5",
+  expand: "M12 9v6M9 12h6M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2",
+};
+
+export default function ServiceIcon({ id }: { id: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-6 w-6 flex-none"><path d={PATHS[id]} /></svg>;
+}

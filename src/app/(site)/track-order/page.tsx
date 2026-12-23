@@ -14,7 +14,7 @@ export default function TrackOrderPage() {
 
   return (
     <main className="bg-white min-h-screen">
-      <section className="bg-gradient-to-br from-rose-50 to-white py-16">
+      <section className="bg-gradient-to-br from-blue-50 to-white py-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl font-bold text-zinc-900 mb-4">Track Your Order</h1>
           <p className="text-zinc-500">
@@ -28,8 +28,8 @@ export default function TrackOrderPage() {
         {/* Tracking form */}
         <div className="bg-white border border-zinc-200 rounded-2xl p-8 shadow-sm mb-10">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center">
-              <svg className="w-5 h-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+              <svg className="w-5 h-5 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
               </svg>
@@ -48,7 +48,7 @@ export default function TrackOrderPage() {
                 value={trackingNumber}
                 onChange={(e) => setTrackingNumber(e.target.value)}
                 placeholder="e.g. 9400111899223407706985"
-                className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent"
+                className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
               />
               <p className="text-xs text-zinc-400 mt-2">
                 Your tracking number was included in your shipping confirmation email.
@@ -56,7 +56,7 @@ export default function TrackOrderPage() {
             </div>
             <button
               type="submit"
-              className="w-full bg-rose-500 hover:bg-rose-600 text-white font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
+              className="w-full bg-navy hover:bg-[#1b4a80] text-white font-semibold py-3 rounded-xl transition-colors flex items-center justify-center gap-2"
             >
               Track Package
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -91,7 +91,7 @@ export default function TrackOrderPage() {
             href="https://tools.usps.com/go/TrackConfirmAction"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-zinc-300 hover:border-rose-400 bg-white text-zinc-700 hover:text-rose-500 font-semibold px-6 py-3 rounded-full transition-all text-sm"
+            className="inline-flex items-center gap-2 border border-zinc-300 hover:border-blue-400 bg-white text-zinc-700 hover:text-blue-700 font-semibold px-6 py-3 rounded-full transition-all text-sm"
           >
             Go to USPS.com
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -103,7 +103,7 @@ export default function TrackOrderPage() {
         <div className="mt-8 text-center">
           <p className="text-sm text-zinc-500">
             Package lost or not moving?{" "}
-            <a href="mailto:support@kareembaksh.com" className="text-rose-500 hover:underline font-medium">Contact our support team</a>.
+            <a href="mailto:support@kareembaksh.com" className="text-blue-700 hover:underline font-medium">Contact our support team</a>.
           </p>
         </div>
       </section>

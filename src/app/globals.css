@@ -3,30 +3,67 @@
 :root { color-scheme: light; }
 
 @theme inline {
-  --font-sans: var(--font-archivo);
+  --font-sans: var(--font-geist);
 }
 @theme {
-  --color-navy: #102a43;
-  --color-brand: #2ec4a6;
-  --color-mint: #dff5ef;
+  --color-navy: #071a31;
+  --color-cream: #fcfbf8;
+  --color-paper: #f3f0e8;
+  --color-brand: #4890e3;
   --color-coral: #ff6b4a;
 }
 
 html { scroll-behavior: smooth; }
-body { font-family: var(--font-archivo), system-ui, sans-serif; }
+body { font-family: var(--font-geist), system-ui, sans-serif; }
 
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 .display {
-  font-weight: 800;
-  font-stretch: 114%;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-family: var(--font-albert), system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.serif {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.navlink { background: linear-gradient(#2ec4a6, #2ec4a6) 0 100% / 0 3px no-repeat; transition: background-size 0.3s; }
-.navlink:hover { background-size: 100% 3px; }
+/* Sky panels: blue at the top, lilac at the sides, aqua at the bottom, drifting slowly */
+.sky { position: relative; isolation: isolate; overflow: hidden; background: #2f6cb6; }
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background:
+    radial-gradient(38% 60% at 104% 66%, #b79cf5 10%, transparent),
+    radial-gradient(34% 52% at -4% 82%, #a9a4f6 10%, transparent),
+    radial-gradient(75% 34% at 52% 104%, #66dbdd 15%, transparent),
+    radial-gradient(90% 44% at 50% 96%, #6bb1ff 10%, transparent),
+    radial-gradient(50% 42% at 70% 0%, #3f80d0, transparent);
+  animation: sky 16s ease-in-out infinite alternate;
+}
+@keyframes sky {
+  from { transform: translate(-3%, -2%) }
+  to { transform: translate(3%, 3%) }
+}
+.sky-soft { background: #7fb6f5; }
+.sky-soft::before {
+  background:
+    radial-gradient(60% 40% at 30% 12%, #d9c6fb 10%, transparent),
+    radial-gradient(60% 46% at 90% 40%, #cfeefb 10%, transparent),
+    radial-gradient(60% 40% at 10% 58%, #b8f0ee 10%, transparent),
+    radial-gradient(110% 32% at 50% 104%, #2a63ab 10%, transparent);
+}
+main ::selection { background: #6bb1ff; color: #071a31; }
+
+.navlink { background: linear-gradient(#4890e3, #4890e3) 0 100% / 0 2px no-repeat; transition: background-size 0.3s; }
+.navlink:hover { background-size: 100% 2px; }
 
 /* Entrances */
 @keyframes line-in { from { transform: translateY(105%) } }
@@ -45,13 +82,11 @@ body { font-family: var(--font-archivo), system-ui, sans-serif; }
 @keyframes drift { to { transform: translateX(-50%) } }
 .drift { animation: drift 32s linear infinite; }
 
-/* The call: three blocks as long as their share of the 30 minutes */
-@media (min-width: 768px) { .call-step { flex: calc(var(--grow) + 8) 1 0; min-width: 0; } }
+/* The call: each ring fills with its share of the 30 minutes */
 @supports (animation-timeline: view()) {
-  @keyframes fill { from { transform: scaleX(0) } }
-  .call-step .fill { animation: fill linear both; animation-timeline: view(); animation-range: entry 60% cover 42%; }
-  .call-step:nth-child(2) .fill { animation-range: entry 100% cover 50%; }
-  .call-step:nth-child(3) .fill { animation-range: cover 28% cover 58%; }
+  @keyframes ring { from { stroke-dashoffset: var(--len) } to { stroke-dashoffset: 0 } }
+  .dial { view-timeline: --dial; }
+  .ring-arc { animation: ring linear both; animation-timeline: --dial; animation-range: entry 60% cover 45%; }
 }
 
 /* Service scenes: the plain state is "before", .on plays the "after" */

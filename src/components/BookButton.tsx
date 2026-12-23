@@ -1,8 +1,13 @@
 import Link from "next/link";
 
-export default function BookButton({ className = "", children = "Book a 30-min consultation" }: { className?: string; children?: React.ReactNode }) {
+const LOOKS = {
+  dark: "bg-navy text-cream hover:bg-[#1b4a80]",
+  light: "bg-cream text-navy hover:bg-navy hover:text-cream",
+};
+
+export default function BookButton({ look = "dark", className = "", children = "Book a 30-min consultation" }: { look?: keyof typeof LOOKS; className?: string; children?: React.ReactNode }) {
   return (
-    <Link href="/book" className={`inline-grid min-h-13 place-items-center rounded-lg bg-brand px-6 text-center font-semibold text-navy transition-colors hover:bg-white hover:text-navy ${className}`}>
+    <Link href="/book" className={`inline-grid min-h-12 place-items-center rounded-xl px-5 text-center font-medium transition-colors ${LOOKS[look]} ${className}`}>
       {children}
     </Link>
   );

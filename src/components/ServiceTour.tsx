@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { SERVICES } from "@/lib/site";
 import Scene from "./Scene";
 
-const GROUND = ["bg-mint", "bg-[#ffe3db]", "bg-[#dbe9f6]"];
-
 /** Scroll through the services: the picture stays put and plays the one being read. On phones each has its own. */
 export default function ServiceTour() {
   const root = useRef<HTMLDivElement>(null);
@@ -30,19 +28,19 @@ export default function ServiceTour() {
     <div ref={root} className="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-2 lg:gap-16 lg:px-8">
       <div>
         {SERVICES.map((s, n) => (
-          <section key={s.id} id={s.id} data-service className="flex scroll-mt-24 flex-col justify-center py-10 lg:min-h-[82vh] lg:py-0">
-            <div className={`mb-6 min-h-80 overflow-hidden rounded-2xl lg:hidden ${GROUND[n % 3]}`}><Scene id={s.id} on={seen.includes(n)} /></div>
-            <h2 className="display text-4xl lg:text-5xl">{s.name}</h2>
-            <p className="mt-4 text-lg text-zinc-600">{s.problem}</p>
+          <section key={s.id} id={s.id} data-service className={`flex scroll-mt-24 flex-col justify-center py-10 transition-opacity duration-500 lg:min-h-[82vh] lg:py-0 ${n === active ? "" : "lg:opacity-50"}`}>
+            <div className="sky sky-soft mb-6 min-h-80 rounded-[2rem] lg:hidden"><Scene id={s.id} on={seen.includes(n)} /></div>
+            <h2 className="serif text-4xl lg:text-5xl">{s.name}</h2>
+            <p className="mt-4 text-lg text-navy/75">{s.problem}</p>
             <p className="mt-3 text-lg">{s.work}</p>
-            <ul className="mt-6 border-t border-zinc-300">
-              {s.get.map(g => <li key={g} className="border-b border-zinc-300 py-3 font-semibold">{g}</li>)}
+            <ul className="mt-6 border-t border-navy/15">
+              {s.get.map(g => <li key={g} className="border-b border-navy/15 py-3 font-medium">{g}</li>)}
             </ul>
           </section>
         ))}
       </div>
       <div className="hidden lg:block">
-        <div className={`sticky top-28 h-[calc(100vh-9rem)] max-h-[680px] overflow-hidden rounded-3xl transition-colors duration-700 ${GROUND[active % 3]}`}>
+        <div className="sky sky-soft sticky! top-24 h-[calc(100vh-8rem)] max-h-[680px] rounded-[2.5rem]">
           {SERVICES.map((s, n) => (
             <div key={s.id} aria-hidden={n !== active} className={`absolute inset-0 transition duration-500 ${n === active ? "" : n < active ? "invisible -translate-y-16 opacity-0" : "invisible translate-y-16 opacity-0"}`}>
               <Scene id={s.id} on={n === active} />

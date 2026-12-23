@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ReturnsPage() {
   return (
     <main className="bg-white min-h-screen">
-      <section className="bg-gradient-to-br from-rose-50 to-white py-16">
+      <section className="bg-gradient-to-br from-blue-50 to-white py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl font-bold text-zinc-900 mb-4">Returns & Refunds</h1>
           <p className="text-zinc-500">Last updated: May 2025</p>
@@ -18,15 +18,15 @@ export default function ReturnsPage() {
 
       <section className="py-14 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-        <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 flex items-center gap-4">
-          <div className="w-12 h-12 bg-rose-500 rounded-full flex items-center justify-center flex-shrink-0">
+        <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex items-center gap-4">
+          <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
             <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </div>
           <div>
-            <p className="font-bold text-rose-700 text-lg">30-Day Hassle-Free Returns</p>
-            <p className="text-rose-600 text-sm">Not satisfied? Return it within 30 days for a full refund.</p>
+            <p className="font-bold text-blue-700 text-lg">30-Day Hassle-Free Returns</p>
+            <p className="text-blue-600 text-sm">Not satisfied? Return it within 30 days for a full refund.</p>
           </div>
         </div>
 
@@ -43,7 +43,7 @@ export default function ReturnsPage() {
               "Accompanied by proof of purchase (order number or receipt)",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3 text-zinc-600 text-sm">
-                <svg className="w-4 h-4 text-rose-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-4 h-4 text-blue-700 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 {item}
@@ -81,7 +81,7 @@ export default function ReturnsPage() {
               { step: "4", title: "Receive Your Refund", desc: "Once we receive and inspect your return (typically 3–5 business days), we will process your refund to the original payment method." },
             ].map(({ step, title, desc }) => (
               <div key={step} className="flex gap-4">
-                <div className="w-8 h-8 bg-rose-500 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 mt-0.5">
+                <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 mt-0.5">
                   {step}
                 </div>
                 <div>
@@ -125,7 +125,7 @@ export default function ReturnsPage() {
           <h2 className="text-xl font-bold text-zinc-900 mb-4">Damaged or Incorrect Items</h2>
           <p className="text-zinc-600 leading-relaxed">
             If you received a damaged, defective, or incorrect item, please contact us immediately at{" "}
-            <a href="mailto:support@kareembaksh.com" className="text-rose-500 hover:underline">support@kareembaksh.com</a>{" "}
+            <a href="mailto:support@kareembaksh.com" className="text-blue-700 hover:underline">support@kareembaksh.com</a>{" "}
             with a photo of the item. We will send a replacement or issue a full refund at no cost to you, including covering return shipping.
           </p>
         </div>
@@ -133,7 +133,7 @@ export default function ReturnsPage() {
         <div className="border-t border-zinc-100 pt-8">
           <p className="text-sm text-zinc-500">
             Need help with a return?{" "}
-            <a href="mailto:support@kareembaksh.com" className="text-rose-500 hover:underline font-medium">Contact our support team</a> and we'll guide you through the process.
+            <a href="mailto:support@kareembaksh.com" className="text-blue-700 hover:underline font-medium">Contact our support team</a> and we'll guide you through the process.
           </p>
         </div>
       </section>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ShippingPage() {
   return (
     <main className="bg-white min-h-screen">
-      <section className="bg-gradient-to-br from-rose-50 to-white py-16">
+      <section className="bg-gradient-to-br from-blue-50 to-white py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl font-bold text-zinc-900 mb-4">Shipping Policy</h1>
           <p className="text-zinc-500">Last updated: May 2025</p>
@@ -18,15 +18,15 @@ export default function ShippingPage() {
 
       <section className="py-14 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-        <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 flex items-center gap-4">
-          <div className="w-12 h-12 bg-rose-500 rounded-full flex items-center justify-center flex-shrink-0">
+        <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 flex items-center gap-4">
+          <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
             <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
           </div>
           <div>
-            <p className="font-bold text-rose-700 text-lg">Free Shipping on Every Order</p>
-            <p className="text-rose-600 text-sm">No minimum purchase required. Free shipping always.</p>
+            <p className="font-bold text-blue-700 text-lg">Free Shipping on Every Order</p>
+            <p className="text-blue-600 text-sm">No minimum purchase required. Free shipping always.</p>
           </div>
         </div>
 
@@ -52,12 +52,12 @@ export default function ShippingPage() {
                 <tr>
                   <td className="px-5 py-3 text-zinc-700">Standard Shipping</td>
                   <td className="px-5 py-3 text-zinc-600">7–15 business days</td>
-                  <td className="px-5 py-3 text-rose-600 font-semibold">FREE</td>
+                  <td className="px-5 py-3 text-blue-600 font-semibold">FREE</td>
                 </tr>
                 <tr className="bg-zinc-50/50">
                   <td className="px-5 py-3 text-zinc-700">Expedited Shipping</td>
                   <td className="px-5 py-3 text-zinc-600">3–7 business days</td>
-                  <td className="px-5 py-3 text-rose-600 font-semibold">FREE</td>
+                  <td className="px-5 py-3 text-blue-600 font-semibold">FREE</td>
                 </tr>
               </tbody>
             </table>
@@ -86,7 +86,7 @@ export default function ShippingPage() {
           </p>
           <a
             href="/track-order"
-            className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold px-6 py-3 rounded-full transition-colors text-sm"
+            className="inline-flex items-center gap-2 bg-navy hover:bg-[#1b4a80] text-white font-semibold px-6 py-3 rounded-full transition-colors text-sm"
           >
             Track Your Order
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -99,7 +99,7 @@ export default function ShippingPage() {
           <h2 className="text-xl font-bold text-zinc-900 mb-4">Missing or Delayed Packages</h2>
           <p className="text-zinc-600 leading-relaxed">
             If your tracking shows "delivered" but you haven't received your package, please check with neighbors and your building mailroom first. If you still cannot locate your package, contact us at{" "}
-            <a href="mailto:support@kareembaksh.com" className="text-rose-500 hover:underline">support@kareembaksh.com</a>{" "}
+            <a href="mailto:support@kareembaksh.com" className="text-blue-700 hover:underline">support@kareembaksh.com</a>{" "}
             within <strong>7 days</strong> of the delivery date and we will investigate immediately.
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function ShippingPage() {
         <div className="border-t border-zinc-100 pt-8">
           <p className="text-sm text-zinc-500">
             Questions about your shipment?{" "}
-            <a href="mailto:support@kareembaksh.com" className="text-rose-500 hover:underline font-medium">Contact our support team</a>.
+            <a href="mailto:support@kareembaksh.com" className="text-blue-700 hover:underline font-medium">Contact our support team</a>.
           </p>
         </div>
       </section>

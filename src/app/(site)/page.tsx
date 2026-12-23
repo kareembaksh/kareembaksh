@@ -1,15 +1,14 @@
-import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
 import HeroDesk from "@/components/HeroDesk";
-import { SERVICES } from "@/lib/site";
+import ServicePicker from "@/components/ServicePicker";
 
 const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
 const CALL = [
-  { from: "First 5 minutes", title: "Your goals", text: "What you sell, where you sell it and what you want to change.", grow: 5 },
-  { from: "Next 15 minutes", title: "Your store, together", text: "We open your listings, ads or account and go through them with you.", grow: 15 },
-  { from: "Last 10 minutes", title: "What to fix first", text: "You leave with a short list of changes, in the order to make them.", grow: 10 },
+  { title: "Your goals", text: "What you sell, where you sell it and what you want to change.", start: 0, minutes: 5 },
+  { title: "Your store, together", text: "We open your listings, ads or account and go through them with you.", start: 5, minutes: 15 },
+  { title: "What to fix first", text: "You leave with a short list of changes, in the order to make them.", start: 20, minutes: 10 },
 ];
 
 const QUESTIONS = [
@@ -19,53 +18,52 @@ const QUESTIONS = [
   { q: "Can you guarantee more sales?", a: "No one can promise that, because buyers and platforms make those decisions. We tell you what we would change and why, and how to check whether it worked." },
 ];
 
+/** A 30-minute dial with this part of the call marked on it */
+function Ring({ start, minutes }: { start: number; minutes: number }) {
+  const round = 2 * Math.PI * 70;
+  const len = (minutes / 30) * round;
+  return (
+    <svg viewBox="0 0 200 200" className="h-4/5" role="img" aria-label={`Minutes ${start} to ${start + minutes}`}>
+      <circle cx="100" cy="100" r="92" fill="#fff" />
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#e4effc" strokeWidth="18" />
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#2c6fc0" strokeWidth="18" strokeDasharray={`${len} ${round}`} transform={`rotate(${(start / 30) * 360 - 90} 100 100)`} className="ring-arc" style={{ "--len": `${len}px` } as React.CSSProperties} />
+      <text x="100" y="106" textAnchor="middle" fontSize="42" fontWeight="500" fill="#071a31">{minutes}</text>
+      <text x="100" y="130" textAnchor="middle" fontSize="18" fill="#071a31">minutes</text>
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <main>
       <HeroDesk />
 
-      <section className="py-16 lg:py-24">
-        <div className={WRAP}>
-          <h2 className="display text-4xl sm:text-5xl">What we help with</h2>
-          <ul className="mt-10 border-t-2 border-navy">
-            {SERVICES.map(s => (
-              <li key={s.id} className="border-b border-zinc-300">
-                <Link href={`/services#${s.id}`} className="service-row group grid gap-1 py-6 md:grid-cols-[2fr_3fr_auto] md:items-center md:gap-8">
-                  <span className="text-2xl font-bold lg:text-3xl">{s.name}</span>
-                  <span className="text-lg text-zinc-600 transition-colors group-hover:text-navy">{s.problem}</span>
-                  <svg viewBox="0 0 40 24" fill="none" aria-hidden="true" className="hidden h-6 w-10 transition-transform duration-300 group-hover:translate-x-2 md:block"><path d="M1 12h36M27 2l10 10-10 10" stroke="currentColor" strokeWidth="3" /></svg>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <section className="py-16 lg:py-28"><div className={WRAP}><ServicePicker /></div></section>
 
-      <section id="consultation" className="scroll-mt-18 bg-mint py-16 lg:py-24">
+      <section id="consultation" className="scroll-mt-18 bg-paper py-16 lg:py-28">
         <div className={WRAP}>
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">How the 30 minutes work</h2>
-          <ol className="mt-12 grid gap-10 md:flex md:gap-4">
+          <h2 className="display mx-auto max-w-xl text-center text-4xl sm:text-6xl">How the 30 minutes work</h2>
+          <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {CALL.map(c => (
-              <li key={c.title} style={{ "--grow": c.grow } as React.CSSProperties} className="call-step">
-                <div className="h-5 overflow-hidden rounded bg-white"><div className="fill h-full origin-left bg-navy" /></div>
-                <p className="mt-4 font-semibold">{c.from}</p>
-                <h3 className="mt-1 text-2xl font-bold">{c.title}</h3>
-                <p className="mt-2 max-w-sm text-lg">{c.text}</p>
+              <li key={c.title} className="dial">
+                <div className="sky sky-soft grid aspect-[4/3] place-items-center rounded-[2rem]"><Ring start={c.start} minutes={c.minutes} /></div>
+                <h3 className="mt-5 text-xl font-medium">{c.title}</h3>
+                <p className="mt-1 max-w-sm text-lg text-navy/80">{c.text}</p>
               </li>
             ))}
           </ol>
-          <BookButton className="mt-12 bg-navy! text-white! hover:bg-[#1c456d]!" />
+          <p className="mt-12 text-center"><BookButton /></p>
         </div>
       </section>
 
-      <section id="questions" className="scroll-mt-18 py-16 lg:py-24">
+      <section id="questions" className="scroll-mt-18 py-16 lg:py-28">
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16`}>
-          <h2 className="display text-4xl sm:text-5xl">Questions sellers ask</h2>
-          <div className="border-t-2 border-navy">
+          <h2 className="serif text-4xl sm:text-5xl">Questions sellers ask</h2>
+          <div className="border-t border-navy/15">
             {QUESTIONS.map((x, i) => (
-              <details key={x.q} open={i === 0} className="border-b border-zinc-300">
-                <summary className="cursor-pointer py-5 text-xl font-bold">{x.q}</summary>
-                <p className="max-w-2xl pb-6 text-lg text-zinc-700">{x.a}</p>
+              <details key={x.q} open={i === 0} className="border-b border-navy/15">
+                <summary className="cursor-pointer py-5 text-xl font-medium">{x.q}</summary>
+                <p className="max-w-2xl pb-6 text-lg text-navy/80">{x.a}</p>
               </details>
             ))}
           </div>

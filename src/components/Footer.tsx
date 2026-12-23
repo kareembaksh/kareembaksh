@@ -6,18 +6,18 @@ const link = "inline-block py-1 underline-offset-4 hover:underline";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy text-white">
+    <footer className="bg-navy text-cream">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] lg:px-8">
         <div>
           <KbMark light className="h-14 w-14" />
           <p className="mt-4 max-w-56">Ecommerce consulting for sellers on every platform.</p>
         </div>
         <div>
-          <h2 className="mb-2 font-bold">Services</h2>
+          <h2 className="mb-2 font-medium text-cream/70">Services</h2>
           <ul>{SERVICES.map(s => <li key={s.id}><Link href={`/services#${s.id}`} className={link}>{s.name}</Link></li>)}</ul>
         </div>
         <div>
-          <h2 className="mb-2 font-bold">Company</h2>
+          <h2 className="mb-2 font-medium text-cream/70">Company</h2>
           <ul>
             <li><Link href="/book" className={link}>Book a consultation</Link></li>
             <li><Link href="/#questions" className={link}>Questions</Link></li>
@@ -26,7 +26,7 @@ export default function Footer() {
           </ul>
         </div>
         <address className="not-italic">
-          <h2 className="mb-2 font-bold">Contact</h2>
+          <h2 className="mb-2 font-medium text-cream/70">Contact</h2>
           <ul>
             <li><a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a></li>
             <li><a href={SITE.phoneHref} className={link}>{SITE.phone}</a></li>
