@@ -1,11 +1,33 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
+import Cover from "@/components/Cover";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
 import PlatformDesk from "@/components/PlatformDesk";
+import ServiceIcon from "@/components/ServiceIcon";
 import WeekBoard from "@/components/WeekBoard";
-import { SERVICES } from "@/lib/site";
+import { POSTS } from "@/lib/posts";
+import { SERVICES, SITE } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Tells search engines who runs the site */
+const BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "KB Ecommerce",
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/apple-icon.png`,
+  image: `${SITE.url}/opengraph-image.png`,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: { "@type": "PostalAddress", addressLocality: "Jamaica", addressRegion: "NY", postalCode: "11432", addressCountry: "US" },
+  openingHours: "Mo-Fr 09:00-17:00",
+  makesOffer: SERVICES.map(s => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.work } })),
+};
 
 const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
@@ -68,9 +90,21 @@ function Ring({ start, minutes }: { start: number; minutes: number }) {
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS) }} />
       <Hero />
 
       <PlatformDesk />
+
+      <section id="services" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
+        <h2 data-rise="" data-letters="" className="display mx-auto max-w-2xl text-center text-4xl sm:text-6xl"><Letters>Everything we can run for you</Letters></h2>
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:mt-14 lg:grid-cols-5">
+          {SERVICES.map(s => (
+            <li key={s.id} data-rise="">
+              <Link href={`/services#${s.id}`} className="flex h-full min-h-32 flex-col justify-between gap-6 rounded-3xl bg-paper p-5 text-lg font-medium leading-snug transition-colors hover:bg-navy hover:text-cream lg:min-h-40"><ServiceIcon id={s.id} className="h-8 w-8" />{s.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="week" className="sky mx-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:py-24">
         <div className={WRAP}>
@@ -127,7 +161,23 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="pt-2 sm:pt-6"><Booking /></div>
+      <section id="guides" className={`${WRAP} py-16 lg:py-28`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+          <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Read before you spend</Letters></h2>
+          <Link href="/blog" className="py-1 text-lg font-medium underline underline-offset-4">All guides</Link>
+        </div>
+        <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
+          {POSTS.slice(0, 3).map(p => (
+            <article key={p.slug} data-rise="" className="group relative">
+              <Cover id={p.service} />
+              <h3 className="mt-5 text-xl font-medium"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h3>
+              <p className="mt-2 text-lg text-navy/80">{p.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <Booking />
     </main>
   );
 }

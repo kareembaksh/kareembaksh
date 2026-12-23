@@ -649,7 +649,7 @@ export default function AdminPanel() {
               value={pw}
               onChange={e => { setPw(e.target.value); setAuthError(""); }}
               onKeyDown={e => e.key === "Enter" && handleAuth()}
-              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+              placeholder="••••••••"
               className="w-full border border-zinc-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
             />
           </div>
@@ -697,7 +697,7 @@ export default function AdminPanel() {
         <div className="flex items-center gap-3"><KBIcon/><span className="font-bold text-base">KB Admin Panel</span></div>
         <div className="flex items-center gap-5 text-sm">
           <span className="text-xs text-zinc-400 font-mono hidden sm:inline">{user?.email}</span>
-          <a href="/" target="_blank" className="text-zinc-400 hover:text-white transition-colors">View Store â†—</a>
+          <a href="/" target="_blank" className="text-zinc-400 hover:text-white transition-colors">View Store ↗</a>
           <button onClick={handleLogout} className="text-zinc-400 hover:text-white transition-colors">Sign Out</button>
         </div>
       </header>
@@ -824,7 +824,7 @@ export default function AdminPanel() {
                         {/* Info */}
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-zinc-900 truncate">{r.productName}</p>
-                          <p className="text-[11px] text-zinc-400 truncate">{r.author} Â· <Stars n={r.rating}/></p>
+                          <p className="text-[11px] text-zinc-400 truncate">{r.author} · <Stars n={r.rating}/></p>
                         </div>
                         {/* Actions */}
                         <div className="flex items-center gap-1 flex-shrink-0">
@@ -832,12 +832,12 @@ export default function AdminPanel() {
                             onClick={e=>{e.stopPropagation();setRevStatus(r.id,"Approved");}}
                             className="w-7 h-7 rounded-lg bg-green-100 hover:bg-green-200 text-green-700 font-bold text-sm flex items-center justify-center transition-colors"
                             title="Approve"
-                          >âœ“</button>
+                          >✓</button>
                           <button
                             onClick={e=>{e.stopPropagation();setRevStatus(r.id,"Rejected");}}
                             className="w-7 h-7 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 font-bold text-sm flex items-center justify-center transition-colors"
                             title="Reject"
-                          >âœ•</button>
+                          >✕</button>
                         </div>
                       </div>
                     ))}
@@ -986,11 +986,11 @@ export default function AdminPanel() {
                 {/* Pagination footer */}
                 <div className="px-5 py-3.5 border-t border-zinc-100 bg-zinc-50/50 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
                   <p className="text-xs text-zinc-500">
-                    Showing <span className="font-semibold text-zinc-800">{filteredProducts.length > 0 ? (prodPage - 1) * 15 + 1 : 0}</span>â€“<span className="font-semibold text-zinc-800">{Math.min(prodPage * 15, filteredProductsAll.length)}</span> of <span className="font-semibold text-zinc-800">{filteredProductsAll.length}</span> products
-                    {totalProdPages > 1 && <span className="ml-2 text-zinc-400">Â· Page <span className="font-semibold text-zinc-600">{prodPage}</span> of {totalProdPages}</span>}
+                    Showing <span className="font-semibold text-zinc-800">{filteredProducts.length > 0 ? (prodPage - 1) * 15 + 1 : 0}</span>–<span className="font-semibold text-zinc-800">{Math.min(prodPage * 15, filteredProductsAll.length)}</span> of <span className="font-semibold text-zinc-800">{filteredProductsAll.length}</span> products
+                    {totalProdPages > 1 && <span className="ml-2 text-zinc-400">· Page <span className="font-semibold text-zinc-600">{prodPage}</span> of {totalProdPages}</span>}
                   </p>
                   <div className="flex items-center gap-1">
-                    <button onClick={()=>setProdPage(p=>Math.max(1, p-1))} disabled={prodPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">â† Prev</button>
+                    <button onClick={()=>setProdPage(p=>Math.max(1, p-1))} disabled={prodPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">← Prev</button>
                     {Array.from({length: totalProdPages}, (_,i)=>i+1).filter(n=>n===1||n===totalProdPages||Math.abs(n-prodPage)<=1).reduce<(number|string)[]>((acc,n,idx,arr)=>{ if(idx>0&&(n as number)-(arr[idx-1] as number)>1) acc.push('...'); acc.push(n); return acc; },[]).map((n,i)=>
                       typeof n==='string' ? <span key={i} className="px-2 text-zinc-400 text-xs">…</span> :
                       <button key={i} onClick={()=>setProdPage(n as number)} className={`min-w-[32px] h-8 text-xs font-semibold rounded-lg border transition-colors ${prodPage===n?'bg-rose-500 border-rose-500 text-white shadow-sm shadow-rose-200':'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100'}`}>{n}</button>
@@ -1040,7 +1040,7 @@ export default function AdminPanel() {
                               <img src={src} alt={`extra ${i+1}`} className="w-20 h-20 object-cover rounded-xl border border-zinc-200"/>
                             )}
                             <button type="button" onClick={() => removeExtraImg(i)}
-                              className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">âœ•</button>
+                              className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
                           </div>
                         );
                       })}
@@ -1077,7 +1077,7 @@ export default function AdminPanel() {
                 <div className="p-6 border-b border-zinc-100 space-y-4">
                   <p className="text-sm font-semibold text-zinc-800">Ratings & Display Position</p>
                   <div className="grid grid-cols-2 gap-4">
-                    <div><label className="block text-xs font-medium text-zinc-600 mb-1.5">Rating (1â€“5)</label><input type="number" step="0.1" min="1" max="5" value={form.rating} onChange={e=>setForm(f=>({...f,rating:parseFloat(e.target.value)||4.5}))} className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"/></div>
+                    <div><label className="block text-xs font-medium text-zinc-600 mb-1.5">Rating (1–5)</label><input type="number" step="0.1" min="1" max="5" value={form.rating} onChange={e=>setForm(f=>({...f,rating:parseFloat(e.target.value)||4.5}))} className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"/></div>
                     <div><label className="block text-xs font-medium text-zinc-600 mb-1.5">Review Count</label><input type="number" min="0" value={form.reviews} onChange={e=>setForm(f=>({...f,reviews:parseInt(e.target.value)||0}))} className="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"/></div>
                   </div>
                   <div>
@@ -1175,9 +1175,9 @@ export default function AdminPanel() {
                   <select value={stockQtyOp} onChange={e=>{setStockQtyOp(e.target.value as any);setStockPage(1);}} className="border border-zinc-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white text-zinc-700">
                     <option value="off">Quantity (any)</option>
                     <option value="lt">Qty &lt; …</option>
-                    <option value="lte">Qty â‰¤ …</option>
+                    <option value="lte">Qty ≤ …</option>
                     <option value="gt">Qty &gt; …</option>
-                    <option value="gte">Qty â‰¥ …</option>
+                    <option value="gte">Qty ≥ …</option>
                   </select>
                   {/* Qty value input (only shown when op selected) */}
                   {stockQtyOp !== "off" && (
@@ -1226,7 +1226,7 @@ export default function AdminPanel() {
                             <td className="px-4 py-3">
                               <div className="flex items-center justify-end gap-1.5">
                                 <button onClick={()=>updateStock(p.id, p.quantity-10)} className="px-2 py-1 text-xs font-semibold bg-zinc-100 text-zinc-600 hover:bg-zinc-200 rounded-lg transition-colors">-10</button>
-                                <button onClick={()=>updateStock(p.id, p.quantity-1)} className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 hover:bg-zinc-200 font-bold text-base transition-colors">âˆ’</button>
+                                <button onClick={()=>updateStock(p.id, p.quantity-1)} className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-100 text-zinc-600 hover:bg-zinc-200 font-bold text-base transition-colors">−</button>
                                 {/* Inline editable qty */}
                                 {editingQty === p.id ? (
                                   <input
@@ -1267,11 +1267,11 @@ export default function AdminPanel() {
                   {/* ─ Pagination footer (same style as Products) ─ */}
                   <div className="px-5 py-3.5 border-t border-zinc-100 bg-zinc-50/50 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
                     <p className="text-xs text-zinc-500">
-                      Showing <span className="font-semibold text-zinc-800">{stockProducts.length>0?(stockPage-1)*PER_PAGE+1:0}</span>â€“<span className="font-semibold text-zinc-800">{Math.min(stockPage*PER_PAGE,stockProducts.length)}</span> of <span className="font-semibold text-zinc-800">{stockProducts.length}</span> products
-                      {totalStockPages>1&&<span className="ml-2 text-zinc-400">Â· Page <span className="font-semibold text-zinc-600">{stockPage}</span> of {totalStockPages}</span>}
+                      Showing <span className="font-semibold text-zinc-800">{stockProducts.length>0?(stockPage-1)*PER_PAGE+1:0}</span>–<span className="font-semibold text-zinc-800">{Math.min(stockPage*PER_PAGE,stockProducts.length)}</span> of <span className="font-semibold text-zinc-800">{stockProducts.length}</span> products
+                      {totalStockPages>1&&<span className="ml-2 text-zinc-400">· Page <span className="font-semibold text-zinc-600">{stockPage}</span> of {totalStockPages}</span>}
                     </p>
                     <div className="flex items-center gap-1">
-                      <button onClick={()=>setStockPage(p=>Math.max(1,p-1))} disabled={stockPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">â† Prev</button>
+                      <button onClick={()=>setStockPage(p=>Math.max(1,p-1))} disabled={stockPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">← Prev</button>
                       {Array.from({length:totalStockPages},(_,i)=>i+1).filter(n=>n===1||n===totalStockPages||Math.abs(n-stockPage)<=1).reduce<(number|string)[]>((acc,n,idx,arr)=>{if(idx>0&&(n as number)-(arr[idx-1] as number)>1)acc.push('...');acc.push(n);return acc;},[]).map((n,i)=>
                         typeof n==='string'
                           ? <span key={i} className="px-2 text-zinc-400 text-xs">…</span>
@@ -1311,7 +1311,7 @@ export default function AdminPanel() {
                     <tbody className="divide-y divide-zinc-100">
                       {filteredOrders.map(o=>(
                         <tr key={o.id} className="hover:bg-zinc-50 cursor-pointer transition-colors" onClick={()=>openOrder(o)}>
-                          <td className="px-4 py-3"><p className="font-mono text-xs font-semibold text-zinc-900">{o.id}</p>{o.tracking&&<p className="text-xs text-zinc-400 truncate max-w-[130px]">ðŸšš {o.tracking}</p>}</td>
+                          <td className="px-4 py-3"><p className="font-mono text-xs font-semibold text-zinc-900">{o.id}</p>{o.tracking&&<p className="text-xs text-zinc-400 truncate max-w-[130px]">🚚 {o.tracking}</p>}</td>
                           <td className="px-4 py-3"><p className="font-medium text-zinc-900 text-xs">{o.customer.name}</p><p className="text-zinc-400 text-xs">{o.customer.email}</p></td>
                           <td className="px-4 py-3 text-xs text-zinc-500 whitespace-nowrap">{fmt(o.date)}</td>
                           <td className="px-4 py-3 text-xs text-zinc-600">{o.items.length} item{o.items.length!==1?"s":""}</td>
@@ -1330,11 +1330,11 @@ export default function AdminPanel() {
                 </div>
                 <div className="px-5 py-4 border-t border-zinc-100 bg-zinc-50 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
                   <div className="text-xs text-zinc-500">
-                    Showing <span className="font-semibold text-zinc-900">{filteredOrders.length > 0 ? (orderPage - 1) * 10 + 1 : 0}</span>â€“<span className="font-semibold text-zinc-900">{Math.min(orderPage * 10, filteredOrdersAll.length)}</span> of <span className="font-semibold text-zinc-900">{filteredOrdersAll.length}</span> orders
-                    {totalOrderPages > 1 && <span className="ml-2 text-zinc-400">Â· Page <span className="font-semibold text-zinc-700">{orderPage}</span> of <span className="font-semibold text-zinc-700">{totalOrderPages}</span></span>}
+                    Showing <span className="font-semibold text-zinc-900">{filteredOrders.length > 0 ? (orderPage - 1) * 10 + 1 : 0}</span>–<span className="font-semibold text-zinc-900">{Math.min(orderPage * 10, filteredOrdersAll.length)}</span> of <span className="font-semibold text-zinc-900">{filteredOrdersAll.length}</span> orders
+                    {totalOrderPages > 1 && <span className="ml-2 text-zinc-400">· Page <span className="font-semibold text-zinc-700">{orderPage}</span> of <span className="font-semibold text-zinc-700">{totalOrderPages}</span></span>}
                   </div>
                   <div className="flex items-center gap-1">
-                    <button onClick={()=>setOrderPage(p=>Math.max(1,p-1))} disabled={orderPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">â† Prev</button>
+                    <button onClick={()=>setOrderPage(p=>Math.max(1,p-1))} disabled={orderPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">← Prev</button>
                     {Array.from({length: totalOrderPages}, (_,i)=>i+1).filter(n=>n===1||n===totalOrderPages||Math.abs(n-orderPage)<=1).reduce<(number|string)[]>((acc,n,idx,arr)=>{ if(idx>0&&(n as number)-(arr[idx-1] as number)>1) acc.push('...'); acc.push(n); return acc; },[]).map((n,i)=>
                       typeof n==='string' ? <span key={i} className="px-2 text-zinc-400 text-xs">…</span> :
                       <button key={i} onClick={()=>setOrderPage(n as number)} className={`min-w-[32px] h-8 text-xs font-semibold rounded-lg border transition-colors ${orderPage===n?'bg-rose-500 border-rose-500 text-white':'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100'}`}>{n}</button>
@@ -1376,7 +1376,7 @@ export default function AdminPanel() {
                     {selOrder.items.map((item,i)=>(
                       <div key={i} className="flex items-center gap-4 px-6 py-4">
                         <div className="w-14 h-14 rounded-xl overflow-hidden bg-zinc-100 flex-shrink-0 border border-zinc-200"><img src={item.image} alt={item.name} className="w-full h-full object-cover"/></div>
-                        <div className="flex-1 min-w-0"><p className="font-medium text-zinc-900 text-sm truncate">{item.name}</p><p className="text-xs text-zinc-400">Qty: {item.qty} Ã— ${item.price.toFixed(2)}</p></div>
+                        <div className="flex-1 min-w-0"><p className="font-medium text-zinc-900 text-sm truncate">{item.name}</p><p className="text-xs text-zinc-400">Qty: {item.qty} × ${item.price.toFixed(2)}</p></div>
                         <p className="font-semibold text-zinc-900 text-sm flex-shrink-0">${(item.price*item.qty).toFixed(2)}</p>
                       </div>
                     ))}
@@ -1422,7 +1422,7 @@ export default function AdminPanel() {
                               <Stars n={r.rating}/>
                               <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${REV_STATUS_STYLES[r.status]}`}>{r.status}</span>
                             </div>
-                            <p className="text-xs text-zinc-400 mt-0.5">{r.email} Â· {fmt(r.date)} Â· <span className="text-zinc-500 font-medium">{r.productName}</span></p>
+                            <p className="text-xs text-zinc-400 mt-0.5">{r.email} · {fmt(r.date)} · <span className="text-zinc-500 font-medium">{r.productName}</span></p>
                           </div>
                         </div>
                         {/* Quick actions */}
@@ -1470,11 +1470,11 @@ export default function AdminPanel() {
               {/* Pagination */}
               <div className="flex-shrink-0 mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-xs text-zinc-500">
-                  Showing <span className="font-semibold text-zinc-900">{filteredReviews.length > 0 ? (revPage - 1) * 10 + 1 : 0}</span>â€“<span className="font-semibold text-zinc-900">{Math.min(revPage * 10, filteredReviewsAll.length)}</span> of <span className="font-semibold text-zinc-900">{filteredReviewsAll.length}</span> reviews
-                  {totalRevPages > 1 && <span className="ml-2 text-zinc-400">Â· Page <span className="font-semibold text-zinc-700">{revPage}</span> of <span className="font-semibold text-zinc-700">{totalRevPages}</span></span>}
+                  Showing <span className="font-semibold text-zinc-900">{filteredReviews.length > 0 ? (revPage - 1) * 10 + 1 : 0}</span>–<span className="font-semibold text-zinc-900">{Math.min(revPage * 10, filteredReviewsAll.length)}</span> of <span className="font-semibold text-zinc-900">{filteredReviewsAll.length}</span> reviews
+                  {totalRevPages > 1 && <span className="ml-2 text-zinc-400">· Page <span className="font-semibold text-zinc-700">{revPage}</span> of <span className="font-semibold text-zinc-700">{totalRevPages}</span></span>}
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={()=>setRevPage(p=>Math.max(1,p-1))} disabled={revPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">â† Prev</button>
+                  <button onClick={()=>setRevPage(p=>Math.max(1,p-1))} disabled={revPage===1} className="px-3 py-1.5 text-xs font-semibold bg-white border border-zinc-200 text-zinc-600 rounded-lg disabled:opacity-40 hover:bg-zinc-100 transition-colors">← Prev</button>
                   {Array.from({length: totalRevPages}, (_,i)=>i+1).filter(n=>n===1||n===totalRevPages||Math.abs(n-revPage)<=1).reduce<(number|string)[]>((acc,n,idx,arr)=>{ if(idx>0&&(n as number)-(arr[idx-1] as number)>1) acc.push('...'); acc.push(n); return acc; },[]).map((n,i)=>
                     typeof n==='string' ? <span key={i} className="px-2 text-zinc-400 text-xs">…</span> :
                     <button key={i} onClick={()=>setRevPage(n as number)} className={`min-w-[32px] h-8 text-xs font-semibold rounded-lg border transition-colors ${revPage===n?'bg-rose-500 border-rose-500 text-white':'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100'}`}>{n}</button>
@@ -1783,11 +1783,11 @@ export default function AdminPanel() {
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-xs font-medium text-zinc-600 mb-1.5">ðŸ—“ Start Date / Time <span className="text-zinc-400 font-normal">optional</span></label>
+                          <label className="block text-xs font-medium text-zinc-600 mb-1.5">🗓 Start Date / Time <span className="text-zinc-400 font-normal">optional</span></label>
                           <input type="datetime-local" value={promoForm.startAt||""} onChange={e=>setPromoForm(f=>({...f,startAt:e.target.value}))} className="w-full border border-zinc-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"/>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-zinc-600 mb-1.5">â° Expiry Date / Time <span className="text-zinc-400 font-normal">optional</span></label>
+                          <label className="block text-xs font-medium text-zinc-600 mb-1.5">⏰ Expiry Date / Time <span className="text-zinc-400 font-normal">optional</span></label>
                           <input type="datetime-local" value={promoForm.expiresAt||""} onChange={e=>setPromoForm(f=>({...f,expiresAt:e.target.value}))} className="w-full border border-zinc-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"/>
                         </div>
                       </div>
@@ -2035,7 +2035,7 @@ export default function AdminPanel() {
                             return (
                               <div key={i} className="relative group">
                                 {isVideo ? <video src={src} className="w-16 h-16 object-cover rounded-lg border border-zinc-200" muted playsInline /> : <img src={src} className="w-16 h-16 object-cover rounded-lg border border-zinc-200" />}
-                                <button type="button" onClick={() => setCatMgrMedia(prev => prev.filter((_, idx) => idx !== i))} className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">âœ•</button>
+                                <button type="button" onClick={() => setCatMgrMedia(prev => prev.filter((_, idx) => idx !== i))} className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
                               </div>
                             );
                           })}
@@ -2132,7 +2132,7 @@ export default function AdminPanel() {
                                     return (
                                       <div key={i} className="relative group">
                                         {isVideo ? <video src={src} className="w-16 h-16 object-cover rounded-lg border border-zinc-200" muted playsInline /> : <img src={src} className="w-16 h-16 object-cover rounded-lg border border-zinc-200" />}
-                                        <button type="button" onClick={() => setCatMgrEditMedia(prev => prev.filter((_, idx) => idx !== i))} className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">âœ•</button>
+                                        <button type="button" onClick={() => setCatMgrEditMedia(prev => prev.filter((_, idx) => idx !== i))} className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
                                       </div>
                                     );
                                   })}

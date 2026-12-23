@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Booking from "@/components/Booking";
 
 export const metadata: Metadata = {
-  title: "Book a call",
+  title: { absolute: "KB Ecommerce" },
+  alternates: { canonical: "/book" },
   description: "Book a 30-minute call with KB about running your store or brand.",
 };
 

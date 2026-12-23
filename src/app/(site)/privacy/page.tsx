@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy", description: "How KB handles your details." };
+export const metadata: Metadata = { title: "Privacy", alternates: { canonical: "/privacy" }, description: "How KB handles your details." };
 
 const PARTS = [
   ["What we receive", "When you email, call or book a consultation, we receive the details you give us: your name, contact details, store or product link, and what you want to talk about."],

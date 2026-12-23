@@ -6,6 +6,7 @@ import PlatformRow from "@/components/PlatformRow";
 
 export const metadata: Metadata = {
   title: "Services",
+  alternates: { canonical: "/services" },
   description: "Store and brand management, LLC setup, wholesale approval, listings, ads, stock and account problems, on Amazon, eBay, Temu and beyond.",
 };
 

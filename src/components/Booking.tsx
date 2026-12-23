@@ -53,7 +53,17 @@ function EmailRequest() {
   const [platforms, setPlatforms] = useState<string[]>([]);
   const [topic, setTopic] = useState(SERVICES[0].name);
   const [times, setTimes] = useState("");
+  const [copied, setCopied] = useState<"" | "yes" | "no">("");
   const body = `Hello KB,\n\nI would like to book a 30-minute consultation.\n\nPlatforms: ${platforms.join(", ") || "not selling yet"}\nTopic: ${topic}\nTimes that suit me: ${times || "any"}\nStore or product link: `;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(body);
+      setCopied("yes");
+    } catch {
+      setCopied("no");
+    }
+  }
 
   return (
     <div data-rise className="rounded-3xl bg-white p-5 text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)] sm:p-8">
@@ -74,6 +84,10 @@ function EmailRequest() {
       <input id="times" value={times} onChange={e => setTimes(e.target.value)} placeholder="Tuesday after 2pm Eastern" className="mt-2 min-h-12 w-full rounded-xl border border-navy/50 px-3 text-base placeholder-zinc-500" />
       <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("30-minute consultation")}&body=${encodeURIComponent(body)}`} className="mt-6 grid min-h-13 place-items-center rounded-xl bg-navy px-6 text-center font-medium text-cream transition-colors hover:bg-[#1b4a80]">Write the email for me</a>
       <p className="mt-3 text-navy/75">This opens your email app with the details filled in. Press send there, and we reply with a time.</p>
+      <p className="mt-3 text-navy/75">
+        Nothing opened? <button type="button" onClick={copy} className="py-1 font-medium text-navy underline underline-offset-4">Copy the message</button> and send it to {SITE.email}.
+        <span role="status" className="block font-medium text-navy">{copied === "yes" ? "Copied. Paste it into a new email." : copied === "no" ? "Your browser blocked copying. Email us in your own words instead." : ""}</span>
+      </p>
     </div>
   );
 }

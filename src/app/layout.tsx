@@ -11,7 +11,7 @@ const description = "KB runs ecommerce stores and brands on Amazon, eBay, Temu, 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "KB Ecommerce", template: "%s | KB" },
+  title: { default: "KB Ecommerce", template: "%s | KB Ecommerce" },
   description,
   openGraph: { siteName: "KB Ecommerce", type: "website", description },
 };

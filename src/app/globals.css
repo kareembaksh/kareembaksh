@@ -143,6 +143,8 @@ details[open]::details-content { height: auto; }
 @keyframes drift { to { transform: translateX(-50%) } }
 .drift { animation: drift 36s linear infinite; }
 .drift:hover { animation-play-state: paused; }
+.platform-name { padding: 0.1em 0.04em 0.15em 0; background-clip: text; -webkit-background-clip: text; color: transparent; }
+@media (forced-colors: active) { .platform-name { background: none; color: CanvasText; } }
 
 /* The call: each ring fills with its share of the 30 minutes */
 @supports (animation-timeline: view()) {

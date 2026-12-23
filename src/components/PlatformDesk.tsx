@@ -58,7 +58,6 @@ export default function PlatformDesk() {
             ))}
           </ul>
         </div></div>
-        <p className="mt-4 text-center text-sm text-navy/75">A sample product, not a real listing.</p>
       </div>
     </section>
   );

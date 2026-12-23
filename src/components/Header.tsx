@@ -39,10 +39,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 text-navy backdrop-blur">
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:gap-8 sm:px-6 lg:px-8">
         <Link href="/" onClick={shut} className="flex items-center gap-3" aria-label="KB, home">
           <KbMark />
-          <span className="display text-2xl">Ecommerce</span>
+          <span className="display text-2xl max-[359px]:hidden">Ecommerce</span>
         </Link>
         <nav aria-label="Main" className="mr-auto hidden items-center gap-7 lg:flex">
           <div ref={drop} className="relative" onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setServices(false); }}>
@@ -56,8 +56,8 @@ export default function Header() {
           </div>
           {LINKS.map(l => <Link key={l.href} href={l.href} onClick={shut} className="navlink py-2 font-medium">{l.label}</Link>)}
         </nav>
-        <span className="ml-auto hidden sm:block"><BookButton className="min-h-11!">Book a consultation</BookButton></span>
-        <button type="button" onClick={() => { setOpen(!open); setServices(false); }} aria-expanded={open} aria-controls="menu" className="min-h-11 px-1 font-medium max-sm:ml-auto lg:hidden">
+        <span className="ml-auto"><BookButton className="min-h-11! max-sm:px-4!"><span className="sm:hidden">Book</span><span className="hidden sm:inline">Book a consultation</span></BookButton></span>
+        <button type="button" onClick={() => { setOpen(!open); setServices(false); }} aria-expanded={open} aria-controls="menu" className="min-h-11 px-1 font-medium lg:hidden">
           {open ? "Close" : "Menu"}
         </button>
       </div>
