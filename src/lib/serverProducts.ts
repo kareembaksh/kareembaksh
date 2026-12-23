@@ -42,7 +42,8 @@ export async function getProductsServer(): Promise<Product[]> {
       if (stats && stats.count > 0) {
         return { ...p, rating: Number((stats.totalRating / stats.count).toFixed(1)), reviews: stats.count };
       }
-      return p;
+      // Only approved customer reviews count towards a rating
+      return { ...p, rating: 0, reviews: 0 };
     });
   } catch (error) {
     console.error("Failed to fetch products on server:", error);

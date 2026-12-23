@@ -67,7 +67,8 @@ function cartReducer(state: CartState, action: CartAction): CartState {
 interface CartContextType {
   items: CartItem[];
   selectedItems: CartItem[];
-  addToCart: (product: Product, qty?: number) => void;
+  /** Returns false when the shopper was sent to log in first */
+  addToCart: (product: Product, qty?: number) => boolean;
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, quantity: number) => void;
   clearCart: () => void;
@@ -79,6 +80,8 @@ interface CartContextType {
   cartTotal: number;
   selectedCount: number;
 }
+
+const PENDING_KEY = "kb_pending_item";
 
 const CartContext = createContext<CartContextType | null>(null);
 
@@ -97,6 +100,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       isInitialLoad.current = true;
       loadCartFS(user.uid).then((items) => {
         dispatch({ type: "LOAD", items });
+        try {
+          const pending = sessionStorage.getItem(PENDING_KEY);
+          if (pending) {
+            sessionStorage.removeItem(PENDING_KEY);
+            isInitialLoad.current = false;
+            dispatch({ type: "ADD", ...JSON.parse(pending) });
+          }
+        } catch {}
         // After loading, next state changes will trigger a save
         setTimeout(() => { isInitialLoad.current = false; }, 500);
       });
@@ -131,7 +142,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
         items: state.items,
         selectedItems,
         addToCart: (product, qty) => {
-          if (requireAuth()) dispatch({ type: "ADD", product, qty });
+          if (!user && !loading) {
+            // Keep the choice so it is in the cart after login
+            try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ product, qty })); } catch {}
+          }
+          if (!requireAuth()) return false;
+          dispatch({ type: "ADD", product, qty });
+          return true;
         },
         removeFromCart: (id) => {
           if (requireAuth()) dispatch({ type: "REMOVE", id });

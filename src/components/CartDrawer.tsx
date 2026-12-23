@@ -35,8 +35,9 @@ export default function CartDrawer({ open, onClose }: Props) {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ${
-          open ? "translate-x-0" : "translate-x-full"
+        inert={!open}
+        className={`fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white flex flex-col transform transition-transform duration-300 ${
+          open ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
       >
         {/* Header */}
@@ -46,7 +47,8 @@ export default function CartDrawer({ open, onClose }: Props) {
           </h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-zinc-100"
+            aria-label="Close cart"
+            className="w-11 h-11 flex items-center justify-center rounded-full hover:bg-zinc-100"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

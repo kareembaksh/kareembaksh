@@ -1,85 +1,90 @@
 "use client";
 
+import { useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Product } from "@/lib/types";
+import type { Product } from "@/lib/types";
+import { flyToCart } from "@/lib/flyToCart";
+import { isVideo, mediaOf } from "@/lib/media";
 import { useCart } from "./CartProvider";
-import MediaCarousel from "./MediaCarousel";
-
-const badgeColors: Record<string, string> = {
-  New: "bg-blue-500",
-  Sale: "bg-rose-500",
-  Popular: "bg-amber-500",
-  Hot: "bg-orange-500",
-};
+import { useQuickView } from "./QuickView";
+import Rating from "./Rating";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const openQuickView = useQuickView();
+  const photo = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(0);
+  const [hovered, setHovered] = useState(false); // extra photos load on first hover only
+  const [added, setAdded] = useState(false);
+
+  const media = mediaOf(product).slice(0, 6);
+
+  // Sweep the mouse across the photo to flick through the others
+  function scrub(e: PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse" || media.length < 2) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setHovered(true);
+    setShown(Math.max(0, Math.min(media.length - 1, Math.floor(((e.clientX - r.left) / r.width) * media.length))));
+  }
+
+  function add() {
+    if (!addToCart(product)) return;
+    flyToCart(photo.current);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1600);
+  }
 
   return (
-    <div className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-zinc-100">
-      {/* Badge */}
-      {product.badge && (
-        <span className={`absolute top-3 left-3 z-10 text-white text-xs font-bold px-2.5 py-1 rounded-full ${badgeColors[product.badge]}`}>
-          {product.badge}
-        </span>
-      )}
-
-      {/* Image */}
-      <Link href={`/products/${product.id}`}>
-        <div className="relative h-56 bg-zinc-100 overflow-hidden pointer-events-none">
-          <MediaCarousel
-            media={[product.image, ...(product.images || [])].filter(Boolean)}
-            alt={product.name}
-            imgClassName="object-cover group-hover:scale-105 transition-transform duration-500"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
-        </div>
-      </Link>
-
-      {/* Info */}
-      <div className="p-4">
-        <p className="text-xs text-zinc-400 font-medium uppercase tracking-wider mb-1">{product.category}</p>
-        <Link href={`/products/${product.id}`}>
-          <h3 className="text-sm font-semibold text-zinc-900 leading-snug hover:text-rose-500 transition-colors line-clamp-2">
-            {product.name}
-          </h3>
+    <article className="group flex h-full flex-col">
+      <div ref={photo} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-zinc-100">
+        <Link href={`/products/${product.id}`} aria-label={product.name} tabIndex={-1} onPointerMove={scrub} onPointerLeave={() => setShown(0)} className="absolute inset-0">
+          {(hovered ? media : media.slice(0, 1)).map((src, i) => {
+            const cls = `absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${i === shown ? "opacity-100" : "opacity-0"}`;
+            return isVideo(src)
+              ? <video key={src} src={src} autoPlay loop muted playsInline className={cls} />
+              : <Image key={src} src={src} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className={cls} />;
+          })}
         </Link>
-
-        {/* Rating */}
-        <div className="flex items-center gap-1 mt-2">
-          <div className="flex text-amber-400">
-            {[...Array(5)].map((_, i) => (
-              <svg
-                key={i}
-                className={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? "fill-current" : "fill-zinc-200"}`}
-                viewBox="0 0 20 20"
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-            ))}
+        {product.badge && (
+          <span className={`pointer-events-none absolute left-3 top-3 rounded-md px-2.5 py-1 text-sm font-semibold text-white ${product.badge === "Sale" ? "bg-rose-500" : "bg-zinc-900"}`}>
+            {product.badge}
+          </span>
+        )}
+        {media.length > 1 && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-2 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+            {media.map((src, i) => <i key={src} className={`h-1 flex-1 rounded-full ${i === shown ? "bg-white" : "bg-white/45"}`} />)}
           </div>
-          <span className="text-xs text-zinc-400">({product.reviews})</span>
-        </div>
-
-        {/* Price + Cart */}
-        <div className="flex items-center justify-between mt-3">
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-bold text-zinc-900">${product.price.toFixed(2)}</span>
-            {product.originalPrice && (
-              <span className="text-xs text-zinc-400 line-through">${product.originalPrice.toFixed(2)}</span>
-            )}
-          </div>
-          <button
-            onClick={() => addToCart(product)}
-            className="flex items-center gap-1.5 bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold px-3 py-2 rounded-xl transition-colors"
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            Add
-          </button>
-        </div>
+        )}
+        <button
+          type="button"
+          onClick={() => openQuickView(product)}
+          aria-label={`Quick look at ${product.name}`}
+          className="absolute bottom-3 right-3 min-h-11 rounded-lg bg-white px-3.5 text-sm font-semibold text-zinc-900 shadow-md transition duration-200 hover:bg-zinc-900 hover:text-white focus-visible:translate-y-0 focus-visible:opacity-100 [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
+        >
+          Quick look
+        </button>
       </div>
-    </div>
+
+      <div className="flex flex-1 flex-col pt-3">
+        <h3 className="line-clamp-2 text-base font-medium leading-snug text-zinc-900">
+          <Link href={`/products/${product.id}`} className="hover:underline underline-offset-4">{product.name}</Link>
+        </h3>
+        <Rating rating={product.rating} reviews={product.reviews} />
+        <p className="mt-1 mb-3 flex items-baseline gap-2">
+          <span className="text-lg font-bold">${product.price.toFixed(2)}</span>
+          {product.originalPrice && <s className="text-sm text-zinc-500">${product.originalPrice.toFixed(2)}</s>}
+        </p>
+        <button
+          type="button"
+          onClick={add}
+          className={`mt-auto min-h-11 w-full rounded-lg border-2 px-3 text-sm font-semibold transition-colors ${
+            added ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-900 text-zinc-900 hover:border-rose-500 hover:bg-rose-500 hover:text-white"
+          }`}
+        >
+          {added ? "Added to cart" : "Add to cart"}
+        </button>
+      </div>
+    </article>
   );
 }

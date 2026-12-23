@@ -16,6 +16,14 @@ export default function NewsletterSection() {
       // Save to Firestore
       await subscribeNewsletterFS(email);
 
+      setStatus("success");
+      setEmail("");
+    } catch {
+      setStatus("error");
+      return;
+    }
+
+    try {
       // Send via EmailJS if configured
       const serviceId  = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_NEWSLETTER_TEMPLATE;
@@ -24,33 +32,23 @@ export default function NewsletterSection() {
         const emailjs = (await import("@emailjs/browser")).default;
         await emailjs.send(serviceId, templateId, { subscriber_email: email }, publicKey);
       }
-
-      setStatus("success");
-      setEmail("");
-    } catch {
-      setStatus("success"); // still show success — email was saved locally
+    } catch (err) {
+      console.warn("[newsletter] welcome email not sent:", err); // the subscription itself is saved
     }
   }
 
   return (
-    <section className="py-16 bg-zinc-900">
+    <section className="py-16 bg-rose-500 on-colour">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <div className="inline-flex items-center gap-2 bg-rose-500/10 text-rose-400 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
-          <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-          </svg>
-          Newsletter
-        </div>
-        <h2 className="text-3xl font-bold text-white mb-3">Stay in the loop</h2>
-        <p className="text-zinc-400 mb-8">
-          Get exclusive deals, new arrivals, and style inspiration delivered to your inbox. No spam, ever.
+        <h2 className="display text-3xl sm:text-4xl text-white mb-3">Hear about new arrivals first</h2>
+        <p className="text-white mb-8">
+          Leave your email and we will write when new products land.
         </p>
 
         {status === "success" ? (
           <div className="flex items-center justify-center gap-3 py-4">
-            <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center">
-              <svg className="w-5 h-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+              <svg className="w-5 h-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -62,20 +60,21 @@ export default function NewsletterSection() {
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              placeholder="Enter your email address"
+              placeholder="Your email address"
+              aria-label="Email address"
               required
-              className="flex-1 px-4 py-3 rounded-xl bg-zinc-800 border border-zinc-700 text-white placeholder-zinc-500 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+              className="flex-1 px-4 py-3 rounded-xl min-h-12 bg-white text-zinc-900 placeholder-zinc-500 text-base"
             />
             <button
               type="submit"
               disabled={status === "loading"}
-              className="px-6 py-3 bg-rose-500 hover:bg-rose-600 disabled:opacity-60 text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
+              className="px-6 py-3 bg-zinc-900 hover:bg-white hover:text-zinc-900 disabled:opacity-60 text-white font-semibold text-sm rounded-xl transition-colors whitespace-nowrap"
             >
               {status === "loading" ? "Subscribing..." : "Subscribe"}
             </button>
           </form>
         )}
-        <p className="text-zinc-600 text-xs mt-4">Join 2,400+ subscribers. Unsubscribe anytime.</p>
+        {status === "error" && <p role="alert" className="text-white text-sm mt-4">That did not go through. Please try again.</p>}
       </div>
     </section>
   );

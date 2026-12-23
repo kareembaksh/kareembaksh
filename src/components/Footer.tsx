@@ -2,13 +2,13 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-zinc-900 text-zinc-400 mt-auto">
+    <footer className="bg-zinc-900 text-zinc-300 mt-auto on-colour">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" className="w-9 h-9 flex-shrink-0">
-                <rect width="32" height="32" rx="7" fill="#f43f5e"/>
+                <rect width="32" height="32" rx="7" fill="#d91c47"/>
                 <rect x="16" width="16" height="32" fill="#18181b"/>
                 <text x="2" y="23" fontFamily="Arial Black, Arial, sans-serif" fontSize="15" fontWeight="900" fill="white">K</text>
                 <text x="17" y="23" fontFamily="Arial Black, Arial, sans-serif" fontSize="15" fontWeight="900" fill="white">B</text>
@@ -18,12 +18,11 @@ export default function Footer() {
               </h3>
             </div>
             <p className="text-sm leading-relaxed">
-              Premium products curated for modern living. Quality you can trust, style you will love.
-            </p>
+              Bags, beauty, home and outdoor goods, shipped free across the US.</p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Shop</h4>
+            <h4 className="text-white font-semibold mb-3 text-sm">Shop</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/products?category=Women%27s+Bags" className="hover:text-white transition-colors">Women&apos;s Bags</Link></li>
               <li><Link href="/products?category=Accessories" className="hover:text-white transition-colors">Accessories</Link></li>
@@ -35,7 +34,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Support</h4>
+            <h4 className="text-white font-semibold mb-3 text-sm">Support</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/support" className="hover:text-white transition-colors">Support</Link></li>
               <li><Link href="/shipping" className="hover:text-white transition-colors">Shipping Policy</Link></li>
@@ -46,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Contact</h4>
+            <h4 className="text-white font-semibold mb-3 text-sm">Contact</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <svg className="w-4 h-4 mt-0.5 text-rose-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -73,14 +72,14 @@ export default function Footer() {
                 </svg>
                 <a href="mailto:support@kareembaksh.com" className="hover:text-white transition-colors">support@kareembaksh.com</a>
               </li>
-              <li className="text-zinc-500 text-xs">Mon–Fri, 9am–5pm EST</li>
+              <li className="text-zinc-400 text-xs">Mon–Fri, 9am–5pm EST</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-zinc-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-600">
+        <div className="border-t border-zinc-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-400">
           <p>© {new Date().getFullYear()} Kareem Baksh LLC. All rights reserved.</p>
-          <p>Secure payments · Free shipping · Easy returns</p>
+          <p>Secure payments · Free shipping · 30-day returns</p>
         </div>
       </div>
     </footer>

@@ -1,9 +1,20 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import { useSearchParams, useRouter } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import type { Product } from "@/lib/types";
+
+/**
+ * Lets products glide to their new places when the list changes, where the browser supports it.
+ * For taps only: the update runs a moment later, which would drop characters in a text field.
+ */
+function change(update: () => void) {
+  if (!document.startViewTransition) return update();
+  // A quick second tap skips the first animation, which rejects "ready"; the update still happens
+  document.startViewTransition(() => flushSync(update)).ready.catch(() => {});
+}
 
 interface ProductsContentProps {
   initialProducts: Product[];
@@ -19,17 +30,29 @@ function ProductsContent({ initialProducts, allCategories }: ProductsContentProp
   const [sort, setSort]     = useState("default");
   const [search, setSearch] = useState("");
 
+  const prices  = initialProducts.map(p => p.price);
+  const floor   = Math.ceil(Math.min(...prices, 5) / 5) * 5;
+  const ceiling = Math.ceil(Math.max(...prices, 5) / 5) * 5;
+  const [limit, setLimit] = useState(Number(searchParams.get("max")) || Infinity);
+  const maxPrice = Math.max(floor, Math.min(limit, ceiling));
+
   useEffect(() => {
     setActiveCategory(searchParams.get("category") || "All");
   }, [searchParams]);
 
   const handleCategoryChange = (cat: string) => {
-    setActiveCategory(cat);
+    change(() => setActiveCategory(cat));
     const params = new URLSearchParams(searchParams.toString());
     if (cat === "All") params.delete("category");
     else params.set("category", cat);
     const newUrl = params.toString() ? `/products?${params.toString()}` : "/products";
     router.replace(newUrl, { scroll: false });
+  };
+
+  const clearAll = () => {
+    setSearch("");
+    setLimit(Infinity);
+    handleCategoryChange("All");
   };
 
   const allCats = ["All", ...allCategories];
@@ -40,7 +63,7 @@ function ProductsContent({ initialProducts, allCategories }: ProductsContentProp
       p.name.toLowerCase().includes(search.toLowerCase()) ||
       p.description.toLowerCase().includes(search.toLowerCase()) ||
       p.category.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
+    return matchCat && matchSearch && p.price <= maxPrice;
   });
 
   const sorted = [...filtered].sort((a, b) => {
@@ -56,90 +79,80 @@ function ProductsContent({ initialProducts, allCategories }: ProductsContentProp
 
   return (
     <>
-      {/* Header */}
-      <div className="bg-gradient-to-r from-rose-50 to-pink-50 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold text-zinc-900 mb-4">
-            {activeCategory === "All" ? "All Products" : activeCategory}
-          </h1>
-          {/* Search */}
-          <div className="relative max-w-md">
-            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+      <div className="on-colour bg-rose-500 py-10 text-white lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h1 key={activeCategory} className="display text-4xl sm:text-5xl"><span className="line"><span>{activeCategory === "All" ? "All products" : activeCategory}</span></span></h1>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
             <input
-              type="text"
+              type="search"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search products..."
-              className="w-full pl-10 pr-4 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-rose-400 shadow-sm"
+              placeholder="Search by name or type"
+              aria-label="Search products"
+              className="min-h-13 w-full rounded-lg bg-white px-4 text-base text-zinc-900 placeholder-zinc-500"
             />
-            {search && (
-              <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            )}
+            <label className="block font-semibold">
+              Up to ${maxPrice}
+              <input
+                type="range"
+                min={floor}
+                max={ceiling}
+                step={5}
+                value={maxPrice}
+                onChange={e => setLimit(Number(e.target.value))}
+                className="range"
+                style={{ "--pct": `${((maxPrice - floor) / (ceiling - floor || 1)) * 100}%`, "--fill": "#fff", "--track": "#8f0e2d" } as CSSProperties}
+              />
+            </label>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Filters row */}
-        <div className="flex flex-col gap-6 mb-8">
-          {/* Category pills */}
-          <div className="flex flex-wrap gap-2">
-            {allCats.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => handleCategoryChange(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  activeCategory === cat
-                    ? "bg-rose-500 text-white shadow-md shadow-rose-200"
-                    : "bg-white text-zinc-600 border border-zinc-200 hover:border-rose-300 hover:text-rose-500"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+      <div className="sticky top-16 z-30 border-b border-zinc-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+          {allCats.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => handleCategoryChange(cat)}
+              aria-pressed={activeCategory === cat}
+              className={`min-h-11 flex-none rounded-lg px-4 text-sm font-semibold transition-colors ${
+                activeCategory === cat ? "bg-zinc-900 text-white" : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          {/* Sort & Count */}
-          <div className="flex flex-row items-center justify-between border-t border-zinc-100 pt-4">
-            <span className="text-sm font-medium text-zinc-500">{sorted.length} products</span>
-            <div className="flex items-center gap-3">
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-                className="text-sm border border-zinc-200 rounded-xl px-4 py-2 bg-white text-zinc-700 focus:outline-none focus:ring-2 focus:ring-rose-300"
-              >
-                <option value="default">Sort: Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Highest Rated</option>
-              </select>
-            </div>
-          </div>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <p role="status" className="font-semibold">{sorted.length} {sorted.length === 1 ? "product" : "products"}</p>
+          <select
+            value={sort}
+            onChange={(e) => change(() => setSort(e.target.value))}
+            aria-label="Sort products"
+            className="min-h-11 rounded-lg border-2 border-zinc-300 bg-white px-3 text-base"
+          >
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating">Highest rated</option>
+          </select>
         </div>
 
-        {/* Grid */}
         {sorted.length === 0 ? (
-          <div className="text-center py-24 text-zinc-400">
-            <svg className="w-12 h-12 mx-auto mb-4 text-zinc-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <p className="text-lg font-medium text-zinc-500">No products found</p>
-            {search && (
-              <button onClick={() => setSearch("")} className="mt-3 text-sm text-rose-500 hover:text-rose-600 font-medium">
-                Clear search
-              </button>
-            )}
+          <div className="py-24 text-center">
+            <p className="text-xl font-bold">Nothing matches those filters</p>
+            <button type="button" onClick={clearAll} className="mt-4 min-h-12 rounded-lg bg-rose-500 px-6 font-semibold text-white hover:bg-rose-600">Show all products</button>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
             {sorted.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <div key={product.id} style={{ viewTransitionName: `product-${product.id}` }}>
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
         )}
