@@ -11,6 +11,7 @@ const LINKS = [
   { label: "Platforms", href: "/#platforms" },
   { label: "How it works", href: "/#week" },
   { label: "FAQ", href: "/#questions" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/book#contact" },
 ];
 

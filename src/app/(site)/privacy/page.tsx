@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Privacy", description: "How KB handl
 const PARTS = [
   ["What we receive", "When you email, call or book a consultation, we receive the details you give us: your name, contact details, store or product link, and what you want to talk about."],
   ["How we use it", "We use your details to arrange and prepare your consultation and to reply to you. We do not sell them."],
-  ["Who else handles it", "Vercel hosts this site and processes technical data such as your IP address to deliver it. If you book through Calendly, Calendly handles your booking under its own privacy policy. Our email provider handles the messages we exchange."],
+  ["Who else handles it", "Vercel hosts this site and processes technical data such as your IP address to deliver it. If you book through Calendly, Calendly handles your booking under its own privacy policy. Videos on our blog may come from YouTube, which receives your IP address when the video loads. Our email provider handles the messages we exchange."],
   ["Past store orders", "This site used to be an online store. We keep order records from that time to handle returns and meet our legal duties."],
   ["Your choices", `Write to ${SITE.email} to see, correct or delete the information we hold about you.`],
 ];

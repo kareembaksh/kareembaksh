@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Paste this in the Firebase console: Firestore Database, Rules, Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admins() {
+      return get(/databases/$(database)/documents/kb_admins/whitelist).data.emails;
+    }
+    function isAdmin() {
+      return request.auth != null
+        && (request.auth.token.email in admins() || request.auth.token.email.lower() in admins());
+    }
+
+    // The KB Panel reads the admin list before it signs someone in
+    match /kb_admins/whitelist {
+      allow get: if true;
+    }
+
+    // Videos are shown on the public site
+    match /kb_videos/{video} {
+      allow read: if true;
+    }
+
+    // Everything else, orders included, is for admins only
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
