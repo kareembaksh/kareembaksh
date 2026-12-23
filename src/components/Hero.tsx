@@ -6,23 +6,21 @@ import BookButton from "./BookButton";
 import Letters from "./Letters";
 import PlatformRow from "./PlatformRow";
 import Scene from "./Scene";
-import ServiceIcon from "./ServiceIcon";
 
-/** "We run your …", with the tab label and the picture that goes with it */
+/** "We run your …", each with the picture that goes with it */
 const JOBS = [
-  { id: "manage", word: "store", tab: "Store" },
-  { id: "listings", word: "product listings", tab: "Listings" },
-  { id: "ads", word: "ads", tab: "Ads" },
-  { id: "brand", word: "brand", tab: "Brand" },
-  { id: "stock", word: "stock", tab: "Stock" },
-  { id: "account", word: "seller account", tab: "Account" },
+  { id: "manage", word: "store" },
+  { id: "listings", word: "product listings" },
+  { id: "ads", word: "ads" },
+  { id: "brand", word: "brand" },
+  { id: "stock", word: "stock" },
+  { id: "account", word: "seller account" },
 ];
 
 export default function Hero() {
   const [i, setI] = useState(0);
   // The picture starts in its "before" state, then plays
   const [ready, setReady] = useState(false);
-  const [touched, setTouched] = useState(false);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -30,13 +28,12 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
   useEffect(() => {
-    if (touched || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setI(n => (n + 1) % JOBS.length), 4500);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setI(n => (n + 1) % JOBS.length), JOBS[i].id === "stock" ? 6200 : 4500);
     return () => clearTimeout(t);
-  }, [i, touched, paused]);
+  }, [i, paused]);
 
   const job = JOBS[i];
-  const running = !touched && !paused;
 
   return (
     <section className="sky mx-2 rounded-[2rem] px-4 pb-8 pt-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:pb-10 lg:pt-14">
@@ -46,10 +43,7 @@ export default function Hero() {
             <span className="sr-only">We run your store, brand, product listings, ads, stock and seller account</span>
             <span aria-hidden="true">
               <span className="line"><span>We run your</span></span>
-              <span key={job.id} className="job mt-2 inline-flex whitespace-nowrap text-[0.86em] items-center gap-[0.22em] rounded-[0.28em] bg-cream py-[0.1em] pl-[0.2em] pr-[0.3em] text-navy">
-                <span className="job-icon grid aspect-square h-[0.95em] place-items-center rounded-[0.2em] bg-navy text-cream"><ServiceIcon id={job.id} className="h-[0.6em] w-[0.6em]" /></span>
-                <Letters>{job.word}</Letters>
-              </span>
+              <span key={job.id} className="job block whitespace-nowrap"><Letters>{job.word}</Letters></span>
             </span>
           </h1>
           <p className="rise-1 mt-6 max-w-lg text-lg leading-snug sm:text-xl">KB manages ecommerce stores and brands day to day, on Amazon, eBay, Temu and beyond. You stay the owner.</p>
@@ -60,17 +54,9 @@ export default function Hero() {
         </div>
 
         <div className="rise-3" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="relative h-[400px] lg:h-[430px]">
+          <div className="float relative h-[400px] lg:h-[460px]">
             {JOBS.map((j, n) => (
               <div key={j.id} aria-hidden={n !== i} className={`absolute inset-0 transition duration-500 ${n === i ? "" : "invisible translate-y-8 opacity-0"}`}><Scene id={j.id} on={ready && n === i} bare /></div>
-            ))}
-          </div>
-          <div role="group" aria-label="Choose a job" className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
-            {JOBS.map((j, n) => (
-              <button key={j.id} type="button" aria-pressed={n === i} onClick={() => { setI(n); setTouched(true); }} className={`relative min-h-11 overflow-hidden rounded-xl px-1 text-sm font-medium transition-colors ${n === i ? "bg-navy text-cream" : "bg-white text-navy hover:bg-paper"}`}>
-                {j.tab}
-                {n === i && running && <span aria-hidden="true" className="job-time absolute inset-x-0 bottom-0 h-1 bg-coral" />}
-              </button>
             ))}
           </div>
         </div>

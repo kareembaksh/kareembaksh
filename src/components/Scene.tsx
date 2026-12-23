@@ -107,16 +107,28 @@ function Setup() {
   );
 }
 
+/** Orders empty the shelf, the reorder goes out and a delivery fills it again */
 function Stock() {
+  const boxes = [[36, 46], [106, 46], [176, 46], [36, 142], [106, 142], [176, 142]];
   return (
-    <div className={`${card} w-full max-w-md`}>
-      <p className="font-medium">Stock of one product</p>
-      <svg viewBox="0 0 400 230" className="mt-3 w-full" role="img" aria-label="Stock falls to a reorder point, then a delivery fills it up again">
-        <path d="M10 205H390" stroke="#071a31" strokeWidth="2" />
-        <path d="M10 140H390" stroke="#ff6b4a" strokeWidth="2" strokeDasharray="7 6" />
-        <text x="14" y="163" fontSize="15" fontWeight="600" fill="#b83d20">Reorder here</text>
-        <path d="M10 30L220 185V45L390 160" pathLength="1" className="s-draw" fill="none" stroke="#2c6fc0" strokeWidth="6" strokeLinejoin="round" />
-        <g className="s-late"><rect x="232" y="6" width="152" height="30" rx="6" fill="#071a31" /><text x="308" y="26" fontSize="15" fontWeight="600" fill="#fff" textAnchor="middle">Delivery arrives</text></g>
+    <div className={`${card} w-full max-w-md overflow-hidden`}>
+      <div className="flex items-center justify-between gap-4"><p className="font-medium">Your stock</p><p className="stock-tag rounded-lg bg-coral px-2.5 py-1 text-sm font-medium text-navy">Time to reorder</p></div>
+      <div className="mt-3 h-3 overflow-hidden rounded-full bg-zinc-200"><div className="stock-bar h-full rounded-full bg-brand" /></div>
+      <svg viewBox="0 0 400 226" className="mt-3 w-full overflow-visible" role="img" aria-label="Orders empty a shelf, then a delivery truck fills it again">
+        <path d="M22 20V218M252 20V218M22 108H252M22 204H252" stroke="#071a31" strokeWidth="6" strokeLinecap="round" />
+        {boxes.map(([x, y], n) => (
+          <g key={n} className={n < 2 ? "" : `stock-box stock-box-${n}`}>
+            <rect x={x} y={y} width="60" height="59" rx="5" fill="#eebf91" />
+            <path d={`M${x + 24} ${y}h12v24h-12z`} fill="#cf9560" />
+            <path d={`M${x + 9} ${y + 47}h18`} stroke="#8a5a2e" strokeWidth="3.5" strokeLinecap="round" />
+          </g>
+        ))}
+        <g className="stock-truck">
+          <rect x="318" y="128" width="76" height="70" rx="7" fill="#2c6fc0" />
+          <text x="356" y="172" textAnchor="middle" fontSize="26" fontWeight="600" fill="#fff">KB</text>
+          <path d="M314 198h-44v-24l13-24h31z" fill="#071a31" /><path d="M306 158h-17l-8 16h25z" fill="#bfe0ff" />
+          <circle cx="292" cy="201" r="13" fill="#071a31" /><circle cx="292" cy="201" r="5" fill="#fff" /><circle cx="370" cy="201" r="13" fill="#071a31" /><circle cx="370" cy="201" r="5" fill="#fff" />
+        </g>
       </svg>
     </div>
   );
