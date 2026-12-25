@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdCalculator from "@/components/AdCalculator";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
 import Cover from "@/components/Cover";
@@ -36,6 +37,13 @@ const CALL = [
   { title: "Your goals", text: "What you sell, where you sell it and what you want to change.", start: 0, minutes: 5 },
   { title: "Your free account check", text: "You share your screen, and we go through your listings, ads and account health with you.", start: 5, minutes: 15 },
   { title: "Your plan", text: "You leave with a short list of what to do first. Do it yourself, or hand it to us.", start: 20, minutes: 10 },
+];
+
+const AFTER = [
+  { when: "After the call", title: "You get a written plan", text: "It says what we would do, in which order and what it costs. You pay nothing until you say yes." },
+  { when: "When you say yes", title: "You invite us in", text: "You add us as a user on your store. The account, the money and the password stay with you." },
+  { when: "First", title: "We fix what hurts most", text: "Usually that is a warning, a product running out or ads that waste money." },
+  { when: "Every week", title: "You get one short note", text: "What we did, what changed and what comes next. You keep the final say." },
 ];
 
 /** `see` is the id of the service that deals with the question */
@@ -135,6 +143,29 @@ export default function Home() {
           </ol>
           <p className="mt-12 text-center"><BookButton /></p>
         </div>
+      </section>
+
+      <section id="after" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
+        <h2 data-rise="" data-letters="" className="display max-w-2xl text-4xl sm:text-5xl"><Letters>If you want us to run it</Letters></h2>
+        <ol className="mt-10 grid lg:mt-14 lg:grid-cols-4">
+          {AFTER.map(a => (
+            <li key={a.title} data-rise="" className="relative border-l-2 border-brand pb-10 pl-7 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-8">
+              <span aria-hidden="true" className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-brand lg:-top-[9px] lg:left-0" />
+              <p className="font-medium text-[#2c6fc0]">{a.when}</p>
+              <h3 className="mt-1 text-xl font-medium">{a.title}</h3>
+              <p className="mt-2 text-lg text-navy/80">{a.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="calculator" className={`${WRAP} grid scroll-mt-20 items-center gap-8 pb-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:pb-28`}>
+        <div>
+          <h2 data-rise="" data-letters="" className="display text-4xl sm:text-5xl"><Letters>Are your ads making money?</Letters></h2>
+          <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Put in one product and see how much you can spend on ads before you lose money.</p>
+          <p data-rise="" className="mt-4"><Link href="/blog/are-your-ads-making-money" className="inline-block py-1 text-lg font-medium underline underline-offset-4">How to use this number</Link></p>
+        </div>
+        <div data-rise=""><AdCalculator className="lg:p-10!" /></div>
       </section>
 
       <section id="questions" className="scroll-mt-18 bg-paper py-16 lg:py-28">

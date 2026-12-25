@@ -68,7 +68,7 @@ export const SERVICES = [
     name: "Stock and shipping",
     problem: "You run out of your best seller, or pay to store things that don’t move.",
     work: "We watch the stock, tell you when to reorder and choose the way of shipping that suits each platform.",
-    get: ["A reorder point for each product", "Fulfilment options compared", "A plan for slow stock"],
+    get: ["A reorder point for each product", "Fulfillment options compared", "A plan for slow stock"],
   },
   {
     id: "account",

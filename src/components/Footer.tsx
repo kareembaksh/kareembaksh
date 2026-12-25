@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLATFORM_PAGES } from "@/lib/platforms";
 import { SERVICES, SITE } from "@/lib/site";
 import KbMark from "./KbMark";
 
@@ -7,7 +8,7 @@ const link = "inline-block py-1 underline-offset-4 hover:underline";
 export default function Footer() {
   return (
     <footer className="bg-navy text-cream">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.2fr_1.1fr_0.8fr_1.1fr_1.3fr] lg:px-8">
         <div data-rise>
           <KbMark light className="h-14 w-14" />
           <p className="mt-4 max-w-56">We run ecommerce stores and brands on every platform.</p>
@@ -15,6 +16,10 @@ export default function Footer() {
         <div data-rise>
           <h2 className="mb-2 font-medium text-cream/70">Services</h2>
           <ul>{SERVICES.map(s => <li key={s.id}><Link href={`/services#${s.id}`} className={link}>{s.name}</Link></li>)}</ul>
+        </div>
+        <div data-rise>
+          <h2 className="mb-2 font-medium text-cream/70">Platforms</h2>
+          <ul>{PLATFORM_PAGES.map(p => <li key={p.slug}><Link href={`/platforms/${p.slug}`} className={link}>{p.name}</Link></li>)}</ul>
         </div>
         <div data-rise>
           <h2 className="mb-2 font-medium text-cream/70">Company</h2>

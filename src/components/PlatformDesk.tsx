@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { platformPath } from "@/lib/platforms";
 import Letters from "./Letters";
 import Mug from "./Mug";
 import PlatformIcon from "./PlatformIcon";
@@ -58,6 +60,7 @@ export default function PlatformDesk() {
             ))}
           </ul>
         </div></div>
+        <p className="mt-6 text-center"><Link href={platformPath(p.name)} className="inline-block py-1 text-lg font-medium underline underline-offset-4">What we do on {p.name}</Link></p>
       </div>
     </section>
   );

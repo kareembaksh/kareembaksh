@@ -9,13 +9,13 @@ const FIELDS = [
   { id: "ship", label: "Packing and shipping" },
 ] as const;
 
-export default function AdCalculator() {
+export default function AdCalculator({ className = "my-8" }: { className?: string }) {
   const [v, setV] = useState<Record<string, string>>({ price: "25", cost: "6", fees: "4", ship: "5" });
   const n = (k: string) => Math.max(0, parseFloat(v[k].replace(",", ".")) || 0);
   const left = n("price") - n("cost") - n("fees") - n("ship");
   const share = n("price") ? (left / n("price")) * 100 : 0;
   return (
-    <div className="my-8 rounded-3xl bg-[#e4effc] p-5 sm:p-7">
+    <div className={`rounded-3xl bg-[#e4effc] p-5 sm:p-7 ${className}`}>
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map(f => (
           <label key={f.id} className="block text-base font-medium">{f.label}, in dollars
