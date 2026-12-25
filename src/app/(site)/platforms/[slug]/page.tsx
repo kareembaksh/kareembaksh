@@ -74,7 +74,7 @@ export default async function PlatformPage({ params }: Props) {
           <div data-rise="" className="self-start rounded-[2rem] bg-white p-6 sm:p-9">
             <h2 className="serif text-3xl sm:text-4xl">{p.rule.title}</h2>
             <p className="mt-4 text-lg">{p.rule.text}</p>
-            <p className="mt-5 text-navy/75">Source: <a href={p.rule.source.url} target="_blank" rel="noopener" className="underline underline-offset-4">{p.rule.source.label}</a>. Checked December 2026.</p>
+            {p.rule.source && <p className="mt-5 text-navy/75">Source: <a href={p.rule.source.url} target="_blank" rel="noopener" className="underline underline-offset-4">{p.rule.source.label}</a>. Checked December 2026.</p>}
           </div>
         </div>
       </section>

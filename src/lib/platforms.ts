@@ -7,7 +7,8 @@ export type Platform = {
   summary: string;
   jobs: { title: string; text: string }[];
   start: string[];
-  rule: { title: string; text: string; source: { label: string; url: string } };
+  /** Only link the platform’s own pages. Leave `source` out when there is none. */
+  rule: { title: string; text: string; source?: { label: string; url: string } };
   question: { q: string; a: string };
   scene: string;
   services: string[];
@@ -69,9 +70,8 @@ export const PLATFORM_PAGES: Platform[] = [
     ],
     start: ["Your registered business name, tax number (EIN) and address", "A government ID for the person who represents the business", "Stock or a supplier that can ship on time"],
     rule: {
-      title: "Your papers must match",
-      text: "When a US business signs up, its name, tax number and address should match its tax office letter. A small difference, such as an old address, can hold up the check.",
-      source: { label: "Digital Commerce 360: Temu’s local seller program", url: "https://www.digitalcommerce360.com/2026/04/30/sell-locally-and-now-into-regional-markets-temus-local-seller-program-explained-2026-update/amp/" },
+      title: "Get your papers in order first",
+      text: "Before you apply, we compare your business name, tax number and address on every document. We sort out small differences, such as an old address, so they don’t slow you down.",
     },
     question: { q: "Can a supplier ship my Temu orders for me?", a: "It depends on the supplier, where the stock is and Temu’s rules at that time. We check all three with you before you list, because late or badly packed orders put the store at risk." },
     scene: "stock",
