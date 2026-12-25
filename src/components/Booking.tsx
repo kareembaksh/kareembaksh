@@ -1,5 +1,5 @@
 import Calendar from "./Calendar";
-import CallFlow from "./CallFlow";
+import CallSteps from "./CallSteps";
 import Letters from "./Letters";
 import { SITE } from "@/lib/site";
 
@@ -9,12 +9,9 @@ export default function Booking({ heading: H = "h2" }: { heading?: "h1" | "h2" }
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <H data-rise="" data-letters="" className="t2 text-center"><Letters>Book your free consultation call</Letters></H>
         <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg">Choose a time below. The 30 minutes include a free check of your seller account.</p>
-        <div className="mt-10 grid items-start gap-4 lg:grid-cols-[1fr_24rem]">
+        <div className="mt-10 grid gap-4 lg:grid-cols-[1fr_24rem]">
           <Calendar />
-          <div>
-            <h2 className="t3 mb-5 mt-8 text-center lg:hidden">What we do in 30 minutes</h2>
-            <CallFlow down card="bg-white" />
-          </div>
+          <CallSteps />
         </div>
       </div>
       <div id="contact" className="mx-auto mt-10 max-w-3xl scroll-mt-24 px-4 sm:px-6 lg:mt-14">
