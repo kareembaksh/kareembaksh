@@ -8,8 +8,8 @@ export const SITE = {
   address: "Jamaica, NY 11432, United States",
   hours: "Mon–Fri, 9am–5pm Eastern",
   facebook: "https://www.facebook.com/profile.php?id=61597923781012",
-  /** The Calendly page visitors book on */
-  calendly: "https://calendly.com/kareembaksh?hide_landing_page_details=1&hide_gdpr_banner=1",
+  /** The Calendly event visitors book. If its link is renamed in Calendly, change it here too. */
+  calendly: "https://calendly.com/kareembaksh/30min?hide_landing_page_details=1&hide_gdpr_banner=1",
 };
 
 export const PLATFORMS = ["Amazon", "eBay", "Temu", "Walmart", "Etsy", "Shopify", "TikTok Shop"];
