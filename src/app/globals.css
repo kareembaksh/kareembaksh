@@ -149,12 +149,18 @@ details[open]::details-content { height: auto; }
 .platform-name { padding: 0.1em 0.04em 0.15em 0; background-clip: text; -webkit-background-clip: text; color: transparent; }
 @media (forced-colors: active) { .platform-name { background: none; color: CanvasText; } }
 
-/* The call: each ring fills with its share of the 30 minutes */
-@supports (animation-timeline: view()) {
-  @keyframes ring { from { stroke-dashoffset: var(--len) } to { stroke-dashoffset: 0 } }
-  .dial { view-timeline: --dial; }
-  .ring-arc { animation: ring linear both; animation-timeline: --dial; animation-range: entry 60% cover 45%; }
-}
+/* The call: four pictures play in turn, 3 seconds each. Without animation they show their last frame. */
+.cf-panel { background: linear-gradient(160deg, #b9d6f8, #cfc8fa); }
+.cf-arrow { background: #071a31; color: #fcfbf8; animation: cf-arrow 12s linear calc(var(--n) * 3s - 10s) infinite; }
+.cf-card { animation: cf-card 12s ease-in-out calc(var(--n) * 3s - 12s) infinite; }
+.cf-draw { stroke-dasharray: 1; animation: cf-draw 12s ease-in-out calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
+.cf-pop { transform-box: fill-box; transform-origin: center; animation: cf-pop 12s calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
+.cf-ship { animation: cf-ship 12s calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
+@keyframes cf-card { 0%, 27%, 100% { box-shadow: 0 0 0 0 transparent; translate: 0 0 } 4%, 22% { box-shadow: 0 0 0 3px #ff6b4a, 0 18px 36px rgb(7 26 49 / 0.2); translate: 0 -6px } }
+@keyframes cf-draw { 0% { stroke-dashoffset: 1 } 11%, 100% { stroke-dashoffset: 0 } }
+@keyframes cf-pop { 0% { transform: scale(0) } 4% { transform: scale(1.12) } 6%, 100% { transform: none } }
+@keyframes cf-ship { 0% { transform: translateX(-46px); opacity: 0 } 3% { opacity: 1 } 9%, 100% { transform: none; opacity: 1 } }
+@keyframes cf-arrow { 0%, 16%, 100% { background: #071a31; scale: 1 } 3%, 9% { background: #c8432a; scale: 1.25 } }
 
 /* After the call: the line draws itself as the steps scroll by */
 .steps-line { transform-origin: 0 0; }

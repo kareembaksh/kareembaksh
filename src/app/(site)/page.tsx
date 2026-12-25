@@ -4,6 +4,7 @@ import AdCalculator from "@/components/AdCalculator";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
 import Cover from "@/components/Cover";
+import CallFlow from "@/components/CallFlow";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
 import PlatformDesk from "@/components/PlatformDesk";
@@ -33,12 +34,6 @@ const BUSINESS = {
 };
 
 const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
-
-const CALL = [
-  { title: "Your goals", text: "What you sell, where you sell it and what you want to change.", start: 0, minutes: 5 },
-  { title: "Your free account check", text: "You share your screen, and we go through your listings, ads and account health with you.", start: 5, minutes: 15 },
-  { title: "Your plan", text: "You leave with a short list of what to do first. Do it yourself, or hand it to us.", start: 20, minutes: 10 },
-];
 
 const AFTER = [
   { icon: "listings", when: "After the call", title: "You get a written plan", text: "It says what we would do, in which order and what it costs. You pay nothing until you say yes." },
@@ -83,21 +78,6 @@ const QUESTIONS: { topic: string; items: { q: string; a: string; see?: string }[
   },
 ];
 
-/** A 30-minute dial with this part of the call marked on it */
-function Ring({ start, minutes }: { start: number; minutes: number }) {
-  const round = 2 * Math.PI * 70;
-  const len = (minutes / 30) * round;
-  return (
-    <svg viewBox="0 0 200 200" className="h-[86%] md:h-4/5" role="img" aria-label={`Minutes ${start} to ${start + minutes}`}>
-      <circle cx="100" cy="100" r="92" fill="#fff" />
-      <circle cx="100" cy="100" r="70" fill="none" stroke="#e4effc" strokeWidth="18" />
-      <circle cx="100" cy="100" r="70" fill="none" stroke="#2c6fc0" strokeWidth="18" strokeDasharray={`${len} ${round}`} transform={`rotate(${(start / 30) * 360 - 90} 100 100)`} className="ring-arc" style={{ "--len": `${len}px` } as React.CSSProperties} />
-      <text x="100" y="106" textAnchor="middle" fontSize="42" fontWeight="500" fill="#071a31">{minutes}</text>
-      <text x="100" y="130" textAnchor="middle" fontSize="18" fill="#071a31">minutes</text>
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <main>
@@ -131,19 +111,9 @@ export default function Home() {
 
       <section id="consultation" className="scroll-mt-18 py-16 lg:py-28">
         <div className={WRAP}>
-          <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>Start with a free account check</Letters></h2>
-          <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">It is part of your free 30-minute consultation call. No store yet? We plan your first steps instead.</p>
-          <ol className="mt-12 grid gap-8 md:grid-cols-3">
-            {CALL.map(c => (
-              <li key={c.title} data-rise className="dial max-md:flex max-md:items-center max-md:gap-5">
-                <div className="sky sky-soft grid aspect-square w-32 flex-none place-items-center rounded-3xl md:aspect-[4/3] md:w-auto md:rounded-[2rem]"><Ring start={c.start} minutes={c.minutes} /></div>
-                <div>
-                  <h3 className="t4 md:mt-5">{c.title}</h3>
-                  <p className="mt-1 max-w-sm text-lg leading-snug text-navy/80">{c.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>What we do in your free 30 minutes</Letters></h2>
+          <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">The consultation call includes a free check of your seller account. No store yet? We plan your first steps instead.</p>
+          <div className="mt-12"><CallFlow /></div>
           <p className="mt-12 text-center"><BookButton /></p>
         </div>
       </section>
