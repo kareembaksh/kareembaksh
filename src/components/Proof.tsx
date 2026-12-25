@@ -15,7 +15,7 @@ export default function Proof() {
         <div>
           <h2 data-rise="" data-letters="" className="t2 text-center"><Letters>Real dashboards from client stores</Letters></h2>
           <ResultSlides />
-          <p className="mx-auto mt-6 max-w-2xl text-center text-navy/80">We covered the store names. Sales on Temu are the “base price sales” and are not profit. Past sales don’t promise yours.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-navy/80">We covered the store names. Sales on Temu are the “base price sales” and are not profit.</p>
         </div>
       )}
       {REVIEWS.length > 0 && (

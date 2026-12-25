@@ -43,7 +43,7 @@ const CALL = [
 const AFTER = [
   { icon: "listings", when: "After the call", title: "You get a written plan", text: "It says what we would do, in which order and what it costs. You pay nothing until you say yes." },
   { icon: "setup", when: "When you say yes", title: "You invite us in", text: "You add us as a user on your store. The account, the money and the password stay with you." },
-  { icon: "account", when: "First", title: "We fix what hurts most", text: "Usually that is a warning, a product running out or ads that waste money." },
+  { icon: "account", when: "First", title: "We set everything up and fix it together", text: "We set up what your store needs and sort out the problems with you, such as a warning, a product running out or ads that waste money." },
   { icon: "manage", when: "Every week", title: "You get one short note", text: "What we did, what changed and what comes next. You keep the final say." },
 ];
 
