@@ -18,6 +18,7 @@ export default function Booking({ heading: H = "h2" }: { heading?: "h1" | "h2" }
           <Contact label="Address" icon="M12 21c4.500-5 7-8.500 7-11.500a7 7 0 10-14 0C5 12.500 7.500 16 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z">{SITE.address}</Contact>
         </ul>
         <p className="mt-5 text-center text-navy">{SITE.hours}</p>
+        <p className="mt-1 text-center text-navy">Want to work with us? <a href={`mailto:${SITE.jobsEmail}`} className="inline-block py-1 underline underline-offset-4">{SITE.jobsEmail}</a></p>
       </div>
     </section>
   );

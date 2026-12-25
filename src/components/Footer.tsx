@@ -43,7 +43,9 @@ export default function Footer() {
           <p className="mt-0.5">{SITE.hours}</p>
           <h3 className="mt-4 text-sm text-cream/70">Time in New York now</h3>
           <p className="mt-0.5"><OfficeClock /></p>
-          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="KB on Facebook" className="mt-5 grid h-11 w-11 place-items-center rounded-full border border-cream/60 transition-colors hover:bg-cream hover:text-navy">
+          <h3 className="mt-4 text-sm text-cream/70">Jobs</h3>
+          <a href={`mailto:${SITE.jobsEmail}`} className={link}>{SITE.jobsEmail}</a>
+          <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="KB on Facebook" className="mt-4 grid h-11 w-11 place-items-center rounded-full border border-cream/60 transition-colors hover:bg-cream hover:text-navy">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current"><path d="M13.6 21v-8.1h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.7v3.2h2.7V21z" /></svg>
           </a>
         </address>
