@@ -3,11 +3,17 @@ import Booking from "@/components/Booking";
 import ServiceTour from "@/components/ServiceTour";
 import Letters from "@/components/Letters";
 import PlatformRow from "@/components/PlatformRow";
+import { shareImage } from "@/lib/share";
+
+const description = "Store and brand management, LLC setup, wholesale approval, listings, ads, stock and account problems, on Amazon, eBay, Temu and beyond.";
+const images = [shareImage("services", "You own the store. We run it. The services KB offers on seven platforms")];
 
 export const metadata: Metadata = {
   title: "Services",
   alternates: { canonical: "/services" },
-  description: "Store and brand management, LLC setup, wholesale approval, listings, ads, stock and account problems, on Amazon, eBay, Temu and beyond.",
+  description,
+  openGraph: { type: "website", siteName: "KB Ecommerce", url: "/services", title: "Services", description, images },
+  twitter: { card: "summary_large_image", images },
 };
 
 export default function ServicesPage() {
