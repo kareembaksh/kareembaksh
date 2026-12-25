@@ -57,8 +57,9 @@ export default function Header() {
           {LINKS.map(l => <Link key={l.href} href={l.href} onClick={shut} className="navlink py-2 font-medium">{l.label}</Link>)}
         </nav>
         <span className="ml-auto hidden sm:block"><BookButton className="min-h-11!" /></span>
-        <button type="button" onClick={() => { setOpen(!open); setServices(false); }} aria-expanded={open} aria-controls="menu" className="min-h-11 px-1 font-medium max-sm:ml-auto lg:hidden">
+        <button type="button" onClick={() => { setOpen(!open); setServices(false); }} aria-expanded={open} aria-controls="menu" className="flex min-h-11 items-center gap-2.5 px-1 font-medium max-sm:ml-auto lg:hidden">
           {open ? "Close" : "Menu"}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="h-6 w-6"><path d="M4 8h16" className={`origin-center transition-transform duration-300 ${open ? "translate-y-1 rotate-45" : ""}`} /><path d="M4 16h16" className={`origin-center transition-transform duration-300 ${open ? "-translate-y-1 -rotate-45" : ""}`} /></svg>
         </button>
       </div>
       {open && (

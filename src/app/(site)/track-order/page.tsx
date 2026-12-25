@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function TrackOrderPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-16 text-lg sm:px-6 lg:py-24">
-      <h1 className="display text-4xl sm:text-6xl">Track a past order</h1>
+      <h1 className="t2">Track a past order</h1>
       <p className="mt-5 text-navy/80">For orders from our previous online store. Your tracking number is in your shipping email.</p>
       <form action="https://tools.usps.com/go/TrackConfirmAction" target="_blank" className="mt-10 rounded-3xl bg-paper p-5 sm:p-8">
         <label htmlFor="tracking" className="block font-medium">USPS tracking number</label>

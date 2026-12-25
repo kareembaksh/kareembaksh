@@ -26,17 +26,22 @@ function loadCalendly() {
   });
 }
 
-/** The floating button that opens the calendar. It steps aside while the booking section is on screen. */
+/** The floating button that opens the calendar. It waits until the first screen, which has its own button, is behind you,
+ * and steps aside while the booking section is on screen. */
 export default function CallBadge() {
   const path = usePathname();
   const [covered, setCovered] = useState(true);
 
   useEffect(() => {
     const book = document.getElementById("book");
-    const io = new IntersectionObserver(([e]) => setCovered(!!book && e.isIntersecting));
-    // With no booking section on the page, any element will do to bring the button in
-    io.observe(book ?? document.body);
-    return () => io.disconnect();
+    const check = () => {
+      const past = window.scrollY > window.innerHeight * 0.9;
+      const box = book?.getBoundingClientRect();
+      setCovered(!past || (!!box && box.top < window.innerHeight && box.bottom > 0));
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
   }, [path]);
 
   async function open(e: React.MouseEvent) {
@@ -51,7 +56,7 @@ export default function CallBadge() {
   }
 
   return (
-    <a href={SITE.calendly} onClick={open} inert={covered} className={`fixed bottom-4 right-4 z-40 flex min-h-13 items-center gap-2.5 rounded-full bg-[#0069ff] px-5 font-medium text-white shadow-[0_10px_30px_rgb(7_26_49/0.35)] transition duration-300 hover:bg-navy sm:bottom-6 sm:right-6 ${covered ? "translate-y-24 opacity-0" : ""}`}>
+    <a href={SITE.calendly} onClick={open} inert={covered} className={`fixed inset-x-4 bottom-4 z-40 flex min-h-13 items-center justify-center gap-2.5 rounded-xl bg-[#0069ff] px-5 font-medium text-white shadow-[0_10px_30px_rgb(7_26_49/0.35)] transition duration-300 hover:bg-navy sm:inset-x-auto sm:bottom-6 sm:right-6 ${covered ? "translate-y-28 opacity-0" : ""}`}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-6 w-6"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4" /></svg>
       Free consultation call
     </a>

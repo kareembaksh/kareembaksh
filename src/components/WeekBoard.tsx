@@ -26,7 +26,7 @@ export default function WeekBoard() {
       {WEEK.map((d, n) => (
         <li key={d.day} className="week-day relative overflow-hidden rounded-3xl bg-white p-5 text-navy" style={{ "--n": n } as React.CSSProperties}>
           <span className="week-fill" aria-hidden="true" />
-          <h3 className="flex items-center gap-3 text-xl font-medium lg:block">
+          <h3 className="flex items-center gap-3 t4 lg:block">
             <span className="mb-0 block lg:mb-4"><ServiceIcon id={d.icon} /></span>{d.day}
           </h3>
           <ul className="mt-3 grid gap-3 lg:mt-4">

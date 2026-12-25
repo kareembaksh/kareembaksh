@@ -14,9 +14,9 @@ const PARTS = [
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-16 text-lg sm:px-6">
-      <h1 className="serif text-4xl sm:text-5xl">Privacy policy</h1>
+      <h1 className="t2">Privacy policy</h1>
       <p className="mt-4 text-navy/75">{SITE.legalName}, {SITE.address}. Last updated December 23, 2026.</p>
-      {PARTS.map(([h, t]) => <section key={h} className="mt-8"><h2 className="text-2xl font-medium">{h}</h2><p className="mt-2">{t}</p></section>)}
+      {PARTS.map(([h, t]) => <section key={h} className="mt-8"><h2 className="t4">{h}</h2><p className="mt-2">{t}</p></section>)}
     </main>
   );
 }

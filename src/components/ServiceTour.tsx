@@ -32,7 +32,7 @@ export default function ServiceTour() {
         {SERVICES.map((s, n) => (
           <section key={s.id} id={s.id} data-service className={`flex scroll-mt-24 flex-col justify-center py-10 transition-opacity duration-500 lg:min-h-[82vh] lg:py-0 ${n === active ? "" : "lg:opacity-50"}`}>
             <div className="sky sky-soft mb-6 min-h-80 rounded-[2rem] lg:hidden"><Scene id={s.id} on={seen.includes(n)} /></div>
-            <h2 data-rise="" data-letters="" className="display flex items-center gap-4 text-[clamp(1.9rem,8.6vw,3.5rem)]">
+            <h2 data-rise="" data-letters="" className="t2 flex items-center gap-4">
               <span className="job-icon grid h-14 w-14 flex-none place-items-center rounded-2xl bg-navy text-cream lg:h-18 lg:w-18"><ServiceIcon id={s.id} className="h-8 w-8 lg:h-10 lg:w-10" /></span>
               <span><Letters>{s.name}</Letters></span>
             </h2>

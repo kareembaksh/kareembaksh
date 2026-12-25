@@ -35,22 +35,22 @@ export default async function PlatformPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
       <section className="sky mx-2 rounded-[2rem] px-4 py-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-          <div>
-            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white"><PlatformIcon name={p.name} className="h-11 w-11" /></span>
-            <h1 className="letters-now display mt-6 text-[clamp(2.6rem,5.4vw,4.75rem)]"><Letters>{p.headline}</Letters></h1>
-            <p className="rise-1 mt-6 max-w-lg text-lg leading-snug sm:text-xl">{p.summary}</p>
-            <div className="rise-2 mt-8"><BookButton look="light" /></div>
+          <div className="max-lg:text-center">
+            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white max-lg:mx-auto"><PlatformIcon name={p.name} className="h-11 w-11" /></span>
+            <h1 className="letters-now t1 mt-6"><Letters>{p.headline}</Letters></h1>
+            <p className="rise-1 mt-6 max-w-lg text-lg max-lg:mx-auto leading-snug sm:text-xl">{p.summary}</p>
+            <div className="rise-2 mt-8"><BookButton look="light" className="max-sm:w-full" /></div>
           </div>
           <div className="rise-3 relative h-[400px] lg:h-[460px]" aria-hidden="true"><Scene id={p.scene} on bare /></div>
         </div>
       </section>
 
       <section className={`${WRAP} py-16 lg:py-28`}>
-        <h2 data-rise="" data-letters="" className="display max-w-2xl text-4xl sm:text-6xl"><Letters>What we look after for you</Letters></h2>
+        <h2 data-rise="" data-letters="" className="t2 max-w-2xl max-lg:mx-auto max-lg:text-center"><Letters>What we look after for you</Letters></h2>
         <ul className="mt-10 border-t border-navy/15 lg:mt-14">
           {p.jobs.map(j => (
             <li key={j.title} data-rise="" className="grid gap-2 border-b border-navy/15 py-7 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-9">
-              <h3 className="display text-2xl sm:text-3xl">{j.title}</h3>
+              <h3 className="t3">{j.title}</h3>
               <p className="max-w-2xl text-lg text-navy/80 lg:text-xl">{j.text}</p>
             </li>
           ))}
@@ -60,7 +60,7 @@ export default async function PlatformPage({ params }: Props) {
       <section className="bg-paper py-16 lg:py-28">
         <div className={`${WRAP} grid gap-14 lg:grid-cols-2 lg:gap-20`}>
           <div>
-            <h2 data-rise="" className="display text-3xl sm:text-4xl">What you need to start</h2>
+            <h2 data-rise="" className="t3">What you need to start</h2>
             <ul className="mt-6 grid gap-4 text-lg">
               {p.start.map(s => (
                 <li key={s} data-rise="" className="flex gap-3">
@@ -72,7 +72,7 @@ export default async function PlatformPage({ params }: Props) {
             <p data-rise="" className="mt-6 text-lg text-navy/80">Missing something? We go through it on the free call.</p>
           </div>
           <div data-rise="" className="self-start rounded-[2rem] bg-white p-6 sm:p-9">
-            <h2 className="serif text-3xl sm:text-4xl">{p.rule.title}</h2>
+            <h2 className="t3">{p.rule.title}</h2>
             <p className="mt-4 text-lg">{p.rule.text}</p>
             {p.rule.source && <p className="mt-5 text-navy/75">Source: <a href={p.rule.source.url} target="_blank" rel="noopener" className="underline underline-offset-4">{p.rule.source.label}</a>. Checked December 2026.</p>}
           </div>
@@ -81,7 +81,7 @@ export default async function PlatformPage({ params }: Props) {
 
       <section className={`${WRAP} py-16 lg:py-28`}>
         <div className="grid gap-4 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <h2 data-rise="" className="serif text-3xl sm:text-4xl">{p.question.q}</h2>
+          <h2 data-rise="" className="t3">{p.question.q}</h2>
           <p data-rise="" className="max-w-2xl text-lg lg:text-xl">{p.question.a}</p>
         </div>
         <ul className="mt-12 grid gap-3 sm:grid-cols-3">
@@ -89,7 +89,7 @@ export default async function PlatformPage({ params }: Props) {
             const s = SERVICES.find(x => x.id === id)!;
             return (
               <li key={id} data-rise="">
-                <Link href={`/services#${id}`} className="flex h-full min-h-24 items-center gap-4 rounded-3xl bg-paper p-5 text-lg font-medium leading-snug transition-colors hover:bg-navy hover:text-cream sm:min-h-36 sm:flex-col sm:items-start sm:justify-between"><ServiceIcon id={id} className="h-8 w-8" />{s.name}</Link>
+                <Link href={`/services#${id}`} className="tile flex h-full min-h-24 items-center gap-4 rounded-3xl bg-paper p-5 text-lg font-medium leading-snug sm:min-h-36 sm:flex-col sm:items-start sm:justify-between"><ServiceIcon id={id} className="h-8 w-8" />{s.name}</Link>
               </li>
             );
           })}

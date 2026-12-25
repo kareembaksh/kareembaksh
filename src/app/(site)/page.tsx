@@ -40,10 +40,10 @@ const CALL = [
 ];
 
 const AFTER = [
-  { when: "After the call", title: "You get a written plan", text: "It says what we would do, in which order and what it costs. You pay nothing until you say yes." },
-  { when: "When you say yes", title: "You invite us in", text: "You add us as a user on your store. The account, the money and the password stay with you." },
-  { when: "First", title: "We fix what hurts most", text: "Usually that is a warning, a product running out or ads that waste money." },
-  { when: "Every week", title: "You get one short note", text: "What we did, what changed and what comes next. You keep the final say." },
+  { icon: "listings", when: "After the call", title: "You get a written plan", text: "It says what we would do, in which order and what it costs. You pay nothing until you say yes." },
+  { icon: "setup", when: "When you say yes", title: "You invite us in", text: "You add us as a user on your store. The account, the money and the password stay with you." },
+  { icon: "account", when: "First", title: "We fix what hurts most", text: "Usually that is a warning, a product running out or ads that waste money." },
+  { icon: "manage", when: "Every week", title: "You get one short note", text: "What we did, what changed and what comes next. You keep the final say." },
 ];
 
 /** `see` is the id of the service that deals with the question */
@@ -87,7 +87,7 @@ function Ring({ start, minutes }: { start: number; minutes: number }) {
   const round = 2 * Math.PI * 70;
   const len = (minutes / 30) * round;
   return (
-    <svg viewBox="0 0 200 200" className="h-4/5" role="img" aria-label={`Minutes ${start} to ${start + minutes}`}>
+    <svg viewBox="0 0 200 200" className="h-[86%] md:h-4/5" role="img" aria-label={`Minutes ${start} to ${start + minutes}`}>
       <circle cx="100" cy="100" r="92" fill="#fff" />
       <circle cx="100" cy="100" r="70" fill="none" stroke="#e4effc" strokeWidth="18" />
       <circle cx="100" cy="100" r="70" fill="none" stroke="#2c6fc0" strokeWidth="18" strokeDasharray={`${len} ${round}`} transform={`rotate(${(start / 30) * 360 - 90} 100 100)`} className="ring-arc" style={{ "--len": `${len}px` } as React.CSSProperties} />
@@ -106,11 +106,11 @@ export default function Home() {
       <PlatformDesk />
 
       <section id="services" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
-        <h2 data-rise="" data-letters="" className="display mx-auto max-w-2xl text-center text-4xl sm:text-6xl"><Letters>Everything we can run for you</Letters></h2>
+        <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>Everything we can run for you</Letters></h2>
         <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:mt-14 lg:grid-cols-5">
           {SERVICES.map(s => (
             <li key={s.id} data-rise="">
-              <Link href={`/services#${s.id}`} className="flex h-full min-h-32 flex-col justify-between gap-6 rounded-3xl bg-paper p-5 text-lg font-medium leading-snug transition-colors hover:bg-navy hover:text-cream lg:min-h-40"><ServiceIcon id={s.id} className="h-8 w-8" />{s.name}</Link>
+              <Link href={`/services#${s.id}`} className="tile flex h-full min-h-32 flex-col justify-between gap-6 rounded-3xl bg-paper p-5 text-lg font-medium leading-snug lg:min-h-40"><ServiceIcon id={s.id} className="h-8 w-8" />{s.name}</Link>
             </li>
           ))}
         </ul>
@@ -121,7 +121,7 @@ export default function Home() {
       <section id="week" className="sky mx-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:py-24">
         <div className={WRAP}>
           <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
-            <h2 data-rise="" data-letters="" className="display text-4xl sm:text-6xl"><Letters>A week with KB running your store</Letters></h2>
+            <h2 data-rise="" data-letters="" className="t2"><Letters>A week with KB running your store</Letters></h2>
             <p data-rise="" className="mx-auto mt-5 max-w-lg text-lg">An example week. Yours depends on your platforms and products.</p>
           </div>
           <WeekBoard />
@@ -130,14 +130,16 @@ export default function Home() {
 
       <section id="consultation" className="scroll-mt-18 py-16 lg:py-28">
         <div className={WRAP}>
-          <h2 data-rise="" data-letters="" className="display mx-auto max-w-xl text-center text-4xl sm:text-6xl"><Letters>Start with a free account check</Letters></h2>
+          <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>Start with a free account check</Letters></h2>
           <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">It is part of your free 30-minute consultation call. No store yet? We plan your first steps instead.</p>
           <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {CALL.map(c => (
-              <li key={c.title} data-rise className="dial">
-                <div className="sky sky-soft grid aspect-[4/3] place-items-center rounded-[2rem]"><Ring start={c.start} minutes={c.minutes} /></div>
-                <h3 className="mt-5 text-xl font-medium">{c.title}</h3>
-                <p className="mt-1 max-w-sm text-lg text-navy/80">{c.text}</p>
+              <li key={c.title} data-rise className="dial max-md:flex max-md:items-center max-md:gap-5">
+                <div className="sky sky-soft grid aspect-square w-32 flex-none place-items-center rounded-3xl md:aspect-[4/3] md:w-auto md:rounded-[2rem]"><Ring start={c.start} minutes={c.minutes} /></div>
+                <div>
+                  <h3 className="t4 md:mt-5">{c.title}</h3>
+                  <p className="mt-1 max-w-sm text-lg leading-snug text-navy/80">{c.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -146,23 +148,29 @@ export default function Home() {
       </section>
 
       <section id="after" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
-        <h2 data-rise="" data-letters="" className="display max-w-2xl text-4xl sm:text-5xl"><Letters>If you want us to run it</Letters></h2>
-        <ol className="mt-10 grid lg:mt-14 lg:grid-cols-4">
-          {AFTER.map(a => (
-            <li key={a.title} data-rise="" className="relative border-l-2 border-brand pb-10 pl-7 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-8">
-              <span aria-hidden="true" className="absolute -left-[9px] top-1 h-4 w-4 rounded-full bg-brand lg:-top-[9px] lg:left-0" />
-              <p className="font-medium text-[#2c6fc0]">{a.when}</p>
-              <h3 className="mt-1 text-xl font-medium">{a.title}</h3>
-              <p className="mt-2 text-lg text-navy/80">{a.text}</p>
+        <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>If you want us to run it</Letters></h2>
+        <ol className="steps relative mt-10 grid max-lg:mx-auto max-lg:max-w-md lg:mt-16 lg:grid-cols-4">
+          <li aria-hidden="true" role="presentation" className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-[#cfe2f7] lg:bottom-auto lg:left-[12.5%] lg:right-[12.5%] lg:top-[27px] lg:h-0.5 lg:w-auto">
+            <span className="steps-line absolute inset-0 bg-brand" />
+            <span className="steps-dot" />
+          </li>
+          {AFTER.map((a, n) => (
+            <li key={a.title} data-rise="" className="relative flex gap-5 pb-10 last:pb-0 lg:block lg:px-4 lg:pb-0 lg:text-center">
+              <span className="step-node grid h-14 w-14 flex-none lg:mx-auto place-items-center rounded-2xl" style={{ "--n": n } as React.CSSProperties}><ServiceIcon id={a.icon} className="h-7 w-7" /></span>
+              <div className="lg:mt-6">
+                <p className="font-medium text-[#2c6fc0]">{a.when}</p>
+                <h3 className="t4 mt-1">{a.title}</h3>
+                <p className="mt-2 text-lg text-navy/80">{a.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
       <section id="calculator" className={`${WRAP} grid scroll-mt-20 items-center gap-8 pb-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:pb-28`}>
-        <div>
-          <h2 data-rise="" data-letters="" className="display text-4xl sm:text-5xl"><Letters>Are your ads making money?</Letters></h2>
-          <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Put in one product and see how much you can spend on ads before you lose money.</p>
+        <div className="max-lg:text-center">
+          <h2 data-rise="" data-letters="" className="t2"><Letters>Are your ads making money?</Letters></h2>
+          <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80 max-lg:mx-auto">Put in one product and see how much you can spend on ads before you lose money.</p>
           <p data-rise="" className="mt-4"><Link href="/blog/are-your-ads-making-money" className="inline-block py-1 text-lg font-medium underline underline-offset-4">How to use this number</Link></p>
         </div>
         <div data-rise=""><AdCalculator className="lg:p-10!" /></div>
@@ -170,15 +178,15 @@ export default function Home() {
 
       <section id="questions" className="scroll-mt-18 bg-paper py-16 lg:py-28">
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16`}>
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Questions sellers ask us</Letters></h2>
-            <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Is yours not here? Bring it to your free call.</p>
+          <div className="max-lg:text-center lg:sticky lg:top-28 lg:self-start">
+            <h2 data-rise="" data-letters="" className="t2"><Letters>Questions sellers ask us</Letters></h2>
+            <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80 max-lg:mx-auto">Is yours not here? Bring it to your free call.</p>
             <p data-rise="" className="mt-6"><BookButton /></p>
           </div>
           <div className="grid gap-12">
             {QUESTIONS.map((group, g) => (
               <div key={group.topic}>
-                <h3 data-rise="" className="display mb-4 text-2xl">{group.topic}</h3>
+                <h3 data-rise="" className="t3 mb-4">{group.topic}</h3>
                 <div className="border-t border-navy/15">
                   {group.items.map((x, i) => (
                     <details key={x.q} name="questions" data-rise="" open={g === 0 && i === 0} className="border-b border-navy/15">
@@ -198,15 +206,15 @@ export default function Home() {
       </section>
 
       <section id="guides" className={`${WRAP} py-16 lg:py-28`}>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-          <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Read before you spend</Letters></h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 max-sm:flex-col max-sm:items-center">
+          <h2 data-rise="" data-letters="" className="t2"><Letters>Read before you spend</Letters></h2>
           <Link href="/blog" className="py-1 text-lg font-medium underline underline-offset-4">All guides</Link>
         </div>
         <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
           {POSTS.slice(0, 3).map(p => (
             <article key={p.slug} data-rise="" className="group relative">
-              <Cover id={p.service} />
-              <h3 className="mt-5 text-xl font-medium"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h3>
+              <Cover id={p.service} className="lift h-64" />
+              <h3 className="t4 mt-5"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h3>
               <p className="mt-2 text-lg text-navy/80">{p.summary}</p>
             </article>
           ))}

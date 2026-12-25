@@ -38,18 +38,18 @@ export default function Hero() {
   return (
     <section className="sky mx-2 rounded-[2rem] px-4 pt-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:pt-14">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div>
-          <h1 className="display text-[clamp(2.7rem,5.6vw,5rem)]">
+        <div className="max-lg:text-center">
+          <h1 className="t1">
             <span className="sr-only">We run your store, brand, product listings, ads, stock and seller account</span>
             <span aria-hidden="true">
               <span className="line"><span>We run your</span></span>
               <span key={job.id} className="job block whitespace-nowrap"><Letters>{job.word}</Letters></span>
             </span>
           </h1>
-          <p className="rise-1 mt-6 max-w-lg text-lg leading-snug sm:text-xl">KB manages ecommerce stores and brands day to day, on Amazon, eBay, Temu and beyond. You stay the owner.</p>
-          <div className="rise-2 mt-8 flex flex-wrap gap-3">
+          <p className="rise-1 mt-6 max-w-lg max-lg:mx-auto text-lg leading-snug sm:text-xl">KB manages ecommerce stores and brands day to day, on Amazon, eBay, Temu and beyond. You stay the owner.</p>
+          <div className="rise-2 mt-8 grid gap-3 sm:flex sm:flex-wrap max-lg:sm:justify-center">
             <BookButton look="light" />
-            <Link href="/services" className="inline-grid min-h-12 place-items-center rounded-xl border border-cream px-5 font-medium transition-colors hover:bg-cream hover:text-navy">See our services</Link>
+            <Link href="/services" className="btn inline-flex min-h-12 items-center justify-center rounded-xl border border-cream px-5 font-medium">See our services</Link>
           </div>
         </div>
 

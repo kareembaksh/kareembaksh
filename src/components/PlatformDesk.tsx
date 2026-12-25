@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { platformPath } from "@/lib/platforms";
 import Letters from "./Letters";
@@ -20,11 +20,28 @@ const DESK = [
 /** Pick a platform to see what we look after there, shown on one sample product. */
 export default function PlatformDesk() {
   const [i, setI] = useState(0);
+  // Goes round by itself while it is on screen, until someone picks a platform
+  const [auto, setAuto] = useState(false);
+  const picked = useRef(false);
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => setAuto(e.isIntersecting && !picked.current), { threshold: 0.4 });
+    io.observe(root.current!);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!auto) return;
+    const t = setTimeout(() => setI(n => (n + 1) % DESK.length), 4500);
+    return () => clearTimeout(t);
+  }, [auto, i]);
+
   const p = DESK[i];
 
   return (
-    <section id="platforms" className="scroll-mt-18 py-16 lg:py-28">
-      <h2 data-rise="" data-letters="" className="display mx-auto max-w-3xl px-4 text-center text-4xl sm:text-6xl"><Letters>Every platform has its own rules</Letters></h2>
+    <section ref={root} id="platforms" className="scroll-mt-18 py-16 lg:py-28">
+      <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-3xl px-4 text-center"><Letters>Every platform has its own rules</Letters></h2>
       <p data-rise="" className="mx-auto mt-5 max-w-lg px-4 text-center text-lg text-navy/80">Pick one to see what we look after there.</p>
       <div data-rise="" className="mx-auto mt-10 max-w-2xl px-4 sm:px-6">
         <div role="group" aria-label="Choose a platform" className="mb-4 flex flex-wrap justify-center gap-2 lg:-mx-32">
@@ -33,11 +50,12 @@ export default function PlatformDesk() {
               key={d.name}
               type="button"
               aria-pressed={n === i}
-              onClick={() => setI(n)}
-              className={`flex min-h-11 items-center gap-2 rounded-xl pl-2.5 pr-3.5 font-medium transition-colors ${n === i ? "bg-navy text-cream" : "bg-paper text-navy hover:bg-[#e4effc]"}`}
+              onClick={() => { picked.current = true; setAuto(false); setI(n); }}
+              className={`relative flex min-h-11 items-center gap-2 overflow-hidden rounded-xl pl-2.5 pr-3.5 font-medium transition-colors ${n === i ? "bg-navy text-cream" : "bg-paper text-navy hover:bg-[#e4effc]"}`}
             >
               <span key={n === i ? "on" : "off"} className={`grid h-7 w-7 place-items-center ${n === i ? "grow-in rounded-md bg-white" : ""}`}><PlatformIcon name={d.name} /></span>
               {d.name}
+              {n === i && auto && <span aria-hidden="true" className="tab-time absolute inset-x-0 bottom-0 h-1 bg-brand" />}
             </button>
           ))}
         </div>
