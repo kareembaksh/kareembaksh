@@ -62,24 +62,25 @@ const STEPS: { title: string; text: string; picture: ReactNode }[] = [
   },
 ];
 
-/** What happens in the consultation call: four pictures that play one after another */
-export default function CallFlow({ card = "bg-[#e4effc]" }: { card?: string }) {
+/** What happens in the consultation call: four pictures that play one after another. `down` stacks them at every width. */
+export default function CallFlow({ card = "bg-[#e4effc]", down = false }: { card?: string; down?: boolean }) {
+  const across = (classes: string) => (down ? "" : classes);
   return (
-    <ol className="call-flow grid gap-4 text-navy sm:grid-cols-2 lg:grid-cols-4">
+    <ol className={`call-flow grid gap-4 text-navy ${across("sm:grid-cols-2 lg:grid-cols-4")}`}>
       {STEPS.map((s, n) => (
         <li key={s.title} data-rise="" style={{ "--n": n } as CSSProperties} className="relative">
-          <div className={`cf-card flex h-full items-center gap-4 rounded-3xl p-4 sm:block sm:p-5 ${card}`}>
-            <span className="cf-panel block w-28 flex-none rounded-2xl sm:w-auto">
+          <div className={`cf-card flex h-full items-center gap-4 rounded-3xl p-4 ${down ? "sm:gap-6 sm:p-5 lg:min-h-48 lg:gap-4" : "sm:block sm:p-5"} ${card}`}>
+            <span className={`cf-panel block w-28 flex-none rounded-2xl ${down ? "sm:w-44 lg:w-36" : "sm:w-auto"}`}>
               <svg viewBox="0 0 160 120" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="block w-full">{s.picture}</svg>
             </span>
             <div>
-              <h3 className="t4 sm:mt-4"><span className="text-[#2c6fc0]">{n + 1}.</span> {s.title}</h3>
+              <h3 className={`t4 ${across("sm:mt-4")}`}><span className="text-[#2c6fc0]">{n + 1}.</span> {s.title}</h3>
               <p className="mt-1">{s.text}</p>
             </div>
           </div>
           {n < STEPS.length - 1 && (
-            <span aria-hidden="true" className={`cf-arrow absolute z-10 grid h-8 w-8 place-items-center rounded-full bottom-[-1.5rem] left-14 ${n === 1 ? "sm:max-lg:hidden" : ""} sm:bottom-auto sm:left-auto sm:right-[-1.5rem] sm:top-24`}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 rotate-90 sm:rotate-0"><path d="M9 5l7 7-7 7" /></svg>
+            <span aria-hidden="true" className={`cf-arrow absolute z-10 grid h-8 w-8 place-items-center rounded-full bottom-[-1.5rem] ${down ? "left-14 sm:left-[5.75rem] lg:left-19" : `left-14 sm:bottom-auto sm:left-auto sm:right-[-1.5rem] sm:top-24 ${n === 1 ? "sm:max-lg:hidden" : ""}`}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`h-5 w-5 rotate-90 ${across("sm:rotate-0")}`}><path d="M9 5l7 7-7 7" /></svg>
             </span>
           )}
         </li>
