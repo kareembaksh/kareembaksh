@@ -17,7 +17,7 @@ export default function TrackOrderPage() {
         <input id="tracking" name="tLabels" required autoComplete="off" placeholder="9400 1118 9922 3407 7069 85" className="mt-2 min-h-12 w-full rounded-xl border border-navy/50 bg-white px-3 placeholder-zinc-500" />
         <button className="mt-5 min-h-12 w-full rounded-xl bg-navy px-6 font-medium text-cream transition-colors hover:bg-[#1b4a80]">Track on USPS</button>
       </form>
-      <p className="mt-8">Lost, or not moving? Email <a href={`mailto:${SITE.email}`} className="font-medium underline underline-offset-4">{SITE.email}</a> with your order number.</p>
+      <p className="mt-8">Lost, or not moving? Email <a href={`mailto:${SITE.supportEmail}`} className="font-medium underline underline-offset-4">{SITE.supportEmail}</a> with your order number.</p>
     </main>
   );
 }

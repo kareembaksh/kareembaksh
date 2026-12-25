@@ -25,6 +25,7 @@ const BUSINESS = {
   logo: `${SITE.url}/apple-icon.png`,
   image: `${SITE.url}/opengraph-image.png`,
   email: SITE.email,
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SITE.supportEmail },
   telephone: SITE.phone,
   address: { "@type": "PostalAddress", addressLocality: "Jamaica", addressRegion: "NY", postalCode: "11432", addressCountry: "US" },
   openingHours: "Mo-Fr 09:00-17:00",

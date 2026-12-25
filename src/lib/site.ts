@@ -2,8 +2,11 @@
 export const SITE = {
   url: "https://kareembaksh.com",
   legalName: "Kareem Baksh LLC",
-  email: "support@kareembaksh.com",
-  /** For people who want to work at KB. Clients use the address above. */
+  /** New enquiries */
+  email: "info@kareembaksh.com",
+  /** Clients, past store orders and privacy requests */
+  supportEmail: "support@kareembaksh.com",
+  /** People who want to work at KB */
   jobsEmail: "hr@kareembaksh.com",
   phone: "+1 307-430-1170",
   phoneHref: "tel:+13074301170",
