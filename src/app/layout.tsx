@@ -7,7 +7,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert" });
 const newsreader = Newsreader({ subsets: ["latin"], axes: ["opsz"], variable: "--font-newsreader" });
 
-const description = "KB runs ecommerce stores and brands on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a 30-minute consultation.";
+const description = "KB runs ecommerce stores and brands on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a free consultation call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

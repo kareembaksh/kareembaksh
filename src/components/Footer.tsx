@@ -19,7 +19,7 @@ export default function Footer() {
         <div data-rise>
           <h2 className="mb-2 font-medium text-cream/70">Company</h2>
           <ul>
-            <li><Link href="/book" className={link}>Book a consultation</Link></li>
+            <li><Link href="/book" className={link}>Free consultation call</Link></li>
             <li><Link href="/blog" className={link}>Blog</Link></li>
             <li><Link href="/#questions" className={link}>Questions</Link></li>
             <li><Link href="/privacy" className={link}>Privacy policy</Link></li>

@@ -7,11 +7,8 @@ export const SITE = {
   phoneHref: "tel:+13074301170",
   address: "Jamaica, NY 11432, United States",
   hours: "Mon–Fri, 9am–5pm Eastern",
-  /**
-   * The Calendly event link, such as https://calendly.com/your-name/30min
-   * Until it is filled in, the booking section offers email and phone instead.
-   */
-  calendly: "",
+  /** The Calendly event visitors book */
+  calendly: "https://calendly.com/m-shoaib_ali/30min",
 };
 
 export const PLATFORMS = ["Amazon", "eBay", "Temu", "Walmart", "Etsy", "Shopify", "TikTok Shop"];

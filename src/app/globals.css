@@ -34,7 +34,7 @@ body { font-family: var(--font-geist), system-ui, sans-serif; }
 }
 
 /* Sky panels: blue at the top, lilac at the sides, aqua at the bottom, drifting slowly */
-.sky { position: relative; isolation: isolate; overflow: hidden; background: #2f6cb6; }
+.sky { position: relative; isolation: isolate; overflow: clip; background: #2f6cb6; }
 .sky::before {
   content: "";
   position: absolute;
@@ -143,6 +143,8 @@ details[open]::details-content { height: auto; }
 @keyframes drift { to { transform: translateX(-50%) } }
 .drift { animation: drift 36s linear infinite; }
 .drift:hover { animation-play-state: paused; }
+/* The panel brightens behind the row, so every brand colour stays readable */
+.platform-band { background: linear-gradient(transparent, rgb(233 245 255 / 0.93) 45%); }
 .platform-name { padding: 0.1em 0.04em 0.15em 0; background-clip: text; -webkit-background-clip: text; color: transparent; }
 @media (forced-colors: active) { .platform-name { background: none; color: CanvasText; } }
 

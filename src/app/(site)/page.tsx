@@ -6,6 +6,7 @@ import Cover from "@/components/Cover";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
 import PlatformDesk from "@/components/PlatformDesk";
+import Proof from "@/components/Proof";
 import ServiceIcon from "@/components/ServiceIcon";
 import WeekBoard from "@/components/WeekBoard";
 import { POSTS } from "@/lib/posts";
@@ -33,7 +34,7 @@ const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
 const CALL = [
   { title: "Your goals", text: "What you sell, where you sell it and what you want to change.", start: 0, minutes: 5 },
-  { title: "Your store, together", text: "We open your listings, ads or account and go through them with you.", start: 5, minutes: 15 },
+  { title: "Your free account check", text: "You share your screen, and we go through your listings, ads and account health with you.", start: 5, minutes: 15 },
   { title: "Your plan", text: "You leave with a short list of what to do first. Do it yourself, or hand it to us.", start: 20, minutes: 10 },
 ];
 
@@ -65,6 +66,7 @@ const QUESTIONS: { topic: string; items: { q: string; a: string; see?: string }[
   {
     topic: "Working with KB",
     items: [
+      { q: "Is the consultation call really free?", a: "Yes. The 30-minute call and the account check in it cost nothing, and you don’t have to hire us afterwards. You share your screen, so we never need your password." },
       { q: "Do you run the store, or only advise me?", a: "Both. We can run the whole store or brand, take over one part such as ads, or advise you while you do the work.", see: "manage" },
       { q: "Do I keep my account, and do you need my password?", a: "The account, the brand and the money stay in your name. Never send us your password. You invite us as a user, and you can remove us at any time." },
       { q: "Can you guarantee sales?", a: "No, and be careful with anyone who does. Buyers and platforms make those decisions. We tell you what we would change and why, and how to check whether it worked." },
@@ -106,6 +108,8 @@ export default function Home() {
         </ul>
       </section>
 
+      <Proof />
+
       <section id="week" className="sky mx-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:py-24">
         <div className={WRAP}>
           <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
@@ -118,7 +122,8 @@ export default function Home() {
 
       <section id="consultation" className="scroll-mt-18 py-16 lg:py-28">
         <div className={WRAP}>
-          <h2 data-rise="" data-letters="" className="display mx-auto max-w-xl text-center text-4xl sm:text-6xl"><Letters>It starts with 30 minutes</Letters></h2>
+          <h2 data-rise="" data-letters="" className="display mx-auto max-w-xl text-center text-4xl sm:text-6xl"><Letters>Start with a free account check</Letters></h2>
+          <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">It is part of your free 30-minute consultation call. No store yet? We plan your first steps instead.</p>
           <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {CALL.map(c => (
               <li key={c.title} data-rise className="dial">
@@ -136,7 +141,7 @@ export default function Home() {
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16`}>
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 data-rise="" data-letters="" className="serif text-4xl sm:text-5xl"><Letters>Questions sellers ask us</Letters></h2>
-            <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Is yours not here? Bring it to the 30‑minute call.</p>
+            <p data-rise="" className="mt-4 max-w-sm text-lg text-navy/80">Is yours not here? Bring it to your free call.</p>
             <p data-rise="" className="mt-6"><BookButton /></p>
           </div>
           <div className="grid gap-12">

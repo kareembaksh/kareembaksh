@@ -36,7 +36,7 @@ export default function Hero() {
   const job = JOBS[i];
 
   return (
-    <section className="sky mx-2 rounded-[2rem] px-4 pb-8 pt-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:pb-10 lg:pt-14">
+    <section className="sky mx-2 rounded-[2rem] px-4 pt-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:pt-14">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div>
           <h1 className="display text-[clamp(2.7rem,5.6vw,5rem)]">
@@ -61,7 +61,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <PlatformRow className="-mx-4 mt-10 sm:-mx-8 lg:-mx-14 lg:mt-12" />
+      <PlatformRow className="-mx-4 mt-4 sm:-mx-8 lg:-mx-14 lg:mt-0" />
     </section>
   );
 }
