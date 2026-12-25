@@ -3,7 +3,7 @@ import ServiceIcon from "./ServiceIcon";
 
 const STEPS = [
   { icon: "chart", when: "First", title: "See real stores", text: "We show you how our clients’ stores are doing, with the names hidden." },
-  { icon: "chat", when: "Then", title: "New store or existing one", text: "New? We discuss a feasibility plan and the set-up. Already selling? We check your store with you." },
+  { icon: "chat", when: "Then", title: "New or existing store", text: "New? We discuss a feasibility plan. Already selling? We check your store with you." },
   { icon: "wholesale", when: "Before we finish", title: "Plan the set-up", text: "You see what to set up or fix, and what comes first." },
   { icon: "setup", when: "After the call", title: "We make it run", text: "If you say yes, we set it up and run it for you." },
 ];

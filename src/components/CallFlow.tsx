@@ -13,7 +13,7 @@ const STEPS: { title: string; text: string; picture: ReactNode }[] = [
     ),
   },
   {
-    title: "New store or existing one", text: "New? We discuss a feasibility plan and the set-up. Already selling? We check your store with you.",
+    title: "New or existing store", text: "New? We discuss a feasibility plan. Already selling? We check your store with you.",
     picture: (
       <>
         <g className="cf-pop" style={{ "--d": 0 } as CSSProperties}>
