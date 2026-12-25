@@ -19,7 +19,7 @@ export default function Calendar() {
 
   return (
     <div className="overflow-hidden rounded-3xl bg-white text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)]">
-      <iframe src={`${SITE.calendly}?embed_domain=${new URL(SITE.url).host}&embed_type=Inline&primary_color=2c6fc0&text_color=071a31`} title="Choose a time for your call" loading="lazy" style={{ height }} className="block w-full transition-[height] duration-300" />
+      <iframe src={`${SITE.calendly}&embed_domain=${new URL(SITE.url).host}&embed_type=Inline&primary_color=2c6fc0&text_color=071a31`} title="Choose a time for your call" loading="lazy" style={{ height }} className="block w-full transition-[height] duration-300" />
       <p className="p-4 text-center">Calendar not showing? <a href={SITE.calendly} className="font-medium underline underline-offset-4">Open it on Calendly</a></p>
     </div>
   );

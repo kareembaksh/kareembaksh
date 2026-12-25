@@ -8,8 +8,8 @@ export const SITE = {
   address: "Jamaica, NY 11432, United States",
   hours: "Mon–Fri, 9am–5pm Eastern",
   facebook: "https://www.facebook.com/profile.php?id=61597923781012",
-  /** The Calendly event visitors book */
-  calendly: "https://calendly.com/m-shoaib_ali/30min",
+  /** The Calendly page visitors book on */
+  calendly: "https://calendly.com/kareembaksh?hide_landing_page_details=1&hide_gdpr_banner=1",
 };
 
 export const PLATFORMS = ["Amazon", "eBay", "Temu", "Walmart", "Etsy", "Shopify", "TikTok Shop"];
