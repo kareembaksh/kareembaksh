@@ -1,14 +1,32 @@
 import Calendar from "./Calendar";
 import Letters from "./Letters";
+import ServiceIcon from "./ServiceIcon";
 import { SITE } from "@/lib/site";
+
+const EXPECT = [
+  { icon: "manage", title: "Confirmed right away", text: "Pick a time, and Calendly emails you the confirmation with a Google Meet link." },
+  { icon: "wholesale", title: "What we do in 30 minutes", text: "We talk about your goals, check your account with you and agree what to do first." },
+  { icon: "move", title: "Move it if you need to", text: "Use the link in your confirmation email to change the time or cancel." },
+];
 
 export default function Booking({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
   return (
     <section id="book" className="sky mx-2 mb-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:mb-6 sm:rounded-[3rem] lg:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <H data-rise="" data-letters="" className="t2 text-center"><Letters>Book your free consultation call</Letters></H>
-        <p data-rise="" className="mx-auto mb-10 mt-5 max-w-lg text-center text-lg">Choose a time below. The 30 minutes include a free check of your seller account.</p>
-        <Calendar />
+        <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg">Choose a time below. The 30 minutes include a free check of your seller account.</p>
+        <div className="mt-10 grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
+          <Calendar />
+          <ul className="grid gap-4 text-navy md:grid-cols-3 lg:grid-cols-1">
+            {EXPECT.map(e => (
+              <li key={e.title} data-rise="" className="rounded-3xl bg-white p-6">
+                <ServiceIcon id={e.icon} className="h-7 w-7 text-[#2c6fc0]" />
+                <h3 className="t4 mb-1.5 mt-4">{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div id="contact" className="mx-auto mt-10 max-w-3xl scroll-mt-24 px-4 sm:px-6 lg:mt-14">
         <h2 data-rise="" className="t3 mb-5 text-center">Or contact us directly</h2>

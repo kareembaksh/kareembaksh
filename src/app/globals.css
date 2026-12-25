@@ -31,6 +31,8 @@ body { font-family: var(--font-geist), system-ui, sans-serif; }
 .t3 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); line-height: 1.15; }
 .t4 { font-size: 1.3125rem; line-height: 1.25; letter-spacing: -0.018em; }
 main p, main li { text-wrap: pretty; }
+.slides { scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
 
 /* Sky panels: blue at the top, lilac at the sides, aqua at the bottom, drifting slowly */
 .sky { position: relative; isolation: isolate; overflow: clip; background: #2f6cb6; }
@@ -115,9 +117,6 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 .rise-3 { animation-delay: 0.42s; }
 
 /* Everything lower down, as it scrolls into view (see Rise.tsx) */
-/* The sales charts draw themselves from left to right */
-[data-rise="wait"] .sales-line { clip-path: inset(-4px 100% -4px -4px); }
-[data-rise="in"] .sales-line { clip-path: inset(-4px); transition: clip-path 1.6s ease-in-out 0.3s; }
 [data-rise="wait"] { opacity: 0; translate: 0 44px; }
 [data-rise="in"] { transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 [data-rise]:nth-child(2) { transition-delay: 0.1s; }
