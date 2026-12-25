@@ -11,7 +11,7 @@ export default function Calendar() {
     const listen = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com" || e.data?.event !== "calendly.page_height") return;
       const px = parseInt(e.data.payload?.height, 10);
-      if (px > 300) setHeight(Math.min(px, 1600));
+      if (px > 100) setHeight(Math.min(px, 1600));
     };
     window.addEventListener("message", listen);
     return () => window.removeEventListener("message", listen);
