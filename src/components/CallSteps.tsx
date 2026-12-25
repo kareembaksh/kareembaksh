@@ -3,7 +3,7 @@ import ServiceIcon from "./ServiceIcon";
 
 const STEPS = [
   { icon: "chart", when: "First", title: "See real stores", text: "We show you how our clients’ stores are doing, with the names hidden." },
-  { icon: "chat", when: "Then", title: "Talk about yours", text: "New store, or one with problems? We check your account with you." },
+  { icon: "chat", when: "Then", title: "New store or existing one", text: "New? We discuss a feasibility plan and the set-up. Already selling? We check your store with you." },
   { icon: "wholesale", when: "Before we finish", title: "Plan the set-up", text: "You see what to set up or fix, and what comes first." },
   { icon: "setup", when: "After the call", title: "We make it run", text: "If you say yes, we set it up and run it for you." },
 ];
@@ -12,7 +12,7 @@ const STEPS = [
 export default function CallSteps() {
   return (
     <div className="flex flex-col rounded-3xl bg-white p-6 text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)] sm:p-8 lg:max-h-[62rem]">
-      <h2 className="t3 lg:text-[1.625rem]">What we do in 30 minutes</h2>
+      <h2 className="t3">What we do in 30 minutes</h2>
       <ol className="steps steps-down relative mt-7 grid flex-1 auto-rows-fr">
         <li aria-hidden="true" role="presentation" className="absolute bottom-[calc(25%-2rem)] left-[31px] top-8 w-0.5 bg-[#cfe2f7]">
           <span className="steps-line absolute inset-0 bg-brand" />
