@@ -1,7 +1,9 @@
-import Image from "next/image";
-import { RESULTS, REVIEWS } from "@/lib/proof";
+import { RESULTS, RESULTS_PERIOD, REVIEWS } from "@/lib/proof";
 import Letters from "./Letters";
 import PlatformIcon from "./PlatformIcon";
+import SalesLine from "./SalesLine";
+
+const count = (n: number) => n.toLocaleString("en-US");
 
 const Label = ({ platform, service }: { platform: string; service: string }) => (
   <p className="flex items-center gap-2.5 font-medium"><PlatformIcon name={platform} className="h-7 w-7" />{platform}, {service}</p>
@@ -13,17 +15,25 @@ export default function Proof() {
     <section id="results" className="mx-auto grid max-w-7xl scroll-mt-20 gap-16 px-4 pb-16 sm:px-6 lg:gap-24 lg:px-8 lg:pb-28">
       {RESULTS.length > 0 && (
         <div>
-          <h2 data-rise="" data-letters="" className="t2 text-center"><Letters>Results from client stores</Letters></h2>
-          <ul className="mt-10 grid gap-10 md:grid-cols-2 lg:mt-14">
+          <h2 data-rise="" data-letters="" className="t2 text-center"><Letters>A glimpse of two client stores</Letters></h2>
+          <p data-rise="" className="mt-5 text-center text-lg text-navy/80">{RESULTS_PERIOD}</p>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-14 lg:gap-6">
             {RESULTS.map(r => (
-              <li key={r.image} data-rise="">
-                <div className="sky sky-soft rounded-[2rem] p-4 sm:p-8"><Image src={r.image} width={r.width} height={r.height} alt={`${r.platform} dashboard: ${r.headline}, ${r.period}`} className="w-full rounded-xl" /></div>
-                <h3 className="t4 mb-2 mt-5">{r.headline}</h3>
-                <p className="mb-3 text-lg text-navy/80">{r.period}</p>
-                <Label {...r} />
+              <li key={r.store} data-rise="" className="sky sky-soft rounded-[2rem] p-3 sm:p-6">
+                <div className="rounded-3xl bg-white p-5 sm:p-7">
+                  <h3 className="flex items-center gap-2.5 font-medium"><PlatformIcon name={r.platform} className="h-7 w-7" />{r.store}</h3>
+                  <p className="t2 mt-5">${count(r.sales)}</p>
+                  <p className="mt-1 text-lg text-navy/80">in sales</p>
+                  <SalesLine daily={r.daily} label={`Daily sales of ${r.store}, ${RESULTS_PERIOD}`} />
+                  <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-navy/15 pt-5">
+                    <div className="flex flex-col-reverse"><dt className="text-navy/80">Orders</dt><dd className="t4">{count(r.orders)}</dd></div>
+                    <div className="flex flex-col-reverse"><dt className="text-navy/80">Buyers</dt><dd className="t4">{count(r.buyers)}</dd></div>
+                  </dl>
+                </div>
               </li>
             ))}
           </ul>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-navy/80">Sales are Temu’s “base price sales” and are not profit. We redrew the charts from each store’s own Temu dashboard and left out the store names. Past sales don’t promise yours.</p>
         </div>
       )}
       {REVIEWS.length > 0 && (

@@ -115,6 +115,9 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 .rise-3 { animation-delay: 0.42s; }
 
 /* Everything lower down, as it scrolls into view (see Rise.tsx) */
+/* The sales charts draw themselves from left to right */
+[data-rise="wait"] .sales-line { clip-path: inset(-4px 100% -4px -4px); }
+[data-rise="in"] .sales-line { clip-path: inset(-4px); transition: clip-path 1.6s ease-in-out 0.3s; }
 [data-rise="wait"] { opacity: 0; translate: 0 44px; }
 [data-rise="in"] { transition: opacity 0.7s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 [data-rise]:nth-child(2) { transition-delay: 0.1s; }
