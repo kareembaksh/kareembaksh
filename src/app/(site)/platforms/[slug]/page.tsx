@@ -8,6 +8,7 @@ import PlatformIcon from "@/components/PlatformIcon";
 import Scene from "@/components/Scene";
 import ServiceIcon from "@/components/ServiceIcon";
 import { PLATFORM_PAGES } from "@/lib/platforms";
+import { shareImage } from "@/lib/share";
 import { SERVICES, SITE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,11 +18,22 @@ const WRAP = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 export const dynamicParams = false;
 export const generateStaticParams = () => PLATFORM_PAGES.map(p => ({ slug: p.slug }));
 
+/** Platforms with their own share picture. The others use the general one. */
+const SHARE_PICTURES = ["amazon", "ebay", "temu", "walmart"];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = PLATFORM_PAGES.find(x => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary, alternates: { canonical: `/platforms/${slug}` } };
+  const url = `/platforms/${slug}`;
+  const page: Metadata = { title: p.title, description: p.summary, alternates: { canonical: url } };
+  if (!SHARE_PICTURES.includes(slug)) return page;
+  const images = [shareImage(`platform-${slug}`, `The hard parts of selling on ${p.name}`)];
+  return {
+    ...page,
+    openGraph: { type: "website", siteName: "KB Ecommerce", url, title: p.title, description: p.summary, images },
+    twitter: { card: "summary_large_image", images },
+  };
 }
 
 export default async function PlatformPage({ params }: Props) {
