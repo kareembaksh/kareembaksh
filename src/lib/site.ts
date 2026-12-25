@@ -7,6 +7,7 @@ export const SITE = {
   phoneHref: "tel:+13074301170",
   address: "Jamaica, NY 11432, United States",
   hours: "Mon–Fri, 9am–5pm Eastern",
+  facebook: "https://www.facebook.com/profile.php?id=61597923781012",
   /** The Calendly event visitors book */
   calendly: "https://calendly.com/m-shoaib_ali/30min",
 };
