@@ -14,7 +14,7 @@ export const SITE = {
   hours: "Mon–Fri, 9am–5pm Eastern",
   facebook: "https://www.facebook.com/profile.php?id=61597923781012",
   /** Add the page address when the account exists, and the footer icon becomes a link */
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/company/kareembaksh/",
   instagram: "",
   /** The Calendly event visitors book. If its link is renamed in Calendly, change it here too. */
   calendly: "https://calendly.com/kareembaksh/30min?hide_landing_page_details=1&hide_gdpr_banner=1",
