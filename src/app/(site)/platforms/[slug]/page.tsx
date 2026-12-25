@@ -35,11 +35,11 @@ export default async function PlatformPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
       <section className="sky mx-2 rounded-[2rem] px-4 py-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-          <div className="max-lg:text-center">
-            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white max-lg:mx-auto"><PlatformIcon name={p.name} className="h-11 w-11" /></span>
+          <div>
+            <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white"><PlatformIcon name={p.name} className="h-11 w-11" /></span>
             <h1 className="letters-now t1 mt-6"><Letters>{p.headline}</Letters></h1>
-            <p className="rise-1 mt-6 max-w-lg text-lg max-lg:mx-auto leading-snug sm:text-xl">{p.summary}</p>
-            <div className="rise-2 mt-8"><BookButton look="light" className="max-sm:w-full" /></div>
+            <p className="rise-1 mt-6 max-w-lg text-lg leading-snug sm:text-xl">{p.summary}</p>
+            <div className="rise-2 mt-8"><BookButton look="light" /></div>
           </div>
           <div className="rise-3 relative h-[400px] lg:h-[460px]" aria-hidden="true"><Scene id={p.scene} on bare /></div>
         </div>
