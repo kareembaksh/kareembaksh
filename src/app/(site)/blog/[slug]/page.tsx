@@ -6,6 +6,7 @@ import BookButton from "@/components/BookButton";
 import Cover from "@/components/Cover";
 import VideoCard from "@/components/VideoCard";
 import { POSTS, postDate, postMinutes, type Block } from "@/lib/posts";
+import { shareImage } from "@/lib/share";
 import { SERVICES, SITE } from "@/lib/site";
 import { loadVideos } from "@/lib/videos";
 
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = POSTS.find(x => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary, alternates: { canonical: `/blog/${slug}` }, openGraph: { type: "article", siteName: "KB Ecommerce", images: "/opengraph-image.png", title: p.title, description: p.summary, publishedTime: p.date } };
+  const images = [shareImage(slug, p.title)];
+  return { title: p.title, description: p.summary, alternates: { canonical: `/blog/${slug}` }, openGraph: { type: "article", siteName: "KB Ecommerce", url: `/blog/${slug}`, images, title: p.title, description: p.summary, publishedTime: p.date }, twitter: { card: "summary_large_image", images } };
 }
 
 function Piece({ block }: { block: Block }) {
