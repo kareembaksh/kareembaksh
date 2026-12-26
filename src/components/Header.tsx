@@ -39,12 +39,12 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-cream/95 text-navy backdrop-blur">
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:gap-8 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:gap-6 sm:px-6 lg:px-8 xl:gap-8">
         <Link href="/" onClick={shut} className="flex items-center gap-3" aria-label="KB, home">
           <KbMark />
           <span className="display text-2xl">Ecommerce</span>
         </Link>
-        <nav aria-label="Main" className="mr-auto hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="mr-auto hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
           <div ref={drop} className="relative" onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setServices(false); }}>
             <button type="button" aria-expanded={services} aria-controls="services-menu" onClick={() => setServices(!services)} className="navlink flex items-center gap-2 py-2 font-medium">Services {arrow}</button>
             {services && (
@@ -56,7 +56,7 @@ export default function Header() {
           </div>
           {LINKS.map(l => <Link key={l.href} href={l.href} onClick={shut} className="navlink py-2 font-medium">{l.label}</Link>)}
         </nav>
-        <span className="ml-auto hidden sm:block"><BookButton className="min-h-11!" /></span>
+        <span className="ml-auto hidden sm:block"><BookButton className="min-h-11! whitespace-nowrap" /></span>
         <button type="button" onClick={() => { setOpen(!open); setServices(false); }} aria-expanded={open} aria-controls="menu" className="flex min-h-11 items-center gap-2.5 px-1 font-medium max-sm:ml-auto lg:hidden">
           {open ? "Close" : "Menu"}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="h-6 w-6"><path d="M4 8h16" className={`origin-center transition-transform duration-300 ${open ? "translate-y-1 rotate-45" : ""}`} /><path d="M4 16h16" className={`origin-center transition-transform duration-300 ${open ? "-translate-y-1 -rotate-45" : ""}`} /></svg>
