@@ -64,7 +64,7 @@ export default async function PostPage({ params }: Props) {
         )}
       </article>
 
-      <section className="sky mx-2 rounded-[2rem] px-4 py-14 text-center text-cream sm:mx-6 sm:rounded-[3rem] lg:py-20">
+      <section className="sky px-4 py-14 text-center text-cream lg:py-20">
         <h2 data-rise="" className="t2 mx-auto max-w-2xl">Want us to do this with you?</h2>
         <p data-rise="" className="mx-auto mt-4 max-w-lg text-lg">{service.work}</p>
         <div data-rise="" className="mt-7 flex flex-wrap justify-center gap-3">

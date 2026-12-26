@@ -4,10 +4,10 @@ import AdCalculator from "@/components/AdCalculator";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
 import Cover from "@/components/Cover";
-import CallFlow from "@/components/CallFlow";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
 import PlatformDesk from "@/components/PlatformDesk";
+import ProfitLeaks from "@/components/ProfitLeaks";
 import Proof from "@/components/Proof";
 import ServiceIcon from "@/components/ServiceIcon";
 import WeekBoard from "@/components/WeekBoard";
@@ -84,6 +84,10 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BUSINESS) }} />
       <Hero />
 
+      <Proof />
+
+      <ProfitLeaks />
+
       <PlatformDesk />
 
       <section id="services" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
@@ -97,9 +101,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <Proof />
-
-      <section id="week" className="sky mx-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:rounded-[3rem] lg:py-24">
+      <section id="week" className="sky scroll-mt-18 py-14 text-cream lg:py-24">
         <div className={WRAP}>
           <div className="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
             <h2 data-rise="" data-letters="" className="t2"><Letters>A week with KB running your store</Letters></h2>
@@ -109,19 +111,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="consultation" className="scroll-mt-18 py-16 lg:py-28">
-        <div className={WRAP}>
-          <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>What we do in your free 30 minutes</Letters></h2>
-          <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">The consultation call includes a free check of your seller account. No store yet? We plan your first steps instead.</p>
-          <div className="mt-12"><CallFlow /></div>
-          <p className="mt-12 text-center"><BookButton /></p>
-        </div>
-      </section>
-
-      <section id="after" className={`${WRAP} scroll-mt-20 pb-16 lg:pb-28`}>
+      <section id="after" className={`${WRAP} scroll-mt-20 py-16 lg:py-28`}>
         <h2 data-rise="" data-letters="" className="t2 mx-auto max-w-2xl text-center"><Letters>If you want us to run it</Letters></h2>
         <ol className="steps relative mt-10 grid max-lg:mx-auto max-lg:max-w-md lg:mt-16 lg:grid-cols-4">
-          <li aria-hidden="true" role="presentation" className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-[#cfe2f7] lg:bottom-auto lg:left-[12.5%] lg:right-[12.5%] lg:top-[27px] lg:h-0.5 lg:w-auto">
+          <li aria-hidden="true" role="presentation" className="absolute bottom-6 left-[27px] top-6 w-0.5 bg-[#c5e6d4] lg:bottom-auto lg:left-[12.5%] lg:right-[12.5%] lg:top-[27px] lg:h-0.5 lg:w-auto">
             <span className="steps-line absolute inset-0 bg-brand" />
             <span className="steps-dot" />
           </li>
@@ -129,7 +122,7 @@ export default function Home() {
             <li key={a.title} data-rise="" className="relative flex gap-5 pb-10 last:pb-0 lg:block lg:px-4 lg:pb-0 lg:text-center">
               <span className="step-node grid h-14 w-14 flex-none lg:mx-auto place-items-center rounded-2xl" style={{ "--n": n } as React.CSSProperties}><ServiceIcon id={a.icon} className="h-7 w-7" /></span>
               <div className="lg:mt-6">
-                <p className="font-medium text-[#2c6fc0]">{a.when}</p>
+                <p className="font-medium text-[#08794a]">{a.when}</p>
                 <h3 className="t4 mt-1">{a.title}</h3>
                 <p className="mt-2 text-lg text-navy/80">{a.text}</p>
               </div>

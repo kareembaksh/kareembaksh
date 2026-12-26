@@ -1,67 +1,42 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { RESULTS } from "@/lib/proof";
 import BookButton from "./BookButton";
 import Letters from "./Letters";
 import PlatformRow from "./PlatformRow";
-import Scene from "./Scene";
+import ProfitPlanner from "./ProfitPlanner";
 
-/** "We run your …", each with the picture that goes with it */
-const JOBS = [
-  { id: "manage", word: "store" },
-  { id: "listings", word: "product listings" },
-  { id: "ads", word: "ads" },
-  { id: "brand", word: "brand" },
-  { id: "stock", word: "stock" },
-  { id: "account", word: "seller account" },
-];
+const num = (s: string) => +s.replace(/[^0-9.]/g, "");
+const sales = RESULTS.reduce((sum, r) => sum + num(r.headline.value), 0);
+const orders = RESULTS.reduce((sum, r) => sum + num(r.figures.find(f => f.label === "Orders")!.value), 0);
 
 export default function Hero() {
-  const [i, setI] = useState(0);
-  // The picture starts in its "before" state, then plays
-  const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), 400);
-    return () => clearTimeout(t);
-  }, []);
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setI(n => (n + 1) % JOBS.length), JOBS[i].id === "stock" ? 6200 : 4500);
-    return () => clearTimeout(t);
-  }, [i, paused]);
-
-  const job = JOBS[i];
-
   return (
-    <section className="sky mx-2 rounded-[2rem] px-4 pt-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:pt-14">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div>
-          <h1 className="t1">
-            <span className="sr-only">We run your store, brand, product listings, ads, stock and seller account</span>
-            <span aria-hidden="true">
-              <span className="line"><span>We run your</span></span>
-              <span key={job.id} className="job block whitespace-nowrap"><Letters>{job.word}</Letters></span>
-            </span>
-          </h1>
-          <p className="rise-1 mt-6 max-w-lg text-lg leading-snug sm:text-xl">KB manages ecommerce stores and brands day to day, on Amazon, eBay, Temu and beyond. You stay the owner.</p>
-          <div className="rise-2 mt-8 flex flex-wrap gap-3">
-            <BookButton look="light" />
-            <Link href="/services" className="btn inline-flex min-h-12 items-center justify-center rounded-xl border border-cream px-5 font-medium">See our services</Link>
+    <>
+      <section className="hero-ground px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div>
+            <h1 className="letters-now t1">
+              <span className="block"><Letters>Scale your revenue.</Letters></span>{" "}
+              <span className="block text-profit"><Letters>Keep more profit.</Letters></span>
+            </h1>
+            <p className="rise-1 mt-6 max-w-xl text-lg leading-snug sm:text-xl">We set a profit margin goal for your store, fix what eats into it, and then grow your sales on Amazon, Temu, eBay, Walmart and beyond.</p>
+            <div className="rise-2 mt-8 flex flex-wrap gap-3">
+              <BookButton />
+              <Link href="/#profit" className="btn inline-flex min-h-12 items-center justify-center rounded-xl border border-navy/40 px-5 font-medium">See where profit goes</Link>
+            </div>
           </div>
+          <div className="rise-3"><ProfitPlanner /></div>
         </div>
-
-        <div className="rise-3" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="float relative h-[400px] lg:h-[460px]">
-            {JOBS.map((j, n) => (
-              <div key={j.id} aria-hidden={n !== i} className={`absolute inset-0 transition duration-500 ${n === i ? "" : "invisible translate-y-8 opacity-0"}`}><Scene id={j.id} on={ready && n === i} bare /></div>
-            ))}
-          </div>
+      </section>
+      <section aria-label="Client results" className="sky px-4 py-8 text-cream sm:px-6 lg:px-8 lg:py-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_auto] lg:gap-10">
+          <p><span className="t2 block text-mint">${Math.floor(sales / 1000)}K+</span>in sales for {RESULTS.length} client stores</p>
+          <p><span className="t2 block text-mint">{orders.toLocaleString("en-US")}</span>orders in those stores</p>
+          <p><span className="t2 block text-mint">12 weeks</span>on Temu, {RESULTS[0].period}</p>
+          <Link href="/#results" className="py-1 text-lg font-medium underline underline-offset-4 sm:col-span-3 lg:col-span-1">See the dashboards</Link>
         </div>
-      </div>
-      <PlatformRow className="-mx-4 mt-4 sm:-mx-8 lg:-mx-14 lg:mt-0" />
-    </section>
+      </section>
+      <PlatformRow />
+    </>
   );
 }

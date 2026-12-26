@@ -6,7 +6,7 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted" });
 
-const description = "KB runs ecommerce stores and brands on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a free consultation call.";
+const description = "KB helps ecommerce stores grow revenue and keep more profit, on Amazon, eBay, Temu, Walmart, Etsy, Shopify and TikTok Shop. Book a free consultation call.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "KB Ecommerce", type: "website", description },
 };
 
-export const viewport: Viewport = { themeColor: "#fcfbf8" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

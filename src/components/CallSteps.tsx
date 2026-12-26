@@ -14,7 +14,7 @@ export default function CallSteps() {
     <div className="flex flex-col rounded-3xl bg-white p-6 text-navy shadow-[0_24px_60px_rgb(7_26_49/0.28)] sm:p-8 lg:max-h-[62rem]">
       <h2 className="t3">What we do in 30 minutes</h2>
       <ol className="steps steps-down relative mt-7 grid flex-1 auto-rows-fr">
-        <li aria-hidden="true" role="presentation" className="absolute bottom-[calc(25%-2rem)] left-[31px] top-8 w-0.5 bg-[#cfe2f7]">
+        <li aria-hidden="true" role="presentation" className="absolute bottom-[calc(25%-2rem)] left-[31px] top-8 w-0.5 bg-[#c5e6d4]">
           <span className="steps-line absolute inset-0 bg-brand" />
           <span className="steps-dot" />
         </li>
@@ -22,7 +22,7 @@ export default function CallSteps() {
           <li key={s.title} className="relative flex gap-5 pb-6">
             <span className="step-node grid h-16 w-16 flex-none place-items-center rounded-2xl" style={{ "--n": n } as CSSProperties}><ServiceIcon id={s.icon} className="h-8 w-8" /></span>
             <div>
-              <p className="font-medium text-[#2c6fc0]">{s.when}</p>
+              <p className="font-medium text-[#08794a]">{s.when}</p>
               <h3 className="t4 mt-0.5">{s.title}</h3>
               <p className="mt-1.5 text-navy/80">{s.text}</p>
             </div>

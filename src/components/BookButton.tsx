@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const LOOKS = {
-  dark: "bg-navy text-cream",
-  light: "bg-cream text-navy",
+  dark: "bg-profit text-white hover:bg-navy",
+  light: "bg-mint text-navy hover:bg-white",
 };
 
 export default function BookButton({ look = "dark", className = "", children = "Free consultation call" }: { look?: keyof typeof LOOKS; className?: string; children?: React.ReactNode }) {

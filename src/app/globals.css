@@ -6,10 +6,13 @@
   --font-sans: var(--font-geist);
 }
 @theme {
-  --color-navy: #071a31;
-  --color-cream: #fcfbf8;
-  --color-paper: #f3f0e8;
-  --color-brand: #4890e3;
+  --color-navy: #0b2239;
+  --color-cream: #ffffff;
+  --color-paper: #f1f6f3;
+  --color-brand: #16a865;
+  /* Profit green: "profit" with white text on it, "mint" on navy */
+  --color-profit: #08794a;
+  --color-mint: #45d99a;
   --color-coral: #ff6b4a;
 }
 
@@ -34,36 +37,12 @@ main p, main li { text-wrap: pretty; }
 .slides { scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
 
-/* Sky panels: blue at the top, lilac at the sides, aqua at the bottom, drifting slowly */
-.sky { position: relative; isolation: isolate; overflow: clip; background: #2f6cb6; }
-.sky::before {
-  content: "";
-  position: absolute;
-  inset: -12%;
-  z-index: -1;
-  background:
-    radial-gradient(38% 60% at 104% 66%, #b79cf5 10%, transparent),
-    radial-gradient(34% 52% at -4% 82%, #a9a4f6 10%, transparent),
-    radial-gradient(75% 34% at 52% 104%, #66dbdd 15%, transparent),
-    radial-gradient(90% 44% at 50% 96%, #6bb1ff 10%, transparent),
-    radial-gradient(50% 42% at 70% 0%, #3f80d0, transparent);
-  animation: sky 16s ease-in-out infinite alternate;
-}
-@keyframes sky {
-  from { transform: translate(-3%, -2%) }
-  to { transform: translate(3%, 3%) }
-}
-.sky-soft { background: #7fb6f5; }
-.sky-soft::before {
-  background:
-    radial-gradient(60% 40% at 30% 12%, #d9c6fb 10%, transparent),
-    radial-gradient(60% 46% at 90% 40%, #cfeefb 10%, transparent),
-    radial-gradient(60% 40% at 10% 58%, #b8f0ee 10%, transparent),
-    radial-gradient(110% 32% at 50% 104%, #2a63ab 10%, transparent);
-}
-main ::selection { background: #6bb1ff; color: #071a31; }
+/* Navy panels, and the pale green ground behind pictures */
+.sky { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(160deg, #0b2239 45%, #0d3b45); }
+.sky-soft { background: #d6ecdf; }
+main ::selection { background: #45d99a; color: #0b2239; }
 
-.navlink { background: linear-gradient(#4890e3, #4890e3) 0 100% / 0 2px no-repeat; transition: background-size 0.3s; }
+.navlink { background: linear-gradient(#16a865, #16a865) 0 100% / 0 2px no-repeat; transition: background-size 0.3s; }
 .navlink:hover { background-size: 100% 2px; }
 
 /* Entrances */
@@ -91,19 +70,6 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 [data-rise="wait"] .job-icon { transform: scale(0) rotate(-40deg); }
 [data-rise="in"] .job-icon { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
 
-/* Home headline: a light gradient runs through the changing word.
-   It sits on each letter, because moving letters lose a gradient set on the whole word. */
-@keyframes hue { to { background-position-x: calc(var(--i) * -0.5em - 9em) } }
-.job .word i {
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
-  background: linear-gradient(90deg, #ffe9a0, #ffd9b8, #ffd3ec, #b5fff0, #ffe9a0) calc(var(--i) * -0.5em) 0 / 9em 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: letter 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.05s + var(--i) * 0.028s) backwards, hue 5s linear infinite;
-}
-@media (forced-colors: active) { .job .word i { background: none; color: CanvasText; } }
 @keyframes float { from { transform: translateY(-7px) } to { transform: translateY(7px) } }
 .float { animation: float 3.5s ease-in-out infinite alternate; }
 
@@ -126,7 +92,7 @@ main ::selection { background: #6bb1ff; color: #071a31; }
 /* The week: each day fills, then its jobs tick off */
 .week-day { --t: calc(var(--n) * 0.95s + 0.2s); opacity: 0.6; transform: translateY(14px); transition: opacity 0.4s var(--t), transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) var(--t); }
 .week.on .week-day { opacity: 1; transform: none; }
-.week-fill { position: absolute; inset: 0 0 auto; height: 6px; background: #ff6b4a; transform: scaleX(0); transform-origin: left; transition: transform 0.9s linear var(--t); }
+.week-fill { position: absolute; inset: 0 0 auto; height: 6px; background: #16a865; transform: scaleX(0); transform-origin: left; transition: transform 0.9s linear var(--t); }
 .week.on .week-fill { transform: none; }
 .week-dot { transform: scale(0); transform-origin: center; transform-box: fill-box; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--t) + 0.3s + var(--k) * 0.35s); }
 .week.on .week-dot { transform: none; }
@@ -144,23 +110,9 @@ details[open]::details-content { height: auto; }
 @keyframes drift { to { transform: translateX(-50%) } }
 .drift { animation: drift 36s linear infinite; }
 .drift:hover { animation-play-state: paused; }
-/* The panel brightens behind the row, so every brand colour stays readable */
-.platform-band { background: linear-gradient(transparent, rgb(233 245 255 / 0.93) 45%); }
+.platform-band { background: #fff; }
 .platform-name { padding: 0.1em 0.04em 0.15em 0; background-clip: text; -webkit-background-clip: text; color: transparent; }
 @media (forced-colors: active) { .platform-name { background: none; color: CanvasText; } }
-
-/* The call: four pictures play in turn, 3 seconds each. Without animation they show their last frame. */
-.cf-panel { background: linear-gradient(160deg, #b9d6f8, #cfc8fa); }
-.cf-arrow { background: #071a31; color: #fcfbf8; animation: cf-arrow 12s linear calc(var(--n) * 3s - 10s) infinite; }
-.cf-card { animation: cf-card 12s ease-in-out calc(var(--n) * 3s - 12s) infinite; }
-.cf-draw { stroke-dasharray: 1; animation: cf-draw 12s ease-in-out calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
-.cf-pop { transform-box: fill-box; transform-origin: center; animation: cf-pop 12s calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
-.cf-ship { animation: cf-ship 12s calc(var(--n) * 3s + var(--d, 0) * 0.13s - 12s) infinite; }
-@keyframes cf-card { 0%, 27%, 100% { box-shadow: 0 0 0 0 transparent; translate: 0 0 } 4%, 22% { box-shadow: 0 0 0 3px #ff6b4a, 0 18px 36px rgb(7 26 49 / 0.2); translate: 0 -6px } }
-@keyframes cf-draw { 0% { stroke-dashoffset: 1 } 11%, 100% { stroke-dashoffset: 0 } }
-@keyframes cf-pop { 0% { transform: scale(0) } 4% { transform: scale(1.12) } 6%, 100% { transform: none } }
-@keyframes cf-ship { 0% { transform: translateX(-46px); opacity: 0 } 3% { opacity: 1 } 9%, 100% { transform: none; opacity: 1 } }
-@keyframes cf-arrow { 0%, 16%, 100% { background: #071a31; scale: 1 } 3%, 9% { background: #c8432a; scale: 1.25 } }
 
 /* After the call: the line draws itself as the steps scroll by */
 .steps-line { transform-origin: 0 0; }
@@ -172,23 +124,23 @@ details[open]::details-content { height: auto; }
   @media (min-width: 64rem) { .steps-line { animation-name: line-x; animation-range: entry 60% cover 45%; } }
 }
 /* Then a dot flows along it, and each step lights up as the dot arrives */
-.steps-dot { position: absolute; top: 0; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 99px; background: #ff6b4a; box-shadow: 0 0 0 5px rgb(255 107 74 / 0.22); animation: flow-y 8s linear infinite; }
+.steps-dot { position: absolute; top: 0; left: 50%; width: 14px; height: 14px; margin: -7px; border-radius: 99px; background: #16a865; box-shadow: 0 0 0 5px rgb(22 168 101 / 0.25); animation: flow-y 8s linear infinite; }
 @keyframes flow-y { 0% { top: 0; opacity: 0 } 3%, 75% { opacity: 1 } 75%, 100% { top: 100% } 80%, 100% { opacity: 0 } }
 @keyframes flow-x { 0% { left: 0; opacity: 0 } 3%, 75% { opacity: 1 } 75%, 100% { left: 100% } 80%, 100% { opacity: 0 } }
 @media (min-width: 64rem) { .steps-dot { top: 50%; left: 0; animation-name: flow-x; } }
-.step-node { position: relative; background: #e4effc; color: #071a31; box-shadow: 0 0 0 6px #fcfbf8; animation: node 8s linear calc(var(--n) * 2s - 0.2s) infinite; }
+.step-node { position: relative; background: #e6f4ec; color: #0b2239; box-shadow: 0 0 0 6px #fff; animation: node 8s linear calc(var(--n) * 2s - 0.2s) infinite; }
 /* Beside the calendar the line runs down at every width */
 .steps-down .steps-dot { top: 0; left: 50%; animation-name: flow-y; }
 .steps-down .step-node { box-shadow: 0 0 0 6px #fff; }
 @supports (animation-timeline: view()) { .steps-down .steps-line { animation-name: line-y; animation-range: entry 30% cover 45%; } }
-@keyframes node { 0%, 26%, 100% { background: #e4effc; color: #071a31; scale: 1 } 3%, 20% { background: #2c6fc0; color: #fff; scale: 1.1 } }
+@keyframes node { 0%, 26%, 100% { background: #e6f4ec; color: #0b2239; scale: 1 } 3%, 20% { background: #08794a; color: #fff; scale: 1.1 } }
 
 /* Buttons: the arrow moves on, and a light passes over */
 .btn { position: relative; overflow: clip; isolation: isolate; transition: background-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s; }
-.btn::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 45%; z-index: -1; background: linear-gradient(100deg, transparent, rgb(107 177 255 / 0.55), transparent); transform: skewX(-18deg); }
+.btn::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 45%; z-index: -1; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.4), transparent); transform: skewX(-18deg); }
 .btn-arrow { transition: transform 0.25s; }
 @media (hover: hover) {
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgb(7 26 49 / 0.24); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgb(11 34 57 / 0.24); }
   .btn:hover::after { left: 130%; transition: left 0.65s ease-out; }
   .btn:hover .btn-arrow { transform: translateX(4px); }
 }
@@ -196,12 +148,12 @@ details[open]::details-content { height: auto; }
 
 /* Service cards: the icon draws itself, then the sky fills the card on hover */
 .tile { position: relative; isolation: isolate; overflow: clip; transition: color 0.3s, transform 0.3s; }
-.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(200deg, #2f6cb6 20%, #6f9df0 70%, #66dbdd); transform: translateY(101%); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #08794a; transform: translateY(101%); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (hover: hover) {
-  .tile:hover { color: #fcfbf8; transform: translateY(-4px); }
+  .tile:hover { color: #fff; transform: translateY(-4px); }
   .tile:hover::before { transform: none; }
 }
-.tile:active { color: #fcfbf8; }
+.tile:active { color: #fff; }
 .tile:active::before { transform: none; }
 .tile path { stroke-dasharray: 1; }
 [data-rise="wait"] .tile path { stroke-dashoffset: 1; }
@@ -209,7 +161,7 @@ details[open]::details-content { height: auto; }
 
 /* Platform tabs: the line shows when the next platform comes up */
 @keyframes tab-time { from { transform: scaleX(0) } }
-.tab-time { transform-origin: left; animation: tab-time 4.5s linear; }
+.tab-time { transform-origin: left; animation: tab-time 7s linear; }
 
 /* Pictures in cards drift up a little under the pointer */
 .lift { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -242,7 +194,7 @@ details[open]::details-content { height: auto; }
 @keyframes box-3 { 0%, 15% { transform: none; opacity: 1 } 22%, 59% { transform: translate(60px, -14px); opacity: 0 } 59.1% { transform: translateY(-34px); opacity: 0 } 64%, 100% { transform: none; opacity: 1 } }
 @keyframes box-4 { 0%, 22% { transform: none; opacity: 1 } 29%, 56% { transform: translate(60px, -14px); opacity: 0 } 56.1% { transform: translateY(-34px); opacity: 0 } 61%, 100% { transform: none; opacity: 1 } }
 @keyframes box-5 { 0%, 29% { transform: none; opacity: 1 } 36%, 53% { transform: translate(60px, -14px); opacity: 0 } 53.1% { transform: translateY(-34px); opacity: 0 } 58%, 100% { transform: none; opacity: 1 } }
-@keyframes stock-bar { 0%, 9% { transform: none; background: #4890e3 } 36%, 53% { transform: scaleX(0.3); background: #ff6b4a } 67%, 100% { transform: none; background: #4890e3 } }
+@keyframes stock-bar { 0%, 9% { transform: none; background: #16a865 } 36%, 53% { transform: scaleX(0.3); background: #ff6b4a } 67%, 100% { transform: none; background: #16a865 } }
 @keyframes stock-tag { 0%, 33% { opacity: 0; transform: scale(0.6) } 38%, 54% { opacity: 1; transform: none } 60%, 100% { opacity: 0; transform: none } }
 @keyframes stock-truck { 0%, 38% { transform: translateX(150px) } 51%, 70% { transform: none } 84%, 100% { transform: translateX(150px) } }
 .on .stock-box-2 { animation: box-2 6s infinite; }
@@ -257,3 +209,8 @@ details[open]::details-content { height: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after, ::details-content { animation: none !important; transition: none !important; }
 }
+
+/* Home: the pale ground of the first screen, and the profit bars growing */
+.hero-ground { background: linear-gradient(#e6f4ec, #fff); }
+.plan-bar { transform: scaleY(0); transform-origin: bottom; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n) * 0.25s); }
+.plan-bar.on { transform: none; }

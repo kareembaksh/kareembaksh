@@ -5,10 +5,10 @@ import { SITE } from "@/lib/site";
 
 export default function Booking({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
   return (
-    <section id="book" className="sky mx-2 mb-2 scroll-mt-20 rounded-[2rem] py-14 text-cream sm:mx-6 sm:mb-6 sm:rounded-[3rem] lg:py-24">
+    <section id="book" className="scroll-mt-18 bg-paper py-16 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <H data-rise="" data-letters="" className="t2 text-center"><Letters>Book your free consultation call</Letters></H>
-        <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg">Choose a time below. The 30 minutes include a free check of your seller account.</p>
+        <p data-rise="" className="mx-auto mt-5 max-w-lg text-center text-lg text-navy/80">Choose a time below. The 30 minutes include a free check of your seller account.</p>
         <div className="mt-10 grid gap-4 lg:grid-cols-[1fr_24rem]">
           <Calendar />
           <CallSteps />

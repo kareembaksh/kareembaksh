@@ -15,7 +15,7 @@ export default function AdCalculator({ className = "my-8" }: { className?: strin
   const left = n("price") - n("cost") - n("fees") - n("ship");
   const share = n("price") ? (left / n("price")) * 100 : 0;
   return (
-    <div className={`rounded-3xl bg-[#e4effc] p-5 sm:p-7 ${className}`}>
+    <div className={`rounded-3xl bg-[#e6f4ec] p-5 sm:p-7 ${className}`}>
       <div className="grid gap-4 sm:grid-cols-2">
         {FIELDS.map(f => (
           <label key={f.id} className="block text-base font-medium">{f.label}, in dollars

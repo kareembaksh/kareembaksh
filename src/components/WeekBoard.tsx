@@ -32,7 +32,7 @@ export default function WeekBoard() {
           <ul className="mt-3 grid gap-3 lg:mt-4">
             {d.jobs.map((j, k) => (
               <li key={j} className="flex gap-2.5 leading-snug" style={{ "--k": k } as React.CSSProperties}>
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#2c6fc0" strokeWidth="1.6" /><circle cx="12" cy="12" r="12" fill="#2c6fc0" className="week-dot" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" pathLength="1" className="week-tick" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#08794a" strokeWidth="1.6" /><circle cx="12" cy="12" r="12" fill="#08794a" className="week-dot" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" pathLength="1" className="week-tick" /></svg>
                 {j}
               </li>
             ))}

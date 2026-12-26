@@ -56,7 +56,7 @@ export default function CallBadge() {
   }
 
   return (
-    <a href={SITE.calendly} onClick={open} inert={covered} className={`fixed inset-x-4 bottom-4 z-40 flex min-h-13 items-center justify-center gap-2.5 rounded-xl bg-[#0069ff] px-5 font-medium text-white shadow-[0_10px_30px_rgb(7_26_49/0.35)] transition duration-300 hover:bg-navy sm:inset-x-auto sm:bottom-6 sm:right-6 ${covered ? "translate-y-28 opacity-0" : ""}`}>
+    <a href={SITE.calendly} onClick={open} inert={covered} className={`fixed inset-x-4 bottom-4 z-40 flex min-h-13 items-center justify-center gap-2.5 rounded-xl bg-profit px-5 font-medium text-white shadow-[0_10px_30px_rgb(7_26_49/0.35)] transition duration-300 hover:bg-navy sm:inset-x-auto sm:bottom-6 sm:right-6 ${covered ? "translate-y-28 opacity-0" : ""}`}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-6 w-6"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4" /></svg>
       Free consultation call
     </a>

@@ -45,7 +45,7 @@ export default async function PlatformPage({ params }: Props) {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-      <section className="sky mx-2 rounded-[2rem] px-4 py-10 text-cream sm:mx-6 sm:rounded-[3rem] sm:px-8 lg:px-14 lg:py-14">
+      <section className="sky px-4 py-10 text-cream sm:px-8 lg:px-14 lg:py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div>
             <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white"><PlatformIcon name={p.name} className="h-11 w-11" /></span>
@@ -58,15 +58,23 @@ export default async function PlatformPage({ params }: Props) {
       </section>
 
       <section className={`${WRAP} py-16 lg:py-28`}>
-        <h2 data-rise="" data-letters="" className="t2 max-w-2xl max-lg:mx-auto max-lg:text-center"><Letters>What we look after for you</Letters></h2>
+        <h2 data-rise="" data-letters="" className="t2 max-w-3xl max-lg:mx-auto max-lg:text-center"><Letters>{`What goes wrong on ${p.name}`}</Letters></h2>
         <ul className="mt-10 border-t border-navy/15 lg:mt-14">
-          {p.jobs.map(j => (
-            <li key={j.title} data-rise="" className="grid gap-2 border-b border-navy/15 py-7 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-9">
-              <h3 className="t3">{j.title}</h3>
-              <p className="max-w-2xl text-lg text-navy/80 lg:text-xl">{j.text}</p>
+          {p.pains.map(x => (
+            <li key={x.title} data-rise="" className="grid gap-5 border-b border-navy/15 py-8 lg:grid-cols-2 lg:gap-14 lg:py-10">
+              <div>
+                <h3 className="t3">{x.title}</h3>
+                <p className="mt-3 text-lg text-navy/80">{x.text}</p>
+                {x.source && <p className="mt-3 text-navy/75">Source: <a href={x.source.url} target="_blank" rel="noopener" className="underline underline-offset-4">{x.source.label}</a></p>}
+              </div>
+              <div className="self-start rounded-3xl bg-[#e6f4ec] p-5 sm:p-7">
+                <h4 className="flex items-center gap-2.5 font-medium text-profit"><svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#08794a" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>What we do</h4>
+                <p className="mt-2.5 text-lg lg:text-xl">{x.fix}</p>
+              </div>
             </li>
           ))}
         </ul>
+        {p.pains.some(x => x.source) && <p className="mt-5 text-navy/75">Fees and rules checked December 2026.</p>}
       </section>
 
       <section className="bg-paper py-16 lg:py-28">
@@ -76,7 +84,7 @@ export default async function PlatformPage({ params }: Props) {
             <ul className="mt-6 grid gap-4 text-lg">
               {p.start.map(s => (
                 <li key={s} data-rise="" className="flex gap-3">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#2c6fc0" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#08794a" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>
                   {s}
                 </li>
               ))}
@@ -109,7 +117,7 @@ export default async function PlatformPage({ params }: Props) {
         <h2 className="mt-14 font-medium">Other platforms we run</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {PLATFORM_PAGES.filter(x => x !== p).map(x => (
-            <li key={x.slug}><Link href={`/platforms/${x.slug}`} className="flex min-h-11 items-center gap-2 rounded-xl bg-paper pl-2.5 pr-3.5 font-medium transition-colors hover:bg-[#e4effc]"><PlatformIcon name={x.name} />{x.name}</Link></li>
+            <li key={x.slug}><Link href={`/platforms/${x.slug}`} className="flex min-h-11 items-center gap-2 rounded-xl bg-paper pl-2.5 pr-3.5 font-medium transition-colors hover:bg-[#e6f4ec]"><PlatformIcon name={x.name} />{x.name}</Link></li>
           ))}
         </ul>
       </section>

@@ -32,7 +32,7 @@ export default function Header() {
 
   const list = SERVICES.map(s => (
     <li key={s.id}>
-      <Link href={`/services#${s.id}`} onClick={shut} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium transition-colors hover:bg-[#e4effc]"><ServiceIcon id={s.id} />{s.name}</Link>
+      <Link href={`/services#${s.id}`} onClick={shut} className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium transition-colors hover:bg-[#e6f4ec]"><ServiceIcon id={s.id} />{s.name}</Link>
     </li>
   ));
   const arrow = <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={`w-3 transition-transform ${services ? "rotate-180" : ""}`}><path d="M1.5 1.5L6 6l4.5-4.5" /></svg>;

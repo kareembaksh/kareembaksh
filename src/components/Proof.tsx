@@ -10,7 +10,7 @@ const Label = ({ platform, service }: { platform: string; service: string }) => 
 export default function Proof() {
   if (!RESULTS.length && !REVIEWS.length) return null;
   return (
-    <section id="results" className="mx-auto grid max-w-7xl grid-cols-1 scroll-mt-20 gap-16 px-4 pb-16 sm:px-6 lg:gap-24 lg:px-8 lg:pb-28">
+    <section id="results" className="mx-auto grid max-w-7xl grid-cols-1 scroll-mt-20 gap-16 px-4 py-16 sm:px-6 lg:gap-24 lg:px-8 lg:py-24">
       {RESULTS.length > 0 && (
         <div>
           <h2 data-rise="" data-letters="" className="t2 text-center"><Letters>Real dashboards from client stores</Letters></h2>

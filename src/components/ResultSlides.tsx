@@ -22,7 +22,7 @@ export default function ResultSlides() {
         {RESULTS.map((r, i) => (
           <li key={r.image} aria-label={`${i + 1} of ${RESULTS.length}`} className="w-full flex-none snap-center px-px">
             <p className="flex items-center justify-center gap-2.5 text-lg font-medium"><PlatformIcon name={r.platform} className="h-7 w-7" />{r.platform} client store</p>
-            <h3 className="t2 mt-3 text-center"><span className="text-[#2c6fc0]">{r.headline.value}</span> {r.headline.unit}</h3>
+            <h3 className="t2 mt-3 text-center"><span className="text-[#08794a]">{r.headline.value}</span> {r.headline.unit}</h3>
             <p className="mt-3 text-center text-lg text-navy/80">{r.period}</p>
             <dl className="mt-4 flex justify-center gap-8 text-lg">
               {r.figures.map(f => <div key={f.label} className="flex gap-2"><dt className="text-navy/80">{f.label}</dt><dd className="font-medium">{f.value}</dd></div>)}
@@ -40,7 +40,7 @@ export default function ResultSlides() {
           <div className="flex">
             {RESULTS.map((r, i) => (
               <button key={r.image} type="button" aria-label={`Dashboard ${i + 1}`} aria-current={i === at} onClick={() => go(i)} className="grid h-11 min-w-7 place-items-center">
-                <span className={`h-2.5 rounded-full transition-all ${i === at ? "w-7 bg-[#2c6fc0]" : "w-2.5 bg-navy/45"}`} />
+                <span className={`h-2.5 rounded-full transition-all ${i === at ? "w-7 bg-[#08794a]" : "w-2.5 bg-navy/45"}`} />
               </button>
             ))}
           </div>

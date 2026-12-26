@@ -2,7 +2,7 @@ import Mug from "./Mug";
 import PlatformIcon from "./PlatformIcon";
 
 const card = "rounded-2xl bg-white p-4 text-navy shadow-[0_18px_44px_rgb(7_26_49/0.2)]";
-const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#2c6fc0" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>;
+const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none"><circle cx="12" cy="12" r="12" fill="#08794a" /><path d="M6.5 12.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" strokeWidth="2.4" /></svg>;
 
 function Manage() {
   const jobs = [["Amazon", "Stock checked"], ["eBay", "Prices updated"], ["Etsy", "Buyer question answered"], ["Shopify", "New product added"]];
@@ -39,7 +39,7 @@ function Brand() {
 function Listings() {
   return (
     <div className={`${card} w-full max-w-sm`}>
-      <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-lg bg-[#e4effc]"><Mug className="s-zoom w-3/5" /></div>
+      <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-lg bg-[#e6f4ec]"><Mug className="s-zoom w-3/5" /></div>
       <p className="s-strike relative mt-4 w-fit text-zinc-600">Premium Mug Best Gift!!</p>
       <p className="s-wipe mt-1 text-xl font-medium">Enamel camping mug, 12 oz, steel</p>
     </div>
@@ -72,7 +72,7 @@ function Business() {
         <span aria-hidden="true" className="absolute bottom-3 left-[11px] top-3 w-0.5 bg-navy/15" />
         {steps.map((s, n) => (
           <li key={s} className="relative flex items-center gap-4">
-            <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[#e4effc]"><span className="s-pop" style={{ "--d": `${0.3 + n * 0.35}s` } as React.CSSProperties}><Tick /></span></span>
+            <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[#e6f4ec]"><span className="s-pop" style={{ "--d": `${0.3 + n * 0.35}s` } as React.CSSProperties}><Tick /></span></span>
             <span className="s-side" style={{ "--d": `${0.2 + n * 0.35}s` } as React.CSSProperties}>{s}</span>
           </li>
         ))}
@@ -101,7 +101,7 @@ function Setup() {
       <div className="s-drop flex items-center justify-between bg-navy px-4 py-3 text-white" style={{ "--d": "0s" } as React.CSSProperties}><b>Your store</b><span className="text-sm">Cart 0</span></div>
       <div className="s-drop m-4 grid h-28 place-items-center rounded-lg bg-brand text-lg font-medium" style={{ "--d": ".2s" } as React.CSSProperties}>Ready for order one</div>
       <div className="m-4 grid grid-cols-3 gap-3">
-        {[0, 1, 2].map(n => <div key={n} className="s-drop grid aspect-square place-items-center rounded-lg bg-[#e4effc]" style={{ "--d": `${0.4 + n * 0.15}s` } as React.CSSProperties}><Mug className="w-3/5" /></div>)}
+        {[0, 1, 2].map(n => <div key={n} className="s-drop grid aspect-square place-items-center rounded-lg bg-[#e6f4ec]" style={{ "--d": `${0.4 + n * 0.15}s` } as React.CSSProperties}><Mug className="w-3/5" /></div>)}
       </div>
     </div>
   );
@@ -115,7 +115,7 @@ function Stock() {
       <div className="flex items-center justify-between gap-4"><p className="font-medium">Your stock</p><p className="stock-tag rounded-lg bg-coral px-2.5 py-1 text-sm font-medium text-navy">Time to reorder</p></div>
       <div className="mt-3 h-3 overflow-hidden rounded-full bg-zinc-200"><div className="stock-bar h-full rounded-full bg-brand" /></div>
       <svg viewBox="0 0 400 226" className="mt-3 w-full overflow-visible" role="img" aria-label="Orders empty a shelf, then a delivery truck fills it again">
-        <path d="M22 20V218M252 20V218M22 108H252M22 204H252" stroke="#071a31" strokeWidth="6" strokeLinecap="round" />
+        <path d="M22 20V218M252 20V218M22 108H252M22 204H252" stroke="#0b2239" strokeWidth="6" strokeLinecap="round" />
         {boxes.map(([x, y], n) => (
           <g key={n} className={n < 2 ? "" : `stock-box stock-box-${n}`}>
             <rect x={x} y={y} width="60" height="59" rx="5" fill="#eebf91" />
@@ -124,10 +124,10 @@ function Stock() {
           </g>
         ))}
         <g className="stock-truck">
-          <rect x="318" y="128" width="76" height="70" rx="7" fill="#2c6fc0" />
+          <rect x="318" y="128" width="76" height="70" rx="7" fill="#08794a" />
           <text x="356" y="172" textAnchor="middle" fontSize="26" fontWeight="600" fill="#fff">KB</text>
-          <path d="M314 198h-44v-24l13-24h31z" fill="#071a31" /><path d="M306 158h-17l-8 16h25z" fill="#bfe0ff" />
-          <circle cx="292" cy="201" r="13" fill="#071a31" /><circle cx="292" cy="201" r="5" fill="#fff" /><circle cx="370" cy="201" r="13" fill="#071a31" /><circle cx="370" cy="201" r="5" fill="#fff" />
+          <path d="M314 198h-44v-24l13-24h31z" fill="#0b2239" /><path d="M306 158h-17l-8 16h25z" fill="#c5e6d4" />
+          <circle cx="292" cy="201" r="13" fill="#0b2239" /><circle cx="292" cy="201" r="5" fill="#fff" /><circle cx="370" cy="201" r="13" fill="#0b2239" /><circle cx="370" cy="201" r="5" fill="#fff" />
         </g>
       </svg>
     </div>
@@ -150,12 +150,12 @@ function Expand() {
   const spots = [["Amazon", 80, 44], ["eBay", 320, 44], ["Temu", 62, 160], ["Walmart", 338, 160], ["Etsy", 80, 276], ["Shopify", 320, 276]] as const;
   return (
     <svg viewBox="0 0 400 320" className="w-full max-w-md" role="img" aria-label="One product connected to Amazon, eBay, Temu, Walmart, Etsy and Shopify">
-      {spots.map(([n, x, y], i) => <path key={n} d={`M200 160L${x} ${y}`} pathLength="1" className="s-draw" style={{ "--d": `${i * 0.12}s` } as React.CSSProperties} stroke="#071a31" strokeWidth="3" />)}
+      {spots.map(([n, x, y], i) => <path key={n} d={`M200 160L${x} ${y}`} pathLength="1" className="s-draw" style={{ "--d": `${i * 0.12}s` } as React.CSSProperties} stroke="#0b2239" strokeWidth="3" />)}
       <circle cx="200" cy="160" r="62" fill="#fff" />
       <svg x="157" y="120" width="88" height="80"><Mug /></svg>
       {spots.map(([n, x, y], i) => (
         <g key={n} className="s-pop" style={{ "--d": `${0.35 + i * 0.12}s`, transformOrigin: `${x}px ${y}px` } as React.CSSProperties}>
-          <rect x={x - 54} y={y - 23} width="108" height="46" rx="12" fill="#fff" /><image href={`/platforms/${n.toLowerCase()}.svg`} x={x - 47} y={y - 12} width="24" height="24" /><text x={x - 16} y={y + 6} fontSize="16" fontWeight="500" fill="#071a31">{n}</text>
+          <rect x={x - 54} y={y - 23} width="108" height="46" rx="12" fill="#fff" /><image href={`/platforms/${n.toLowerCase()}.svg`} x={x - 47} y={y - 12} width="24" height="24" /><text x={x - 16} y={y + 6} fontSize="16" fontWeight="500" fill="#0b2239">{n}</text>
         </g>
       ))}
     </svg>

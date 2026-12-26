@@ -15,7 +15,7 @@ const COLORS: Record<string, string> = {
 /** The moving row of platforms. Two identical halves, so the loop has no seam. */
 export default function PlatformRow({ className = "" }: { className?: string }) {
   return (
-    <div className={`platform-band overflow-hidden pb-7 pt-16 lg:pb-9 lg:pt-20 ${className}`}>
+    <div className={`platform-band overflow-hidden border-b border-navy/10 py-6 lg:py-8 ${className}`}>
       <p className="sr-only">Platforms: {PLATFORMS.join(", ")}</p>
       <div aria-hidden="true" className="drift display flex w-max text-2xl lg:text-4xl">
         {[0, 1].map(k => (
