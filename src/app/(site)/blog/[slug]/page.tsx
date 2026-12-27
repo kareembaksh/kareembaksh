@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdCalculator from "@/components/AdCalculator";
 import BookButton from "@/components/BookButton";
+import Byline from "@/components/Byline";
 import Cover from "@/components/Cover";
 import VideoCard from "@/components/VideoCard";
-import { POSTS, postDate, postMinutes, type Block } from "@/lib/posts";
+import { POSTS, postAuthor, type Block } from "@/lib/posts";
 import { shareImage } from "@/lib/share";
 import { SERVICES, SITE } from "@/lib/site";
 import { loadVideos } from "@/lib/videos";
@@ -38,7 +39,8 @@ export default async function PostPage({ params }: Props) {
   const videos = (await loadVideos()).filter(v => v.post === slug);
   const at = POSTS.indexOf(post);
   const more = [1, 2].map(n => POSTS[(at + n) % POSTS.length]);
-  const data = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date, url: `${SITE.url}/blog/${slug}`, author: { "@type": "Organization", name: SITE.legalName, url: SITE.url } };
+  const author = postAuthor(post);
+  const data = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.summary, datePublished: post.date, url: `${SITE.url}/blog/${slug}`, author: author.person ? { "@type": "Person", name: author.name, jobTitle: author.role } : { "@type": "Organization", name: SITE.legalName, url: SITE.url } };
 
   return (
     <main>
@@ -46,7 +48,7 @@ export default async function PostPage({ params }: Props) {
       <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 text-lg leading-relaxed sm:px-6 lg:pt-14 lg:text-xl lg:leading-relaxed">
         <Link href="/blog" className="inline-block py-2 text-base font-medium underline underline-offset-4">All guides</Link>
         <h1 className="t2 rise-1 mt-4">{post.title}</h1>
-        <p className="mt-5 text-base text-navy/70"><time dateTime={post.date}>{postDate(post.date)}</time>, {postMinutes(post)} min read</p>
+        <Byline post={post} className="mt-6" />
         <Cover id={post.service} className="mt-8 h-72 sm:h-80" />
         <div className="mt-8">{post.intro.map(t => <p key={t} className="mt-4">{t}</p>)}</div>
         {videos.map(v => <div key={v.id} className="mt-10"><VideoCard video={v} /></div>)}
@@ -80,6 +82,7 @@ export default async function PostPage({ params }: Props) {
             <article key={p.slug} data-rise="" className="group relative border-t border-navy/15 pt-5">
               <h3 className="t4"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h3>
               <p className="mt-2 text-lg text-navy/80">{p.summary}</p>
+              <Byline post={p} className="mt-4" />
             </article>
           ))}
         </div>

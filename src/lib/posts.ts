@@ -1,3 +1,5 @@
+import { AUTHORS } from "./authors";
+
 /** Blog posts. A string is a paragraph, a list of strings is a bullet list, { steps } is a numbered list. */
 export type Block = string | string[] | { steps: string[] } | { calculator: true };
 export interface Post {
@@ -5,6 +7,8 @@ export interface Post {
   title: string;
   summary: string;
   date: string;
+  /** id in authors.ts. Leave it out for the KB team. */
+  author?: string;
   /** id of the service this belongs to; its picture is the cover */
   service: string;
   intro: string[];
@@ -185,3 +189,5 @@ export const postMinutes = (p: Post) => {
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 };
 export const postDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+export const postAuthor = (p: Post) => AUTHORS[p.author ?? "kb"] ?? AUTHORS.kb;

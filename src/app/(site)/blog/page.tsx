@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Byline from "@/components/Byline";
 import Cover from "@/components/Cover";
 import Letters from "@/components/Letters";
 import VideoCard from "@/components/VideoCard";
-import { POSTS, postDate, postMinutes } from "@/lib/posts";
+import { POSTS } from "@/lib/posts";
 import { loadVideos } from "@/lib/videos";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default async function BlogPage() {
           <div>
             <h2 className="t2"><Link href={`/blog/${first.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{first.title}</Link></h2>
             <p className="mt-4 max-w-lg text-lg text-navy/80">{first.summary}</p>
-            <p className="mt-4 text-navy/70">{postDate(first.date)}, {postMinutes(first)} min read</p>
+            <Byline post={first} />
           </div>
         </article>
 
@@ -36,7 +37,7 @@ export default async function BlogPage() {
               <Cover id={p.service} className="lift h-64" />
               <h2 className="t3 mt-5"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h2>
               <p className="mt-3 text-lg text-navy/80">{p.summary}</p>
-              <p className="mt-3 text-navy/70">{postDate(p.date)}, {postMinutes(p)} min read</p>
+              <Byline post={p} />
             </article>
           ))}
         </div>

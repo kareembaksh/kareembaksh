@@ -3,6 +3,7 @@ import Link from "next/link";
 import AdCalculator from "@/components/AdCalculator";
 import BookButton from "@/components/BookButton";
 import Booking from "@/components/Booking";
+import Byline from "@/components/Byline";
 import Cover from "@/components/Cover";
 import Hero from "@/components/Hero";
 import Letters from "@/components/Letters";
@@ -180,6 +181,7 @@ export default function Home() {
               <Cover id={p.service} className="lift h-64" />
               <h3 className="t4 mt-5"><Link href={`/blog/${p.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{p.title}</Link></h3>
               <p className="mt-2 text-lg text-navy/80">{p.summary}</p>
+              <Byline post={p} />
             </article>
           ))}
         </div>
