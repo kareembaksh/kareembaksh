@@ -43,7 +43,7 @@ export default async function TipPage({ params }: Props) {
           <Image src={picture(slug)} width={1200} height={630} priority alt={`Picture: ${tip.description}`} className="h-auto w-full rounded-2xl ring-1 ring-navy/10 sm:rounded-3xl" />
         </a>
         <div className="mt-8 grid max-w-2xl gap-5 text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
-          {tip.text.map(p => <div key={p} className="grid gap-2">{p.split("\n").map(line => <p key={line}>{line}</p>)}</div>)}
+          {tip.text.map(p => <div key={p} className="grid gap-2">{p.split("\n").map(line => <Line key={line} text={line} />)}</div>)}
         </div>
         <div className="mt-10 max-w-2xl rounded-3xl bg-[#e6f4ec] p-6 sm:p-8">
           <p className="t4">{tip.ask}</p>
@@ -66,4 +66,10 @@ export default async function TipPage({ params }: Props) {
       </section>
     </main>
   );
+}
+
+/** A line that starts with an emoji keeps its text in a column of its own */
+function Line({ text }: { text: string }) {
+  const [, emoji, rest] = text.match(/^([^\p{L}\s$"]*[^\x00-\x7f]) (.+)$/u) ?? [];
+  return emoji ? <p className="flex gap-3"><span className="w-7 flex-none text-center">{emoji}</span><span>{rest}</span></p> : <p>{text}</p>;
 }
