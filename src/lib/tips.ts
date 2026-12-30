@@ -94,7 +94,7 @@ export const TIPS: Tip[] = [
       "🚚 Dropshipping\n▪️ DropCommerce: ships from the US and Canada\n▪️ Syncee: suppliers in the US, Canada, Europe and the UK\n▪️ CJdropshipping: China, with a US warehouse\n▪️ Zendrop: US suppliers and centers in China",
       "🏷️ Private label\n▪️ Alibaba: factories that can add your brand\n▪️ Global Sources: mostly factories in Asia\n▪️ Thomasnet: makers in the US and Canada\n▪️ Trade shows: meet them and hold the product",
       "Before you order from anyone: get a sample, ask for a proper invoice and ask where the stock is. Then check that the way they ship fits the rules of the store you sell on.",
-      "These are starting points, not recommendations. We are not paid by any of them."
+      "These are starting points, not recommendations."
     ],
     "ask": "Want help choosing?"
   },
